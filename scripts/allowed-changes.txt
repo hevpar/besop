@@ -43,6 +43,9 @@ config/chroot_local-includes/usr/share/tails/build/custom-about-tor/omni.patch
 config/chroot_local-hooks/16-greeter-besop
 config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/region_settings.py
 config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/translatable_window.py
+config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py
+config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/language.py
+config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py
 config/chroot_local-includes/usr/share/tails/greeter/main.ui.in
 config/chroot_local-includes/usr/local/bin/tails-about
 config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults

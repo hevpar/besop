@@ -51,6 +51,10 @@ done
 LANGS="$(cut -d_ -f1 "$W/b/r/usr/share/tails/greeter/supported_locales" | sort -u | tr '\n' ' ')"
 [ "$LANGS" = "de en fr ku tr " ] && [ "$(head -1 "$W/b/r/usr/share/tails/greeter/supported_locales")" = ku_TR ] \
   && good "Welcome Screen: languages $LANGS, ku_TR first" || bad "language list: $LANGS"
+X="$W/b/r/usr/share/X11/xkb/rules/evdev.xml"
+grep -q '<description>Kurdî (Bakur, Latînî Q)</description>' "$X" && ! grep -qE '<description>Kurdish \((Turkey|Iraq|Iran|Syria)' "$X" \
+  && grep -q 'besop_kurdistan' "$W/b/r/usr/lib/python3/dist-packages/tailsgreeter/settings/language.py" \
+  && good "Kurdish named after Bakur, Başûr, Rojhilat, Rojava" || bad "Kurdish region names missing"
 [ -s "$W/b/r/usr/share/locale/ku/LC_MESSAGES/tails.mo" ] && good "Kurmanji translation in the image" || bad "Kurmanji translation missing"
 if [ "$TEK" = with-tekili ]; then
   [ -x "$W/b/r/opt/tekili/bin/tekili" ] && grep -qx '127.0.0.1:9050' "$W/b/r/etc/tekili/system-tor" && grep -qx 'owner=debian-tor' "$W/b/r/etc/tekili/system-tor" \

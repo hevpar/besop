@@ -29,6 +29,7 @@ Changes, as a series of patches on the signed Tails tag `7.17` (`patches/`):
 | 0008, 0009 | Welcome Screen and the `en_US` catalogue use the product name |
 | 0010 | Têkilî starts with software rendering |
 | 0011 | Own look: wallpaper, icons, colours and pictures (sources in `design/`), the name everywhere |
+| 0012 | Kurdish is named after the parts of Kurdistan, never after a state: "Kurdî (Bakur)" on the Welcome Screen, a "Kurdistan" group for formats, keyboards "Kurdî (Bakur / Başûr / Rojhilat / Rojava, …)" |
 
 The Têkilî package in the image is added as a separate commit by `scripts/apply.sh` and is identified by its checksum in `scripts/tekili-package.sha256`.
 

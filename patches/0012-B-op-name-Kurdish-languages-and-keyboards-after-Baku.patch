@@ -1,0 +1,158 @@
+From 71c8a97b21c6525ba923c009e4b420a191967d0f Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:00:00 +0000
+Subject: [PATCH 12/12] =?UTF-8?q?B=C3=AA=C5=9Fop:=20name=20Kurdish=20languages?=
+ =?UTF-8?q?=20and=20keyboards=20after=20Bakur,=20Ba=C5=9F=C3=BBr,=20Rojhil?=
+ =?UTF-8?q?at,=20Rojava?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ config/chroot_local-hooks/16-greeter-besop    | 24 +++++++++++++
+ .../tailsgreeter/settings/besop_kurdistan.py  | 36 +++++++++++++++++++
+ .../tailsgreeter/settings/formats.py          |  8 +++++
+ .../tailsgreeter/settings/language.py         |  5 +++
+ 4 files changed, 73 insertions(+)
+ create mode 100644 config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py
+
+diff --git a/config/chroot_local-hooks/16-greeter-besop b/config/chroot_local-hooks/16-greeter-besop
+index 52df59ecffb..ac582a182f7 100755
+--- a/config/chroot_local-hooks/16-greeter-besop
++++ b/config/chroot_local-hooks/16-greeter-besop
+@@ -24,3 +24,27 @@ done
+ } >"${FILE}"
+ rm "${FILE}.besop"
+ chmod 644 "${FILE}"
++
++# Bêşop: Kurdish keyboard layouts are named after the part of Kurdistan
++# (Bakur, Başûr, Rojhilat, Rojava), never after the state. Only the
++# visible description changes; layout codes and key maps stay the same.
++echo "Bêşop: naming the Kurdish keyboard layouts after Kurdistan"
++for RULES in /usr/share/X11/xkb/rules/base.xml /usr/share/X11/xkb/rules/evdev.xml; do
++    [ -s "${RULES}" ]
++    sed -i --follow-symlinks \
++        -e 's|<description>Kurdish (Turkey, |<description>Kurdî (Bakur, |' \
++        -e 's|<description>Kurdish (Iraq, |<description>Kurdî (Başûr, |' \
++        -e 's|<description>Kurdish (Iran, |<description>Kurdî (Rojhilat, |' \
++        -e 's|<description>Kurdish (Syria, |<description>Kurdî (Rojava, |' \
++        "${RULES}"
++    sed -i --follow-symlinks \
++        -e '/<description>Kurdî (/s|, Latin Alt-Q)</|, Latînî Alt-Q)</|' \
++        -e '/<description>Kurdî (/s|, Latin Q)</|, Latînî Q)</|' \
++        -e '/<description>Kurdî (/s|, Arabic-Latin)</|, Erebî-Latînî)</|' \
++        "${RULES}"
++    # Fail the build if a Kurdish layout still carries a state name
++    if grep -E '<description>Kurdish \((Turkey|Iraq|Iran|Syria)' "${RULES}"; then
++        exit 1
++    fi
++    grep -q '<description>Kurdî (Bakur, Latînî Q)</description>' "${RULES}"
++done
+diff --git a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py
+new file mode 100644
+index 00000000000..8f30ccc560d
+--- /dev/null
++++ b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py
+@@ -0,0 +1,36 @@
++# Bêşop: Kurdish locales are named after the part of Kurdistan they
++# belong to (Bakur, Başûr, Rojhilat, Rojava), never after the state.
++# Formats group them under "Kurdistan" with the code "KU".
++
++KURDISTAN_CODE = "KU"
++KURDISTAN_NAME = "Kurdistan"
++
++REGIONS = {
++    "TR": "Bakur",
++    "IQ": "Başûr",
++    "IR": "Rojhilat",
++    "SY": "Rojava",
++}
++
++LANGUAGES = {
++    "ku": "Kurdî",
++    "kmr": "Kurdî",
++    "ckb": "Soranî",
++    "sdh": "Kurdiya başûr",
++}
++
++
++def is_kurdish(locale_code: str) -> bool:
++    return locale_code.split(".")[0].split("_")[0] in LANGUAGES
++
++
++def locale_name(locale_code: str) -> str | None:
++    """ku_TR -> "Kurdî (Bakur)", ckb_IQ -> "Soranî (Başûr)", other -> None"""
++    parts = locale_code.split(".")[0].split("@")[0].split("_")
++    if parts[0] not in LANGUAGES:
++        return None
++    language = LANGUAGES[parts[0]]
++    region = REGIONS.get(parts[1]) if len(parts) > 1 else None
++    if region is None:
++        return language
++    return f"{language} ({region})"
+diff --git a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py
+index 869018329af..52ef3f493ed 100644
+--- a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py
++++ b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py
+@@ -10,6 +10,7 @@ from tailsgreeter.settings.localization import (
+     add_encoding,
+ )
+ from tailsgreeter.settings.utils import read_settings, write_settings
++from tailsgreeter.settings import besop_kurdistan
+ 
+ gi.require_version("GObject", "2.0")
+ gi.require_version("GnomeDesktop", "3.0")
+@@ -108,6 +109,8 @@ class FormatsSetting(LocalizationSetting):
+         return locales[0]
+ 
+     def _country_name(self, country_code) -> str:
++        if country_code == besop_kurdistan.KURDISTAN_CODE:
++            return besop_kurdistan.KURDISTAN_NAME
+         default_locale = "C"
+         local_locale = self.get_default_locale(country_code)
+         native_name: str = GnomeDesktop.get_country_from_code(
+@@ -125,6 +128,9 @@ class FormatsSetting(LocalizationSetting):
+ 
+     @staticmethod
+     def _locale_name(locale_code: str) -> str:
++        kurdish_name = besop_kurdistan.locale_name(locale_code)
++        if kurdish_name:
++            return kurdish_name
+         lang_code = language_from_locale(locale_code)
+         country_code = country_from_locale(locale_code)
+         language_name_locale = GnomeDesktop.get_language_from_code(lang_code)
+@@ -162,6 +168,8 @@ class FormatsSetting(LocalizationSetting):
+         res: dict[str, list[str]] = {}
+         for language_code in language_codes:
+             country_code = country_from_locale(language_code)
++            if besop_kurdistan.is_kurdish(language_code):
++                country_code = besop_kurdistan.KURDISTAN_CODE
+             if country_code not in res:
+                 res[country_code] = []
+             if language_code not in res[country_code]:
+diff --git a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/language.py b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/language.py
+index e0e820bac75..963f6380d36 100644
+--- a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/language.py
++++ b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/language.py
+@@ -18,6 +18,8 @@
+ 
+ from collections import OrderedDict
+ import gi
++
++from tailsgreeter.settings import besop_kurdistan
+ import logging
+ import typing
+ 
+@@ -163,6 +165,9 @@ class LanguageSetting(CleartextStorageMixin, LocalizationSetting):
+         return ret
+ 
+     def _locale_name(self, locale_code: str) -> str:
++        kurdish_name = besop_kurdistan.locale_name(locale_code)
++        if kurdish_name:
++            return kurdish_name
+         lang_code = self._language_from_locale(locale_code)
+ 
+         if lang_code in ("zhs", "zht"):
+-- 
+2.43.0
+
