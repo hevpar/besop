@@ -1,0 +1,6 @@
+# Bêşop: files that may differ from tag 7.17 but contain program code. Their content in the branch must have exactly
+# this checksum (SHA-256). Whoever changes one of these files reviews the change and records the new sum here.
+6251d6f39c4d1cda7f327871c3ed14466b7a4df12226de2ea93341b1f5fe1ea7  config/chroot_local-includes/usr/share/tails/build/custom-about-tor/omni.patch
+0f730c640f93ea6d98439d40ee21be7d9e3a694498198836bc0f3d4eeedc4e4f  config/chroot_local-includes/usr/local/lib/tails-virt-notify-user
+697525e30a281f46354114b9cdeaccdd1b3a197ccb274c4a731d34f77a21fac0  config/chroot_local-includes/usr/local/lib/tails-low-ram-notify-user
+a039a673cfb61bb97949d02593fd792feb59783d875815111ea03bf04ab6dd90  config/chroot_local-includes/usr/local/lib/tails-uefi-ca-notify-user

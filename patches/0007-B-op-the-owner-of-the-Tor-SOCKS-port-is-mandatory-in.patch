@@ -1,0 +1,43 @@
+From dd3c151c88827692a1def436f176680018f753c2 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:00:00 +0000
+Subject: [PATCH 07/11] =?UTF-8?q?B=C3=AA=C5=9Fop:=20the=20owner=20of=20the?=
+ =?UTF-8?q?=20Tor=20SOCKS=20port=20is=20mandatory=20in=20the=20T=C3=AAkil?=
+ =?UTF-8?q?=C3=AE=20switch=20file?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ config/chroot_local-hooks/54-besop-tekili          | 2 ++
+ config/chroot_local-includes/etc/tekili/system-tor | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/config/chroot_local-hooks/54-besop-tekili b/config/chroot_local-hooks/54-besop-tekili
+index ed0fed4900b..b923a1fa314 100755
+--- a/config/chroot_local-hooks/54-besop-tekili
++++ b/config/chroot_local-hooks/54-besop-tekili
+@@ -23,5 +23,7 @@ find /usr/share/applications /usr/local/share/applications \
+ 
+ # Têkilî must find the switch that makes it use the system Tor.
+ grep -qx '127.0.0.1:9050' /etc/tekili/system-tor
++grep -qx 'owner=debian-tor' /etc/tekili/system-tor
++getent passwd debian-tor >/dev/null
+ [ -f /opt/tekili/lib/tekili.png ] || sed -i 's|^Icon=.*|Icon=chat-symbolic|' \
+     /usr/share/applications/tekili-besop.desktop
+diff --git a/config/chroot_local-includes/etc/tekili/system-tor b/config/chroot_local-includes/etc/tekili/system-tor
+index 0930ffb76c0..af7f214b3a1 100644
+--- a/config/chroot_local-includes/etc/tekili/system-tor
++++ b/config/chroot_local-includes/etc/tekili/system-tor
+@@ -5,7 +5,7 @@
+ # Line 1: "127.0.0.1:<port>" (only the loopback address is accepted).
+ # Line 2 (optional): "ready-file=<path>", a file that exists once the
+ # system Tor is connected to the Tor network.
+-# Optional: "owner=<system user>", the user that must own the listening
++# Required: "owner=<system user>", the user that must own the listening
+ # SOCKS port, so that no other program can pose as Tor.
+ 127.0.0.1:9050
+ ready-file=/run/tor-has-bootstrapped/done
+-- 
+2.43.0
+

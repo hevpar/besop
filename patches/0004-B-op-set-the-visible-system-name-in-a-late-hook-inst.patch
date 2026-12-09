@@ -1,0 +1,44 @@
+From 1cc846c489ab63b4f73bce55fd1e1fb85f723eb6 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:00:00 +0000
+Subject: [PATCH 04/11] =?UTF-8?q?B=C3=AA=C5=9Fop:=20set=20the=20visible=20?=
+ =?UTF-8?q?system=20name=20in=20a=20late=20hook=20instead=20of=20auto/conf?=
+ =?UTF-8?q?ig?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ auto/config                                | 2 +-
+ config/chroot_local-hooks/53-besop-dienste | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/auto/config b/auto/config
+index 244c4184cda..2714361be3f 100755
+--- a/auto/config
++++ b/auto/config
+@@ -162,7 +162,7 @@ cat >>config/chroot_local-includes/etc/os-release <<EOF
+ NAME="Tails"
+ ID="tails"
+ ID_LIKE="debian"
+-PRETTY_NAME="Bêşop"
++PRETTY_NAME="Tails"
+ VERSION="$TAILS_VERSION"
+ HOME_URL="https://tails.net/"
+ SUPPORT_URL="https://tails.net/support/"
+diff --git a/config/chroot_local-hooks/53-besop-dienste b/config/chroot_local-hooks/53-besop-dienste
+index 06dd3fdcb2d..6d84034bdc4 100755
+--- a/config/chroot_local-hooks/53-besop-dienste
++++ b/config/chroot_local-hooks/53-besop-dienste
+@@ -24,3 +24,8 @@ for unit in \
+     # Fail the build if masking did not work
+     [ "$(readlink "/etc/systemd/user/${unit}")" = /dev/null ]
+ done
++
++# Visible system name (GNOME "About", boot messages). NAME and ID stay
++# "Tails"/"tails": scripts of the security core read them.
++sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Bêşop"/' /etc/os-release
++grep -qx 'PRETTY_NAME="Bêşop"' /etc/os-release
+-- 
+2.43.0
+

@@ -1,0 +1,4 @@
+# Tails tag 7.17: commit the signed tag points to (verified with git verify-tag,
+# Tails signing key A490D0F4D311A4153E2BB7CADBB802B258ACD84F). Protects against another validly
+# signed (older) tag being passed off under the name 7.17.
+590d769c6d52d621d6d5678b5167bed21adea682

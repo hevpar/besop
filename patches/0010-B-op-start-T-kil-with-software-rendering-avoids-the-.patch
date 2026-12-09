@@ -1,0 +1,31 @@
+From 5e1ef8d9208d6bf289b01ecb0d58ae821b723f82 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:00:00 +0000
+Subject: [PATCH 10/11] =?UTF-8?q?B=C3=AA=C5=9Fop:=20start=20T=C3=AAkil?=
+ =?UTF-8?q?=C3=AE=20with=20software=20rendering=20(avoids=20the=20zstd=20s?=
+ =?UTF-8?q?ymbol=20clash=20with=20Mesa)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ config/chroot_local-includes/usr/local/bin/tekili-besop | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/config/chroot_local-includes/usr/local/bin/tekili-besop b/config/chroot_local-includes/usr/local/bin/tekili-besop
+index 5e74b26bc16..09ef107fed6 100755
+--- a/config/chroot_local-includes/usr/local/bin/tekili-besop
++++ b/config/chroot_local-includes/usr/local/bin/tekili-besop
+@@ -16,4 +16,9 @@ if mountpoint -q "${PERSISTENT}" 2>/dev/null; then
+     export XDG_CONFIG_HOME="${BASE}/config"
+ fi
+ 
++# Draw the window without OpenGL. The messenger core bundles its own zstd
++# library; with OpenGL the system graphics driver (Mesa) would call into
++# that copy instead of the system one and the program would crash at start.
++export SKIKO_RENDER_API=SOFTWARE
++
+ exec /opt/tekili/bin/tekili "$@"
+-- 
+2.43.0
+

@@ -1,0 +1,66 @@
+# Bêşop: only these files may differ from tag 7.17 in branch besop-7.17 (exact paths or patterns with *).
+# Everything else in the Tails source tree must be identical. Checked by check-core-unchanged.sh.
+# --- Boot menu and pictures
+config/binary_local-hooks/10-syslinux_customize
+config/binary_local-includes/EFI/debian/grub.cfg
+config/binary_local-includes/EFI/debian/grub/splash.png
+data/splash.png
+data/splash.svg
+config/chroot_local-includes/usr/share/tails/bootx64.png
+config/chroot_local-includes/usr/share/tails/desktop_wallpaper.png
+config/chroot_local-includes/usr/share/tails/screensaver_background.png
+config/chroot_local-includes/usr/share/tails/tails-logo-flat-inverted.svg
+config/chroot_local-includes/usr/share/icons/tails-logo-drawing.svg
+config/chroot_local-includes/usr/share/icons/tor-connection.svg
+config/chroot_local-includes/usr/share/icons/hicolor/scalable/status/tor-connected-symbolic.svg
+config/chroot_local-includes/usr/share/icons/hicolor/scalable/status/tor-disconnected-symbolic.svg
+config/chroot_local-includes/usr/share/tails-installer/tails-liveusb-header.png
+config/chroot_local-includes/usr/share/icons/tails-backup.svg
+config/chroot_local-includes/usr/share/icons/tails-persistent-storage.svg
+config/chroot_local-includes/usr/share/pixmaps/tails-persistent-storage.svg
+config/chroot_local-includes/usr/share/pixmaps/tails-installer.svg
+config/chroot_local-includes/usr/share/pixmaps/whisperback.svg
+config/chroot_local-includes/usr/share/icons/hicolor/scalable/actions/tails-help.svg
+# --- Pictures in the "Tor connection" window (they come from the manual folder, the program code stays untouched)
+wiki/src/about/footprints.svg
+wiki/src/about/relays.svg
+wiki/src/about/walkie-talkie.svg
+# --- Colours (appearance only): programs, Welcome Screen, top bar and window list
+config/chroot_local-includes/usr/share/tails/tca/tca.css
+config/chroot_local-includes/usr/share/tails/persistent-storage/style.css
+config/chroot_local-includes/etc/skel/.config/gtk-4.0/gtk.css
+config/chroot_local-includes/usr/share/tails/greeter/greeter.css
+config/chroot_local-includes/usr/share/gnome-shell/extensions/besop-style@besop/metadata.json
+config/chroot_local-includes/usr/share/gnome-shell/extensions/besop-style@besop/extension.js
+config/chroot_local-includes/usr/share/gnome-shell/extensions/besop-style@besop/stylesheet.css
+# --- Visible sender name of three notifications (one line per file; content pinned in pinned.sha256)
+config/chroot_local-includes/usr/local/lib/tails-virt-notify-user
+config/chroot_local-includes/usr/local/lib/tails-low-ram-notify-user
+config/chroot_local-includes/usr/local/lib/tails-uefi-ca-notify-user
+# --- Text of the Tor Browser start page (two lines; content pinned in pinned.sha256, check-image.sh checks the result)
+config/chroot_local-includes/usr/share/tails/build/custom-about-tor/omni.patch
+# --- Welcome Screen, about window, desktop defaults
+config/chroot_local-hooks/16-greeter-besop
+config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/region_settings.py
+config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/translatable_window.py
+config/chroot_local-includes/usr/share/tails/greeter/main.ui.in
+config/chroot_local-includes/usr/local/bin/tails-about
+config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults
+config/chroot_local-includes/usr/share/applications/whisperback.desktop.in
+# --- Programs and services
+config/chroot_local-packageslists/tails-common.list
+config/chroot_local-hooks/53-besop-dienste
+# --- Têkilî
+config/chroot_local-hooks/54-besop-tekili
+config/chroot_local-includes/etc/tekili/system-tor
+config/chroot_local-includes/usr/local/bin/tekili-besop
+config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
+config/chroot_local-packages/tekili_*_amd64.deb
+# --- Version and translations
+debian/changelog
+po/de.po
+po/en.po
+po/en_US.po
+po/fr.po
+po/ku.po
+po/tr.po

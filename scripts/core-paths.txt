@@ -1,0 +1,94 @@
+# Security core of Tails: these paths must not differ from tag 7.17 in the Bêşop branch.
+# Paths relative to the Tails source tree. Checked by check-core-unchanged.sh.
+# --- Forced Tor and firewall
+config/chroot_local-includes/etc/ferm
+config/chroot_local-includes/etc/tor
+config/chroot_local-includes/etc/onion-grater.d
+config/chroot_local-includes/usr/local/lib/onion-grater
+config/chroot_local-includes/etc/resolv.conf
+config/chroot_local-includes/etc/NetworkManager
+config/chroot_local-includes/etc/sysctl.d
+config/chroot_local-includes/lib/live/config
+config/chroot_local-hooks/40-iptables
+config/chroot_local-hooks/09-torsocks-apps
+config/chroot_local-hooks/09-torsocks-configuration
+# --- Tor connection
+config/chroot_local-includes/usr/lib/python3/dist-packages/tca
+config/chroot_local-includes/usr/local/bin/tca
+config/chroot_local-includes/usr/local/lib/tca-portal
+config/chroot_local-includes/usr/local/lib/tails-get-network-time
+config/chroot_local-includes/usr/local/lib/tails-create-netns
+config/chroot_local-includes/usr/local/lib/tor_wait_until_bootstrapped
+config/chroot_local-includes/usr/local/lib/tor_variable
+config/chroot_local-includes/usr/local/lib/tor-pt-configuration-helper
+config/chroot_local-includes/usr/local/lib/tails-circumvention-settings
+config/chroot_local-includes/usr/local/lib/tails-dbus-proxy
+# --- Time
+config/chroot_local-includes/usr/local/lib/tails-set-date
+config/chroot_local-includes/usr/local/lib/tails-get-date
+config/chroot_local-includes/usr/local/sbin/htpdate
+config/chroot_local-includes/etc/default/htpdate.pools
+# --- Amnesia
+config/chroot_local-includes/usr/local/lib/initramfs-restore
+config/chroot_local-includes/usr/src/udev-watchdog.c
+config/chroot_local-includes/etc/memlockd.cfg
+config/chroot_local-includes/usr/share/initramfs-tools
+config/chroot_local-includes/etc/initramfs-tools
+config/chroot_local-hooks/05-replace_swapon
+config/chroot_local-hooks/52-udev-watchdog
+config/chroot_local-hooks/52-update-systemd-units
+config/chroot_local-includes/lib/systemd/system
+config/chroot_local-includes/usr/local/lib/initramfs-pre-shutdown-hook
+config/chroot_local-includes/usr/local/lib/udev-watchdog-wrapper
+# --- MAC address anonymization and network block at start
+config/chroot_local-includes/usr/local/lib/tails-spoof-mac
+config/chroot_local-includes/etc/udev/rules.d
+config/chroot_local-hooks/80-block-network
+config/chroot_local-includes/usr/local/lib/tails-unblock-network
+config/chroot_local-includes/etc/gdm3/PostLogin/Default
+# --- AppArmor
+config/chroot_local-includes/etc/apparmor.d
+config/chroot_local-patches
+config/chroot_local-hooks/44-remove-unused-AppArmor-profiles
+config/chroot_local-hooks/48-tweak-AppArmor-profiles
+config/chroot_local-hooks/99-cache-AppArmor-policy
+# --- Tor Browser and Unsafe Browser
+config/chroot_local-hooks/10-tbb
+config/chroot_local-hooks/11-localize_browser
+config/chroot_local-hooks/11-unsafe-browser
+config/chroot_local-hooks/13-customize-about-tor
+config/chroot_local-hooks/14-generate-tor-browser-profile
+config/chroot_local-hooks/15-tor-browser-bookmarks
+config/chroot_local-hooks/30-flatpak
+config/chroot_local-includes/etc/tor-browser
+config/chroot_local-includes/usr/share/tails/tor-browser-prefs.js
+config/chroot_local-includes/usr/share/tails/tbb-sha256sums.txt
+config/chroot_local-includes/usr/share/tails/tbb-dist-url.txt
+config/chroot_local-includes/usr/local/bin/tor-browser
+config/chroot_local-includes/usr/local/lib/tails-shell-library
+config/chroot_local-includes/usr/local/sbin/unsafe-browser
+config/chroot_local-includes/usr/share/tails/chroot-browsers
+config/chroot_local-includes/usr/local/lib/launch-tor-browser
+config/chroot_local-includes/usr/local/lib/generate-tor-browser-profile
+config/chroot_local-includes/usr/local/lib/tails-run-tor-browser-in-flatpak
+config/chroot_local-includes/usr/local/lib/unsafe-browser
+# --- Persistent Storage (logic and encryption)
+config/chroot_local-includes/usr/lib/python3/dist-packages/tps
+config/chroot_local-includes/etc/dbus-1
+config/chroot_local-includes/usr/local/lib/tpsd
+# --- Permissions, package sources, build system
+config/chroot_local-includes/etc/sudoers.d
+config/chroot_local-hooks/49-generate-sudoers
+config/chroot_local-includes/usr/local/lib/generate-sudoers
+config/chroot_local-hooks/99-permissions
+config/chroot_local-hooks/99-zzzzzz_permissions
+config/chroot_apt
+config/chroot_sources
+config/APT_snapshots.d
+config/base_branch
+config/variables
+config/chroot_local-preseed
+vagrant
+auto
+submodules
+Rakefile

@@ -1,0 +1,109 @@
+From 10f53009870072f37ef606a52f06f1582004442d Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:00:00 +0000
+Subject: [PATCH 01/11] =?UTF-8?q?B=C3=AA=C5=9Fop:=20drop=20Electrum,=20Aud?=
+ =?UTF-8?q?acity=20and=20Brasero;=20disable=20services=20that=20contact=20?=
+ =?UTF-8?q?the=20Tails=20servers?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Remove electrum, audacity and brasero from the package list.
+- New hook 53-besop-dienste masks tails-upgrade-frontend, tails-security-check
+  and tails-post-greeter-whisperback (user units). Tails code stays untouched.
+- Hide the WhisperBack launcher and remove it from the favourites.
+---
+ config/chroot_local-hooks/53-besop-dienste    | 26 +++++++++++++++++++
+ .../etc/dconf/db/local.d/00_Tails_defaults    |  2 +-
+ .../share/applications/whisperback.desktop.in |  1 +
+ .../tails-common.list                         |  3 ---
+ 4 files changed, 28 insertions(+), 4 deletions(-)
+ create mode 100755 config/chroot_local-hooks/53-besop-dienste
+
+diff --git a/config/chroot_local-hooks/53-besop-dienste b/config/chroot_local-hooks/53-besop-dienste
+new file mode 100755
+index 00000000000..06dd3fdcb2d
+--- /dev/null
++++ b/config/chroot_local-hooks/53-besop-dienste
+@@ -0,0 +1,26 @@
++#!/bin/sh
++
++set -e
++set -u
++
++# Bêşop: Dienste abschalten, die sich bei den Tails-Servern melden würden.
++#
++# - tails-upgrade-frontend: würde Tails-Upgrades suchen und über Bêşop spielen.
++# - tails-security-check:   fragt die Tails-Sicherheitsmeldungen ab.
++# - tails-post-greeter-whisperback: öffnet den Fehlerbericht an das Tails-Team.
++#
++# Der Tails-Code bleibt unverändert im Abbild; die Dienste werden nur
++# nicht mehr gestartet. Folge: Bêşop bekommt keine automatischen
++# Sicherheitsupdates, bis es ein eigenes Update-System gibt.
++
++echo "Bêşop: disabling services that would contact the Tails servers"
++
++for unit in \
++    tails-upgrade-frontend.service \
++    tails-security-check.service \
++    tails-post-greeter-whisperback.service; do
++    systemctl --global disable "${unit}"
++    systemctl --global mask "${unit}"
++    # Fail the build if masking did not work
++    [ "$(readlink "/etc/systemd/user/${unit}")" = /dev/null ]
++done
+diff --git a/config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults b/config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults
+index 1aa712eb7c7..f3f92c404f1 100644
+--- a/config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults
++++ b/config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults
+@@ -84,7 +84,7 @@ sleep-inactive-battery-type ='nothing'
+ 
+ [org/gnome/shell]
+ enabled-extensions = ['apps-menu@gnome-shell-extensions.gcampax.github.com', 'window-list@gnome-shell-extensions.gcampax.github.com', 'status-menu-helper@tails.boum.org', 'date@tails.boum.org', 'torstatus@tails.boum.org', 'no-overview@fthx']
+-favorite-apps=['org.boum.tails.TorBrowser.desktop', 'tca.desktop', 'org.boum.tails.PersistentStorage.desktop', 'tails-documentation.desktop', 'whisperback.desktop', 'tails-installer.desktop', 'thunderbird.desktop', 'org.gnome.World.Secrets.desktop', 'org.gnome.Nautilus.desktop']
++favorite-apps=['org.boum.tails.TorBrowser.desktop', 'tca.desktop', 'org.boum.tails.PersistentStorage.desktop', 'tails-documentation.desktop', 'tails-installer.desktop', 'thunderbird.desktop', 'org.gnome.World.Secrets.desktop', 'org.gnome.Nautilus.desktop']
+ 
+ [org/gnome/shell/extensions/ding]
+ icon-size='standard'
+diff --git a/config/chroot_local-includes/usr/share/applications/whisperback.desktop.in b/config/chroot_local-includes/usr/share/applications/whisperback.desktop.in
+index 2e3c42971e6..90d7ee31970 100644
+--- a/config/chroot_local-includes/usr/share/applications/whisperback.desktop.in
++++ b/config/chroot_local-includes/usr/share/applications/whisperback.desktop.in
+@@ -8,5 +8,6 @@ Exec=whisperback
+ Icon=whisperback
+ Categories=Application;System;
+ Terminal=false
++NoDisplay=true
+ StartupNotify=true
+ StartupWMClass=whisperback
+diff --git a/config/chroot_local-packageslists/tails-common.list b/config/chroot_local-packageslists/tails-common.list
+index bc38da9dd01..ac232418494 100644
+--- a/config/chroot_local-packageslists/tails-common.list
++++ b/config/chroot_local-packageslists/tails-common.list
+@@ -70,7 +70,6 @@ apparmor
+ apparmor-profiles
+ apparmor-profiles-extra
+ apt-transport-tor
+-audacity
+ bilibop-udev
+ bind9-host
+ celluloid
+@@ -86,7 +85,6 @@ dbus-user-session
+ desktop-base
+ dmz-cursor-theme
+ dosfstools
+-electrum
+ evince
+ exfatprogs
+ exiv2
+@@ -276,7 +274,6 @@ fonts-noto-ui-core
+ fonts-noto-unhinted
+ 
+ ### CD burning
+-brasero
+ cdrdao
+ 
+ ### Accessibility
+-- 
+2.43.0
+

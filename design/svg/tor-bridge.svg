@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="400" viewBox="0 0 350 400">
+<path d="M40 150C40 70 120 30 190 45s130 60 125 150-60 160-150 165S40 240 40 150z" fill="#0FA369" fill-opacity="0.13"/><path d="M35 290h95v60H35zM220 290h95v60h-95z" fill="#0A5C46"/><path d="M95 290C120 170 230 170 255 290" fill="none" stroke="#0A5C46" stroke-width="12" stroke-linecap="round"/><path d="M135 290v-62M175 290v-88M215 290v-62" stroke="#0A5C46" stroke-width="5" stroke-linecap="round"/><circle cx="70.00" cy="160.00" r="10.00" fill="#F5B301" fill-opacity="1.00"/>
+<circle cx="96.88" cy="137.88" r="9.00" fill="#F5B301" fill-opacity="0.89"/>
+<circle cx="124.37" cy="119.02" r="8.00" fill="#F5B301" fill-opacity="0.79"/>
+<circle cx="152.98" cy="106.00" r="7.00" fill="#F5B301" fill-opacity="0.68"/>
+<circle cx="182.98" cy="100.29" r="6.00" fill="#F5B301" fill-opacity="0.57"/>
+<circle cx="214.37" cy="101.88" r="5.00" fill="#F5B301" fill-opacity="0.46"/>
+<circle cx="246.88" cy="109.31" r="4.00" fill="#F5B301" fill-opacity="0.36"/>
+<circle cx="280.00" cy="120.00" r="3.00" fill="#F5B301" fill-opacity="0.25"/>
+</svg>

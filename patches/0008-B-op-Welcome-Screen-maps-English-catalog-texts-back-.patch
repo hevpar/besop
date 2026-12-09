@@ -1,0 +1,64 @@
+From 0049f6f163626f684e2f2a6e2a46dc62c8adfc60 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:00:00 +0000
+Subject: [PATCH 08/11] =?UTF-8?q?B=C3=AA=C5=9Fop:=20Welcome=20Screen=20map?=
+ =?UTF-8?q?s=20English=20catalog=20texts=20back=20to=20the=20source=20befo?=
+ =?UTF-8?q?re=20translating?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+English now has a message catalog (product name), and the Welcome Screen
+creates its widgets in English. Without this, texts containing the product
+name stayed English after switching to another language.
+---
+ .../tailsgreeter/translatable_window.py       | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+diff --git a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/translatable_window.py b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/translatable_window.py
+index aa934696a69..eefe7be99ff 100644
+--- a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/translatable_window.py
++++ b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/translatable_window.py
+@@ -136,9 +136,39 @@ class TranslatableWindow:
+         if widget.get_has_tooltip() and widget not in self.tooltips:
+             self.tooltips[widget] = widget.get_tooltip_text()
+ 
++    # Bêşop: English has a message catalog too (it replaces the product
++    # name). Widgets are created in the session language (English), so the
++    # texts stored by store_translations() may already be "translated". Map
++    # them back to the source text before looking up another language.
++    _source_texts: ClassVar[dict[str, str] | None] = None
++
++    @classmethod
++    def _source_text(cls, text):
++        if cls._source_texts is None:
++            try:
++                english = gettext.translation(
++                    TRANSLATION_DOMAIN,
++                    tailsgreeter.config.system_locale_dir,
++                    ["en"],
++                )
++                catalog = getattr(english, "_catalog", {})
++            except OSError:
++                catalog = {}
++            cls._source_texts = {
++                translated: source
++                for source, translated in catalog.items()
++                if isinstance(source, str)
++                and isinstance(translated, str)
++                and source
++                and translated != source
++            }
++        return cls._source_texts.get(text, text)
++
+     @classmethod
+     def gettext(cls, text):
+         """Return text, translated if possible"""
++        if text:
++            text = cls._source_text(text)
+         if cls.translation and text:
+             text = cls.translation.gettext(text)
+         return text
+-- 
+2.43.0
+

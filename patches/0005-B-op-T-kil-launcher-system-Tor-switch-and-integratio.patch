@@ -1,0 +1,140 @@
+From 25ebaee16d84bfd524e49e89270b91152a41bec3 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:00:00 +0000
+Subject: [PATCH 05/11] =?UTF-8?q?B=C3=AA=C5=9Fop:=20T=C3=AAkil=C3=AE=20lau?=
+ =?UTF-8?q?ncher,=20system-Tor=20switch=20and=20integration=20hook?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- /etc/tekili/system-tor tells Têkilî to use the system Tor (127.0.0.1:9050)
+  instead of starting its own Tor, which the firewall would block.
+- /usr/local/bin/tekili-besop keeps Têkilî's data in the Persistent folder
+  when the Persistent Storage is unlocked.
+- Hook 54-besop-tekili hides the package's own launcher, or removes ours
+  when the package is not part of the build.
+---
+ config/chroot_local-hooks/54-besop-tekili     | 27 +++++++++++++++++++
+ .../etc/dconf/db/local.d/00_Tails_defaults    |  2 +-
+ .../etc/tekili/system-tor                     |  9 +++++++
+ .../usr/local/bin/tekili-besop                | 19 +++++++++++++
+ .../share/applications/tekili-besop.desktop   | 18 +++++++++++++
+ 5 files changed, 74 insertions(+), 1 deletion(-)
+ create mode 100755 config/chroot_local-hooks/54-besop-tekili
+ create mode 100644 config/chroot_local-includes/etc/tekili/system-tor
+ create mode 100755 config/chroot_local-includes/usr/local/bin/tekili-besop
+ create mode 100644 config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
+
+diff --git a/config/chroot_local-hooks/54-besop-tekili b/config/chroot_local-hooks/54-besop-tekili
+new file mode 100755
+index 00000000000..ed0fed4900b
+--- /dev/null
++++ b/config/chroot_local-hooks/54-besop-tekili
+@@ -0,0 +1,27 @@
++#!/bin/sh
++
++set -e
++set -u
++
++# Bêşop: integrate the Têkilî messenger (installed from
++# config/chroot_local-packages). If the package is not part of this
++# build, remove our launcher so that no dead menu entry is left.
++
++if [ ! -x /opt/tekili/bin/tekili ]; then
++    echo "Bêşop: Têkilî is not installed, removing its launcher"
++    rm -f /usr/share/applications/tekili-besop.desktop \
++        /usr/local/bin/tekili-besop
++    rm -rf /etc/tekili
++    exit 0
++fi
++
++echo "Bêşop: integrating Têkilî"
++
++# Only our launcher (which handles the Persistent folder) is shown.
++find /usr/share/applications /usr/local/share/applications \
++    -maxdepth 1 -name 'tekili-tekili.desktop' -delete 2>/dev/null || :
++
++# Têkilî must find the switch that makes it use the system Tor.
++grep -qx '127.0.0.1:9050' /etc/tekili/system-tor
++[ -f /opt/tekili/lib/tekili.png ] || sed -i 's|^Icon=.*|Icon=chat-symbolic|' \
++    /usr/share/applications/tekili-besop.desktop
+diff --git a/config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults b/config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults
+index f3f92c404f1..57db0aeec9b 100644
+--- a/config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults
++++ b/config/chroot_local-includes/etc/dconf/db/local.d/00_Tails_defaults
+@@ -84,7 +84,7 @@ sleep-inactive-battery-type ='nothing'
+ 
+ [org/gnome/shell]
+ enabled-extensions = ['apps-menu@gnome-shell-extensions.gcampax.github.com', 'window-list@gnome-shell-extensions.gcampax.github.com', 'status-menu-helper@tails.boum.org', 'date@tails.boum.org', 'torstatus@tails.boum.org', 'no-overview@fthx']
+-favorite-apps=['org.boum.tails.TorBrowser.desktop', 'tca.desktop', 'org.boum.tails.PersistentStorage.desktop', 'tails-documentation.desktop', 'tails-installer.desktop', 'thunderbird.desktop', 'org.gnome.World.Secrets.desktop', 'org.gnome.Nautilus.desktop']
++favorite-apps=['org.boum.tails.TorBrowser.desktop', 'tca.desktop', 'tekili-besop.desktop', 'org.boum.tails.PersistentStorage.desktop', 'tails-documentation.desktop', 'tails-installer.desktop', 'thunderbird.desktop', 'org.gnome.World.Secrets.desktop', 'org.gnome.Nautilus.desktop']
+ 
+ [org/gnome/shell/extensions/ding]
+ icon-size='standard'
+diff --git a/config/chroot_local-includes/etc/tekili/system-tor b/config/chroot_local-includes/etc/tekili/system-tor
+new file mode 100644
+index 00000000000..621f3297b93
+--- /dev/null
++++ b/config/chroot_local-includes/etc/tekili/system-tor
+@@ -0,0 +1,9 @@
++# Bêşop: Têkilî must not start its own Tor here. The firewall only lets
++# the system Tor reach the network, so Têkilî connects through the
++# system-wide SOCKS port of Tor.
++#
++# Line 1: "127.0.0.1:<port>" (only the loopback address is accepted).
++# Line 2 (optional): "ready-file=<path>", a file that exists once the
++# system Tor is connected to the Tor network.
++127.0.0.1:9050
++ready-file=/run/tor-has-bootstrapped/done
+diff --git a/config/chroot_local-includes/usr/local/bin/tekili-besop b/config/chroot_local-includes/usr/local/bin/tekili-besop
+new file mode 100755
+index 00000000000..5e74b26bc16
+--- /dev/null
++++ b/config/chroot_local-includes/usr/local/bin/tekili-besop
+@@ -0,0 +1,19 @@
++#!/bin/sh
++# Bêşop: start Têkilî. If the Persistent Storage is unlocked and its
++# "Persistent" folder is available, Têkilî keeps its account and messages
++# there (encrypted with the Persistent Storage). Otherwise everything is
++# forgotten at shutdown, like the rest of the session.
++
++set -eu
++
++PERSISTENT="${HOME}/Persistent"
++
++if mountpoint -q "${PERSISTENT}" 2>/dev/null; then
++    BASE="${PERSISTENT}/Tekili"
++    mkdir -p "${BASE}/data" "${BASE}/config"
++    chmod 700 "${BASE}" "${BASE}/data" "${BASE}/config"
++    export XDG_DATA_HOME="${BASE}/data"
++    export XDG_CONFIG_HOME="${BASE}/config"
++fi
++
++exec /opt/tekili/bin/tekili "$@"
+diff --git a/config/chroot_local-includes/usr/share/applications/tekili-besop.desktop b/config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
+new file mode 100644
+index 00000000000..4849ebae245
+--- /dev/null
++++ b/config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
+@@ -0,0 +1,18 @@
++[Desktop Entry]
++Type=Application
++Name=Têkilî
++GenericName=Messenger
++GenericName[ku]=Peyamber
++GenericName[de]=Messenger
++GenericName[fr]=Messagerie
++GenericName[tr]=Mesajlaşma
++Comment=Private messenger over Tor
++Comment[ku]=Peyambera taybet bi rêya Tor
++Comment[de]=Privater Messenger über Tor
++Comment[fr]=Messagerie privée via Tor
++Comment[tr]=Tor üzerinden özel mesajlaşma
++Exec=/usr/local/bin/tekili-besop
++Icon=/opt/tekili/lib/tekili.png
++Terminal=false
++Categories=Network;InstantMessaging;
++StartupWMClass=tekili
+-- 
+2.43.0
+
