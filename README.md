@@ -1,6 +1,6 @@
 # Bêşop
 
-Bêşop ("without a trace") is a live system that runs from a USB stick, in Kurmanji. It is published by Hevpar, a small group that makes free software in the Kurdish language.
+Bêşop ("without a trace") is a live system that runs from a USB stick, in Kurmanji. It is published by Hevpar, a small group that makes free software in the Kurdish language. Bêşop was developed and is published by Senar Zagros.
 
 Bêşop is based on [Tails](https://tails.net) 7.17. **Bêşop is not made by the Tails project and is not endorsed by it.** Tails is a trademark of its owners; the name is used here only to say what Bêşop is built on.
 
@@ -12,7 +12,7 @@ This is a test version. Please read this before you use it:
 * The Kurmanji translation is a first draft and needs review by native speakers.
 * 7.17+besop4 is the first version that is published as an image.
 * Têkilî in the image is the desktop version 7.1.3 (build 39506) with one Bêşop patch: it uses the system Tor instead of starting its own (`tekili/`).
-* Peyv 0.10.4 is in the image: a Kurmanji document editor with offline spell checking, by Merg, published by Hevpar, licensed under GPL-3.0-or-later. It runs without network access. Its sandbox stays on and it adds no setuid program. Some parts of the Peyv interface still show Turkish labels; this will be fixed in a later version.
+* Peyv 0.10.4 is in the image: a Kurmanji document editor with offline spell checking, by Merg, a developer of Hevpar, licensed under GPL-3.0-or-later. It runs without network access. Its sandbox stays on and it adds no setuid program. Some parts of the Peyv interface still show Turkish labels; this will be fixed in a later version.
 * Bêşop has its own automatic upgrades (see [Updates](#updates)). Bêşop gets security fixes from Tails only when Hevpar publishes a new version. The Tails security check and the error report (WhisperBack) are switched off. **An outdated Bêşop is not safe.**
 * The upgrade path was tested in a virtual machine only, with a test address. The first real upgrade will be the one after 7.17+besop4. Until then it is not proven that it works on every stick; if it fails, write the new image to the stick by hand.
 * The build of the image has not been shown to be bit-for-bit reproducible.
