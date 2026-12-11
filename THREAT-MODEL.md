@@ -1,6 +1,6 @@
 # Bêşop: threat model
 
-This applies to Bêşop 7.17+besop3 (live system based on Tails 7.17) and to the Têkilî messenger included in it. It describes what Bêşop protects, against whom, and where the protection ends. Any difference between this document and the code is a bug.
+This applies to Bêşop 7.17+besop4 (live system based on Tails 7.17) and to the Têkilî messenger and the Peyv editor included in it. It describes what Bêşop protects, against whom, and where the protection ends. Any difference between this document and the code is a bug.
 
 ## 1. What is protected
 
@@ -40,6 +40,12 @@ This applies to Bêşop 7.17+besop3 (live system based on Tails 7.17) and to the
 * **Limits:** GitHub sees requests from the Tor network (not the IP address of the user). Whoever holds the update key could push an update to all sticks, so the key is never stored in the repository. The key has no expiry date and cannot be revoked inside the image; a new key would need a newly written image or an update signed with the old key. The description carries no date: whoever controls the address `hevpar.github.io` could keep delivering an older, validly signed description and so hold back an update, but could not make a stick install anything unsigned. The upgrade path was tested in a virtual machine only. Bêşop gets security fixes from Tails only when Hevpar publishes a new version.
 * The Tails security check and the error report (WhisperBack) stay switched off.
 
+### 2.7 Documents in the Peyv editor
+* Peyv 0.10.4 is a document editor with offline spell checking for Kurmanji. It edits files locally. When the Persistent Storage is unlocked and its feature "Persistent Folder" is turned on, Peyv keeps its settings and its list of recent documents in the Persistent folder (encrypted with the Persistent Storage); otherwise they are forgotten at shutdown like the rest of the session. Recovery copies of unsaved documents are not kept across a restart: save your documents yourself.
+* Peyv makes no network requests: they are blocked inside the program, and the Tails firewall allows nothing outside Tor anyway. A link in a document is opened only after a click and a question that shows the full address.
+* The Chromium sandbox of Peyv stays on. It uses unprivileged user namespaces; there is no setuid helper. `scripts/check-image.sh` checks that the image contains no setuid or setgid file that Tails 7.17 does not contain.
+* **Limits:** Peyv has no AppArmor profile of its own. A malicious document that breaks out of the renderer sandbox would run with the rights of the user: it could read everything the user can read, including the unlocked Persistent Storage, and send it out through Tor. Do not open documents from people you do not know.
+
 ## 3. What Bêşop does NOT protect against
 
 | Threat | Why not | What helps |
@@ -53,7 +59,7 @@ This applies to Bêşop 7.17+besop3 (live system based on Tails 7.17) and to the
 | A running, unlocked stick is seized | Everything is open in memory | In danger, pull out the stick (Tails emergency shutdown) |
 | Cold boot attack on memory right after switching off | Tails wipes memory at shutdown, but not on power loss | Shut down properly |
 | Availability (servers delete, the network blocks Tor) | An attacker can always disrupt | Tor bridges, send again |
-| Bugs in Tails, Tor, SimpleX | Third-party code | Update quickly; **an outdated Bêşop is not safe**, see section 2.6 |
+| Bugs in Tails, Tor, SimpleX, Peyv and its Electron runtime | Third-party code | Update quickly; **an outdated Bêşop is not safe**, see section 2.6 |
 | Bugs in the Bêşop changes | Own code | Small changes, the Tails core is checked to be unchanged (`scripts/check-core-unchanged.sh`, `scripts/check-image.sh`) |
 
 ## 4. Assumptions
@@ -64,4 +70,4 @@ This applies to Bêşop 7.17+besop3 (live system based on Tails 7.17) and to the
 
 ## Kurmancî (kurte)
 
-Bêşop naveroka peyam û pelan, kî bi kê re diaxive û navnîşana IP diparêze. Hemû tişt di ser tora Tor re diçe; Depoya Daîmî bi şîfre ye; piştî girtinê li ser komputerê tu şop namîne. Bêşop **naparêze** li hember: nermalava xerab an hardware ya guhertî, kesê ku peyamên te belav dike, zorê, wêneya ekranê, û Bêşopeke kevn. Nûkirinên otomatîk bi rêya Tor û bi mifteya nûkirinê ya Bêşop têne kontrolkirin; lê çareseriyên ewlehiyê yên Tails tenê bi guhertoyeke nû ya Hevpar digihîjin, ji ber vê yekê nûkirinan zû saz bike. Ji bo Depoya Daîmî şîfreyeke dirêj ji herî kêm şeş peyvan hilbijêre.
+Bêşop naveroka peyam û pelan, kî bi kê re diaxive û navnîşana IP diparêze. Hemû tişt di ser tora Tor re diçe; Depoya Daîmî bi şîfre ye; piştî girtinê li ser komputerê tu şop namîne. Bêşop **naparêze** li hember: nermalava xerab an hardware ya guhertî, kesê ku peyamên te belav dike, zorê, wêneya ekranê, û Bêşopeke kevn. Nûkirinên otomatîk bi rêya Tor û bi mifteya nûkirinê ya Bêşop têne kontrolkirin; lê çareseriyên ewlehiyê yên Tails tenê bi guhertoyeke nû ya Hevpar digihîjin, ji ber vê yekê nûkirinan zû saz bike. Ji bo Depoya Daîmî şîfreyeke dirêj ji herî kêm şeş peyvan hilbijêre. Peyv, bernameya nivîsandina belgeyan, bêyî înternetê dixebite; belgeyên ji kesên nenas tê de veneke.

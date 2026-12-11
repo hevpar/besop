@@ -1,7 +1,7 @@
 From 999a51507b194367c57e9af76ae7ab02e1841267 Mon Sep 17 00:00:00 2001
 From: Hevpar <366860586+hevpar@users.noreply.github.com>
 Date: Wed, 9 Dec 2026 12:00:00 +0000
-Subject: [PATCH 10/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20start=20T=C3=AAkil?=
+Subject: [PATCH 10/23] =?UTF-8?q?B=C3=AA=C5=9Fop:=20start=20T=C3=AAkil?=
  =?UTF-8?q?=C3=AE=20with=20software=20rendering=20(avoids=20the=20zstd=20s?=
  =?UTF-8?q?ymbol=20clash=20with=20Mesa)?=
 MIME-Version: 1.0

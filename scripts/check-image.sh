@@ -1,15 +1,22 @@
 #!/bin/bash
 # Checks a finished Bêşop image from the outside, without starting or modifying it.
-#   check-image.sh <besop.img> <original-tails.img> [with-tekili|without-tekili]
-# 1. Content: name, languages, disabled services, removed programs, Kurmanji packages, Têkilî,
-#    own update function (key, service switched on, only Bêşop addresses in the upgrader).
+#   check-image.sh <besop.img> <original-tails.img> [with-tekili|without-tekili] [with-peyv|without-peyv]
+# 1. Content: name, languages, disabled services, removed programs, Kurmanji packages, Têkilî, Peyv,
+#    own update function (key, service switched on, only Bêşop addresses in the upgrader),
+#    no setuid or setgid file other than those of the original.
 # 2. Security core in the image: the runtime files of the core (firewall, Tor, AppArmor, sudo rules,
 #    Tor Browser, MAC address anonymization, storage encryption) are extracted from both images and compared.
 # Needs mtools and squashfs-tools, no root. Works in a temporary folder that is removed at the end.
 set -euo pipefail
-B="${1:?Bêşop image missing}"; O="${2:?original image missing}"; TEK="${3:-with-tekili}"
+B="${1:?Bêşop image missing}"; O="${2:?original image missing}"; TEK="${3:-with-tekili}"; PEY="${4:-with-peyv}"
 [ -f "$B" ] && [ -f "$O" ] || { echo "Image missing."; exit 2; }
 case "$TEK" in with-tekili|without-tekili) ;; *) echo "with-tekili or without-tekili"; exit 2;; esac
+case "$PEY" in with-peyv|without-peyv) ;; *) echo "with-peyv or without-peyv"; exit 2;; esac
+# Peyv: permissions of the Chromium sandbox helper, as set by the hook 55-besop-peyv (PEYV_SANDBOX_HELPER_MODE=0755,
+# so no setuid; the sandbox uses user namespaces). If it is changed to 4755 there, put "-rwsr-xr-x root/root" here
+# and the path /opt/Peyv/chrome-sandbox in PEYV_SETUID_ALLOWED.
+PEYV_SANDBOX_EXPECTED="-rwxr-xr-x root/root"
+PEYV_SETUID_ALLOWED=""
 H="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; W="$(mktemp -d)"; mkdir -p "$W/b" "$W/o"
 trap 'rm -rf "$W"' EXIT
 ERRORS=0
@@ -34,11 +41,21 @@ CONTENT=(etc/os-release etc/systemd/user usr/share/tails/greeter/supported_local
   etc/tekili opt/tekili/bin usr/local/bin/tekili-besop etc/apt/sources.list.d etc/apt/sources.list
   usr/share/besop usr/local/share/perl usr/local/bin/tails-upgrade-frontend-wrapper usr/local/bin/tails-upgrade-frontend
   usr/local/bin/tails-iuk-get-upgrade-description-file usr/lib/systemd/user/tails-upgrade-frontend.service
-  usr/share/X11/xkb/rules/evdev.xml usr/lib/python3/dist-packages/tailsgreeter/settings usr/share/doc/besop var/lib/dpkg/status)
+  usr/share/X11/xkb/rules/evdev.xml usr/lib/python3/dist-packages/tailsgreeter/settings usr/share/doc/besop var/lib/dpkg/status
+  usr/local/bin/peyv-besop usr/share/mime/packages/org.hevpar.peyv.xml opt/Peyv/LICENSE opt/Peyv/version
+  opt/Peyv/resources/app/LICENSE)
 # shellcheck disable=SC2068
 unsquashfs -q -n -no-xattrs -ignore-errors -d "$W/b/r" "$W/b.squashfs" ${CORE[@]} ${CONTENT[@]} >/dev/null 2>&1 || true
 # shellcheck disable=SC2068
 unsquashfs -q -n -no-xattrs -ignore-errors -d "$W/o/r" "$W/o.squashfs" ${CORE[@]} >/dev/null 2>&1 || true
+# File lists of both images with permissions and owners (list only, nothing extracted), for setuid and /opt/Peyv
+unsquashfs -lls -n -d "" "$W/b.squashfs" > "$W/b.list"
+unsquashfs -lls -n -d "" "$W/o.squashfs" > "$W/o.list"
+[ "$(wc -l < "$W/b.list")" -gt 100000 ] && [ "$(wc -l < "$W/o.list")" -gt 100000 ] || { echo "File list of the images incomplete."; exit 2; }
+# Permissions and owner of one entry in the list, for example "-rwxr-xr-x root/root"
+perms() { grep -F " $2" "$W/$1.list" | awk -v p="$2" 'index($0, " -> ")==0 && substr($0, length($0)-length(p)+1)==p && substr($0, length($0)-length(p), 1)==" " {print $1" "$2; exit}' || true; }
+# All regular files with the setuid or setgid bit
+special_perms() { grep -E '^-(..[sS]|.....[sS])' "$W/$1.list" | sed -nE 's#^-[^ ]+ +[^ ]+ +[0-9]+ +[0-9-]+ +[0-9:]+ +(/.*)$#\1#p' | LC_ALL=C sort || true; }
 
 echo "== 1. Content =="
 grep -q "^menuentry 'Bêşop " "$W/grub.cfg" && ! grep -q "^menuentry 'Tails" "$W/grub.cfg" && good "boot menu says Bêşop" || bad "boot menu"
@@ -104,6 +121,38 @@ if [ "$TEK" = with-tekili ]; then
 else
   [ ! -e "$W/b/r/opt/tekili" ] && [ ! -e "$W/b/r/etc/tekili" ] && good "Têkilî not in the image (as intended)" || bad "Têkilî leftovers in the image"
 fi
+A="$W/b/r/usr/share/applications"
+PEYV_MENU="$(grep -l -i -E '^Exec=.*peyv' "$A"/*.desktop 2>/dev/null | xargs -r -n1 basename | LC_ALL=C sort | tr '\n' ' ' || true)"
+if [ "$PEY" = with-peyv ]; then
+  R="$(perms b /opt/Peyv/peyv)"
+  [[ "$R" =~ ^-r.x.-x.-x\ root/root$ ]] && good "Peyv program in the image and executable ($R)" || bad "Peyv program /opt/Peyv/peyv missing or not executable (${R:-missing})"
+  S="$W/b/r/usr/local/bin/peyv-besop"
+  [ -f "$S" ] && [ -x "$S" ] && [ ! -L "$S" ] && grep -q '^exec /opt/Peyv/peyv' "$S" && ! grep -v '^[[:space:]]*#' "$S" | grep -q -- '--no-sandbox' \
+    && good "Peyv launcher in the image (without --no-sandbox)" || bad "Peyv launcher missing, not executable or switches the sandbox off"
+  grep -qx 'Exec=/usr/local/bin/peyv-besop %F' "$A/peyv-besop.desktop" 2>/dev/null \
+    && good "Peyv menu entry in the image (through the launcher)" || bad "Peyv menu entry missing or does not start through the launcher"
+  [ "$PEYV_MENU" = "peyv-besop.desktop " ] && [ ! -e "$A/org.hevpar.peyv.desktop" ] && ! grep -q ' /usr/local/share/applications/org.hevpar.peyv.desktop$' "$W/b.list" \
+    && good "Exactly one Peyv menu entry" || bad "Not exactly one Peyv menu entry: ${PEYV_MENU:-none}"
+  R="$(perms b /opt/Peyv/chrome-sandbox)"
+  [ "$R" = "$PEYV_SANDBOX_EXPECTED" ] && good "Chromium sandbox helper with the intended permissions ($R)" || bad "Chromium sandbox helper: ${R:-missing} instead of $PEYV_SANDBOX_EXPECTED"
+  grep -qE '^peyv[[:space:]]' "$W/b.packages" && good "package present: peyv ($(awk '$1=="peyv"{print $2}' "$W/b.packages"))" || bad "package missing: peyv"
+  grep -q 'GNU GENERAL PUBLIC LICENSE' "$W/b/r/opt/Peyv/resources/app/LICENSE" 2>/dev/null && [ -s "$W/b/r/opt/Peyv/LICENSE" ] \
+    && grep -q '\*\.peyv' "$W/b/r/usr/share/mime/packages/org.hevpar.peyv.xml" 2>/dev/null && grep -q '\*\.hejmar' "$W/b/r/usr/share/mime/packages/org.hevpar.peyv.xml" \
+    && good "Peyv: licenses and file types .peyv/.hejmar in the image (Electron $(cat "$W/b/r/opt/Peyv/version" 2>/dev/null))" || bad "Peyv: license or file types missing"
+else
+  ! grep -qE ' /opt/Peyv(/|$)' "$W/b.list" && [ ! -e "$W/b/r/usr/local/bin/peyv-besop" ] && [ -z "$PEYV_MENU" ] && ! grep -qE '^peyv[[:space:]]' "$W/b.packages" \
+    && good "Peyv not in the image (as intended)" || bad "Peyv leftovers in the image"
+fi
+# setuid and setgid: compared with the original no file may be added, except the one in PEYV_SETUID_ALLOWED (only with Peyv).
+ADDED="$(LC_ALL=C comm -13 <(special_perms o) <(special_perms b))"
+NOT_ALLOWED=""
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  [ "$PEY" = with-peyv ] && [ -n "$PEYV_SETUID_ALLOWED" ] && [ "$f" = "$PEYV_SETUID_ALLOWED" ] && continue
+  NOT_ALLOWED="$NOT_ALLOWED $f"
+done <<<"$ADDED"
+[ "$(special_perms o | wc -l)" -ge 5 ] || bad "setuid list of the original implausibly short"
+[ -z "$NOT_ALLOWED" ] && good "No additional setuid or setgid file compared with the original (${ADDED:-none})" || bad "Additional setuid or setgid files:$NOT_ALLOWED"
 
 echo "== 2. Security core in the image against the original =="
 # AppArmor profiles of LibreOffice: they come from the Debian package libreoffice-common, not from Tails. When a

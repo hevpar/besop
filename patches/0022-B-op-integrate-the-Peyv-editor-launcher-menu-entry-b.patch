@@ -1,0 +1,162 @@
+From e79538e28771c70e944ddabd95222f0f054f74a9 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 12:00:00 +0000
+Subject: [PATCH 22/23] =?UTF-8?q?B=C3=AA=C5=9Fop:=20integrate=20the=20Peyv?=
+ =?UTF-8?q?=20editor=20(launcher,=20menu=20entry,=20build=20hook)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The launcher keeps Peyv's data in the Persistent folder when the
+Persistent Storage is unlocked. The build hook checks the package,
+keeps only our menu entry and removes the setuid bit from the Chromium
+sandbox helper: the user namespace sandbox is used instead.
+---
+ config/chroot_local-hooks/55-besop-peyv       | 73 +++++++++++++++++++
+ .../usr/local/bin/peyv-besop                  | 30 ++++++++
+ .../usr/share/applications/peyv-besop.desktop | 16 ++++
+ 3 files changed, 119 insertions(+)
+ create mode 100755 config/chroot_local-hooks/55-besop-peyv
+ create mode 100755 config/chroot_local-includes/usr/local/bin/peyv-besop
+ create mode 100644 config/chroot_local-includes/usr/share/applications/peyv-besop.desktop
+
+diff --git a/config/chroot_local-hooks/55-besop-peyv b/config/chroot_local-hooks/55-besop-peyv
+new file mode 100755
+index 00000000000..93872bd98f6
+--- /dev/null
++++ b/config/chroot_local-hooks/55-besop-peyv
+@@ -0,0 +1,73 @@
++#!/bin/sh
++
++set -e
++set -u
++
++# Bêşop: integrate the Peyv editor (installed from
++# config/chroot_local-packages). If the package is not part of this
++# build, remove our launcher so that no dead menu entry is left.
++
++if [ ! -e /opt/Peyv ]; then
++    echo "Bêşop: Peyv is not installed, removing its launcher"
++    rm -f /usr/share/applications/peyv-besop.desktop \
++        /usr/local/bin/peyv-besop
++    exit 0
++fi
++
++echo "Bêşop: integrating Peyv"
++
++# The package, the program, its licenses and our launcher must be there.
++dpkg-query --show --showformat='${Status}\n' peyv | grep -qx 'install ok installed'
++[ -x /opt/Peyv/peyv ]
++[ -f /opt/Peyv/resources/app/LICENSE ]
++[ -f /opt/Peyv/LICENSE ]
++[ -f /usr/share/doc/peyv/copyright ]
++[ -x /usr/local/bin/peyv-besop ]
++[ -f /usr/share/applications/peyv-besop.desktop ]
++# Our menu entry announces .peyv and .hejmar, so their MIME types must exist.
++grep -q 'application/x-peyv-document' /usr/share/mime/packages/org.hevpar.peyv.xml
++grep -q 'application/x-peyv-hejmar' /usr/share/mime/packages/org.hevpar.peyv.xml
++
++# Only our launcher (which handles the Persistent folder) is shown.
++rm -f /usr/share/applications/org.hevpar.peyv.desktop \
++    /usr/local/share/applications/org.hevpar.peyv.desktop
++OTHERS="$(grep -l -i -E '^Exec=.*peyv' /usr/share/applications/*.desktop \
++    | grep -v -x '/usr/share/applications/peyv-besop.desktop' || :)"
++if [ -n "${OTHERS}" ]; then
++    echo "Bêşop: unexpected Peyv menu entries: ${OTHERS}" >&2
++    exit 1
++fi
++if command -v update-desktop-database >/dev/null 2>&1; then
++    update-desktop-database -q /usr/share/applications
++fi
++
++[ -f /usr/share/icons/hicolor/256x256/apps/org.hevpar.peyv.png ] \
++    || sed -i 's|^Icon=.*|Icon=accessories-text-editor|' \
++        /usr/share/applications/peyv-besop.desktop
++
++# Chromium sandbox helper. This is the one place where the choice is made.
++#
++# Chromium first tries its sandbox based on unprivileged user namespaces
++# and only falls back to the setuid helper chrome-sandbox when user
++# namespaces are not available. Tails allows unprivileged user namespaces
++# for unconfined programs (bubblewrap is not setuid there and Tor Browser
++# runs in a Flatpak sandbox), so the helper is not needed and loses the
++# setuid bit that the package's postinst gives it: no new setuid root
++# program in the image.
++#
++# If Peyv ever fails to start with "No usable sandbox", set 4755 here
++# (the helper runs setuid root, as upstream Chromium intends) and allow
++# /opt/Peyv/chrome-sandbox as setuid file in the image check.
++# Never start Peyv with --no-sandbox instead.
++PEYV_SANDBOX_HELPER_MODE=0755
++chown root:root /opt/Peyv/chrome-sandbox
++chmod "${PEYV_SANDBOX_HELPER_MODE}" /opt/Peyv/chrome-sandbox
++[ "$(stat -c '%a' /opt/Peyv/chrome-sandbox)" = "${PEYV_SANDBOX_HELPER_MODE#0}" ]
++
++# Nothing else from the package may be setuid or setgid.
++SPECIAL="$(find /opt/Peyv -xdev -type f -perm /6000 \
++    ! -path /opt/Peyv/chrome-sandbox)"
++if [ -n "${SPECIAL}" ]; then
++    echo "Bêşop: unexpected setuid or setgid files in /opt/Peyv: ${SPECIAL}" >&2
++    exit 1
++fi
+diff --git a/config/chroot_local-includes/usr/local/bin/peyv-besop b/config/chroot_local-includes/usr/local/bin/peyv-besop
+new file mode 100755
+index 00000000000..59e110754a3
+--- /dev/null
++++ b/config/chroot_local-includes/usr/local/bin/peyv-besop
+@@ -0,0 +1,30 @@
++#!/bin/sh
++# Bêşop: start the Peyv editor. If the Persistent Storage is unlocked and
++# its "Persistent" folder is available, Peyv keeps its settings, recovery
++# copies and reader library there (encrypted with the Persistent Storage).
++# Otherwise everything stays in the home folder and is forgotten at
++# shutdown, like the rest of the session.
++#
++# Files given on the command line (for example a double click on a .peyv
++# or .hejmar file) are passed on unchanged.
++#
++# Chromium's sandbox stays on: it uses unprivileged user namespaces, which
++# Tails allows for unconfined programs. This launcher never adds
++# --no-sandbox. See config/chroot_local-hooks/55-besop-peyv for the
++# sandbox helper.
++
++set -eu
++
++PERSISTENT="${HOME}/Persistent"
++
++if mountpoint -q "${PERSISTENT}" 2>/dev/null; then
++    BASE="${PERSISTENT}/Peyv"
++    # If the folder cannot be prepared (for example a read-only storage),
++    # fall back to the home folder instead of not starting at all.
++    if mkdir -p "${BASE}/user-data" 2>/dev/null \
++        && chmod 700 "${BASE}" "${BASE}/user-data" 2>/dev/null; then
++        exec /opt/Peyv/peyv "--user-data-dir=${BASE}/user-data" "$@"
++    fi
++fi
++
++exec /opt/Peyv/peyv "$@"
+diff --git a/config/chroot_local-includes/usr/share/applications/peyv-besop.desktop b/config/chroot_local-includes/usr/share/applications/peyv-besop.desktop
+new file mode 100644
+index 00000000000..75ca39bd98b
+--- /dev/null
++++ b/config/chroot_local-includes/usr/share/applications/peyv-besop.desktop
+@@ -0,0 +1,16 @@
++[Desktop Entry]
++Type=Application
++Name=Peyv
++GenericName=Document editor
++GenericName[ku]=Nivîsandina belgeyan
++GenericName[de]=Dokumenteditor
++Comment=Kurmancî document editor and spell checker, works offline
++Comment[ku]=Nivîsandin û rastnivîsa Kurmancî, bêyî înternetê
++Comment[de]=Editor mit Rechtschreibprüfung für Kurmancî, ohne Internet
++Exec=/usr/local/bin/peyv-besop %F
++Icon=org.hevpar.peyv
++Terminal=false
++Categories=Office;WordProcessor;
++MimeType=application/x-peyv-document;application/x-peyv-hejmar;
++Keywords=Kurdish;Kurmanji;Kurmancî;Kurdî;spell;editor;
++StartupWMClass=org.hevpar.peyv
+-- 
+2.43.0
+

@@ -61,7 +61,7 @@ while read -r sum p; do
   ACTUAL="$(git cat-file blob "$Z:$p" 2>/dev/null | sha256sum | cut -d' ' -f1)"
   [ "$ACTUAL" = "$sum" ] || { echo "FINDING (pinned file has different content): $p"; FINDINGS=$((FINDINGS+1)); }
 done < "$H/pinned.sha256"
-[ "$F" -ge 12 ] || { echo "List of pinned files is missing or too short ($F)."; exit 2; }
+[ "$F" -ge 15 ] || { echo "List of pinned files is missing or too short ($F)."; exit 2; }
 
 if [ "$FINDINGS" -gt 0 ]; then echo "ERROR: $FINDINGS difference(s). Do not build."; exit 1; fi
 echo "✓ Security core unchanged: differences only in the $(git diff --no-renames --name-only "$M" "$Z" | wc -l) allowed files, $N core paths identical to tag $TAG ($(git rev-parse --short "$Z"))."

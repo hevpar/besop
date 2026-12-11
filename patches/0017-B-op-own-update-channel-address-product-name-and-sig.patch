@@ -1,7 +1,7 @@
 From 67586fec0e142ae55c805cb72d95d516e05dc111 Mon Sep 17 00:00:00 2001
 From: Hevpar <366860586+hevpar@users.noreply.github.com>
 Date: Thu, 10 Dec 2026 12:00:00 +0000
-Subject: [PATCH 17/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20own=20update=20channel?=
+Subject: [PATCH 17/23] =?UTF-8?q?B=C3=AA=C5=9Fop:=20own=20update=20channel?=
  =?UTF-8?q?=20(address,=20product=20name=20and=20signing=20key)?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

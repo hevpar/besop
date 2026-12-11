@@ -59,6 +59,11 @@ config/chroot_local-includes/etc/tekili/system-tor
 config/chroot_local-includes/usr/local/bin/tekili-besop
 config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
 config/chroot_local-packages/tekili_*_amd64.deb
+# --- Peyv (launcher and hook pinned in pinned.sha256)
+config/chroot_local-hooks/55-besop-peyv
+config/chroot_local-includes/usr/local/bin/peyv-besop
+config/chroot_local-includes/usr/share/applications/peyv-besop.desktop
+config/chroot_local-packages/peyv_*_amd64.deb
 # --- Written offer for the source code (GPL), text only
 config/chroot_local-includes/usr/share/doc/besop/SOURCE-OFFER.txt
 # --- Version and translations
