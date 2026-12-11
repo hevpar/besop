@@ -1,0 +1,272 @@
+From 2f79d7182b9f4a490c8ba2d7a0121ce00bbfb7b4 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 12:00:00 +0000
+Subject: [PATCH 18/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20onion=20fallback=20for?=
+ =?UTF-8?q?=20the=20upgrade=20description?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+If the upgrade description or its signature cannot be downloaded from
+the base URL (network error, HTTP error), the upgrader tries once more
+and fetches both files from the same paths on the Bêşop onion service:
+http://hevparu4mqbopmlxe5dme4neyxdvmrsxcgtrt6zteglqv2i7drwwg7id.onion/besop
+
+- Tails::RunningSystem: fallback_baseurl, and the URLs of the upgrade
+  description and its signature can be built for any base URL.
+- Tails::IUK::UpgradeDescriptionFile::Download: first the base URL (or
+  --override_baseurl), then the onion service. Both files always come
+  from the same place. The signature check against the Bêşop key and
+  the match with the running system are the same for both ways, so the
+  fallback never weakens them; an invalid signature or a mismatch does
+  not trigger the fallback. If both ways fail, the error is the same as
+  before.
+- Tails::Download::HTTPS: plain HTTP is allowed only when the whole URL
+  is http://<56 characters a-z2-7>.onion followed by nothing or a path
+  (no user information, port, query, fragment, percent encoding or
+  upper case), so the host curl connects to is exactly that v3 onion
+  name. Such requests always go through the Tor SOCKS port 9062 with
+  the name resolved by Tor, HTTP only, no redirects, and are refused
+  when the proxy is disabled. Every other URL keeps the unchanged HTTPS
+  options (TLS 1.3, certificate checks, HTTPS only).
+
+Firewall, torrc, AppArmor and sudoers are unchanged: the upgrader
+already uses the Tor SOCKS port 9062.
+---
+ .../IUK/UpgradeDescriptionFile/Download.pm    | 33 +++++++++++-
+ .../src/perl5lib/lib/Tails/Download/HTTPS.pm  | 54 ++++++++++++++++++-
+ .../src/perl5lib/lib/Tails/RunningSystem.pm   | 47 ++++++++++++----
+ 3 files changed, 120 insertions(+), 14 deletions(-)
+
+diff --git a/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm b/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm
+index dc6e43b3c46..32ceab1b1af 100644
+--- a/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm
++++ b/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm
+@@ -23,6 +23,7 @@ use Function::Parameters;
+ use Path::Tiny;
+ use Tails::RunningSystem;
+ use Tails::IUK::Utils;
++use Try::Tiny;
+ use Types::Standard qw{InstanceOf Str};
+ use Types::Path::Tiny qw{AbsFile};
+ use YAML::Any;
+@@ -64,6 +65,8 @@ has 'running_system' => (
+     isa     => InstanceOf['Tails::RunningSystem'],
+     handles => [
+         qw{upgrade_description_file_url upgrade_description_sig_url},
++        qw{upgrade_description_file_url_for upgrade_description_sig_url_for},
++        qw{baseurl fallback_baseurl},
+         qw{product_name initial_install_version build_target channel}
+     ],
+ );
+@@ -114,9 +117,35 @@ method matches_running_system (Str $description_str) {
+     return 1;
+ }
+ 
++=head2 download_from
++
++Downloads the upgrade description file and its signature, both from the
++base URL passed as argument. Throws an exception if either download fails.
++
++=cut
++method download_from (Str $baseurl) {
++    my $description = $self->get_url($self->upgrade_description_file_url_for($baseurl));
++    my $signature   = $self->get_url($self->upgrade_description_sig_url_for($baseurl));
++    return ($description, $signature);
++}
++
+ method run () {
+-    my $description = $self->get_url($self->upgrade_description_file_url);
+-    my $signature   = $self->get_url($self->upgrade_description_sig_url );
++    # Bêşop: if the upgrade description or its signature cannot be
++    # downloaded from the base URL (network or HTTP error), try once more
++    # with both files from the onion service. This is only a second way to
++    # get the files: the signature and the match with the running system
++    # are checked below in exactly the same way, whichever way was used.
++    my ($description, $signature);
++    my $baseurl          = $self->baseurl;
++    my $fallback_baseurl = $self->fallback_baseurl;
++    try {
++        ($description, $signature) = $self->download_from($baseurl);
++    } catch {
++        my $error = $_;
++        croak($error) if $baseurl eq $fallback_baseurl;
++        say STDERR "Download from $baseurl failed, trying $fallback_baseurl:\n$error";
++        ($description, $signature) = $self->download_from($fallback_baseurl);
++    };
+ 
+     my @certificates = ($self->signing_key);
+     push @certificates, $self->extra_signing_key
+diff --git a/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/Download/HTTPS.pm b/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/Download/HTTPS.pm
+index 3e17617bdec..848c41e3c52 100644
+--- a/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/Download/HTTPS.pm
++++ b/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/Download/HTTPS.pm
+@@ -2,6 +2,9 @@
+ 
+ Tails::Download::HTTPS - download content over HTTPS
+ 
++Bêşop: as the only exception, plain HTTP is allowed for a v3 onion
++service, see is_onion_v3_http_url. Everything else must use HTTPS.
++
+ =cut
+ 
+ package Tails::Download::HTTPS;
+@@ -33,6 +36,10 @@ has 'curl_opts' => (
+     is  => 'lazy',
+     isa => HashRef
+ );
++has 'onion_curl_opts' => (
++    is  => 'lazy',
++    isa => HashRef
++);
+ 
+ 
+ =head1 CONSTRUCTORS AND BUILDERS
+@@ -67,6 +74,42 @@ method _build_curl_opts () {
+     return \%opts;
+ }
+ 
++# Bêşop: options for plain HTTP to a v3 onion service. Tor end-to-end
++# encrypts and authenticates the connection to the onion service, whose
++# name is its public key. Always through the Tor SOCKS port (the onion
++# name is resolved by Tor, never locally), HTTP only, no redirects, so
++# curl cannot be sent to another protocol or host.
++method _build_onion_curl_opts () {
++    my @opts = (
++        CURLOPT_NOPROGRESS,      1,
++        CURLOPT_MAXFILESIZE,     $self->max_download_size,
++        CURLOPT_PROXYTYPE,       CURLPROXY_SOCKS5_HOSTNAME,
++        CURLOPT_PROXY,           '127.0.0.1:9062',
++        CURLOPT_NOPROXY,         '',
++        CURLOPT_FOLLOWLOCATION,  0,
++        CURLOPT_PROTOCOLS,       CURLPROTO_HTTP,
++        CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP,
++    );
++    my %opts = @opts;
++    return \%opts;
++}
++
++
++=head2 is_onion_v3_http_url
++
++Bêşop: returns true if, and only if, the URL is plain HTTP to a v3 onion
++service, written as http://<56 characters a-z 2-7>.onion followed by
++nothing or by a path. User information, port, query, fragment, percent
++encoding and upper case are all refused, so that the host curl connects
++to is exactly the onion name checked here.
++
++=cut
++
++fun is_onion_v3_http_url (Str $url) {
++    return $url =~ m{\A http:// [a-z2-7]{56} [.]onion (?: /[A-Za-z0-9._~+/-]* )? \z}xms
++        ? 1 : 0;
++}
++
+ 
+ =head2 get_url
+ 
+@@ -77,9 +120,18 @@ Throws an exception on detected failure.
+ 
+ method get_url (Str $url) {
+     say STDERR "Downloading $url";
++    my $curl_opts = $self->curl_opts;
++    if (is_onion_v3_http_url($url)) {
++        # Bêşop: never fetch an onion address without Tor
++        ! ($ENV{HARNESS_ACTIVE} or $ENV{DISABLE_PROXY}) or croak(sprintf(
++            "Could not download '%s', request failed: onion addresses are only fetched through Tor\n",
++            $url,
++        ));
++        $curl_opts = $self->onion_curl_opts;
++    }
+     my $curl  = WWW::Curl::Easy->new;
+     $curl->setopt(CURLOPT_URL, $url);
+-    while (my ($k, $v) = each(%{$self->curl_opts})) {
++    while (my ($k, $v) = each(%{$curl_opts})) {
+         $curl->setopt($k, $v);
+     }
+ 
+diff --git a/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm b/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm
+index e80bcdf86c3..d76320e9b6f 100644
+--- a/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm
++++ b/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm
+@@ -46,7 +46,7 @@ has "$_" => (
+     is         => 'lazy',
+     isa        => Str,
+ ) for (
+-        qw{baseurl product_name product_display_name},
++        qw{baseurl fallback_baseurl product_name product_display_name},
+         qw{initial_install_version product_version},
+         qw{build_target channel},
+         qw{upgrade_description_file_url upgrade_description_sig_url},
+@@ -167,6 +167,12 @@ method _build_initial_install_version () {
+ }
+ # Bêşop: upgrades are only ever looked up on the Bêşop update server
+ method _build_baseurl () { 'https://hevpar.github.io/besop' }
++# Bêşop: the same files on the Bêşop onion service. Only used when the
++# upgrade description or its signature cannot be downloaded from the base
++# URL. The signature is checked the same way for both.
++method _build_fallback_baseurl () {
++    'http://hevparu4mqbopmlxe5dme4neyxdvmrsxcgtrt6zteglqv2i7drwwg7id.onion/besop'
++}
+ method _build_udisks () { Tails::UDisks->new(); }
+ 
+ method _build_build_target () {
+@@ -180,19 +186,11 @@ method _build_channel () {
+ }
+ 
+ method _build_upgrade_description_file_url () {
+-    sprintf(
+-        "%s/upgrade/v%d/%s/%s/%s/%s/upgrades.yml",
+-        $self->baseurl,
+-        $self->upgrade_description_url_schema_version,
+-        $self->product_name,
+-        $self->initial_install_version,
+-        $self->build_target,
+-        $self->channel,
+-    );
++    $self->upgrade_description_file_url_for($self->baseurl);
+ }
+ 
+ method _build_upgrade_description_sig_url () {
+-    $self->upgrade_description_file_url . '.pgp';
++    $self->upgrade_description_sig_url_for($self->baseurl);
+ }
+ 
+ method _build_constants () {
+@@ -314,6 +312,33 @@ method os_release_get (Str $key, AbsFile :$os_release_file = $self->os_release_f
+     ));
+ }
+ 
++=head2 upgrade_description_file_url_for
++
++URL of the upgrade description file under the base URL passed as argument.
++
++=cut
++method upgrade_description_file_url_for (Str $baseurl) {
++    sprintf(
++        "%s/upgrade/v%d/%s/%s/%s/%s/upgrades.yml",
++        $baseurl,
++        $self->upgrade_description_url_schema_version,
++        $self->product_name,
++        $self->initial_install_version,
++        $self->build_target,
++        $self->channel,
++    );
++}
++
++=head2 upgrade_description_sig_url_for
++
++URL of the signature of the upgrade description file under the base URL
++passed as argument.
++
++=cut
++method upgrade_description_sig_url_for (Str $baseurl) {
++    $self->upgrade_description_file_url_for($baseurl) . '.pgp';
++}
++
+ method started_from_device_installed_with_tails_installer () {
+     return $self->override_started_from_device_installed_with_tails_installer
+         if $self->has_override_started_from_device_installed_with_tails_installer;
+-- 
+2.43.0
+

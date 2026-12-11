@@ -1,0 +1,3362 @@
+From 2a867a328a4a7110fb80a12c87aff424cdb21273 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Wed, 18 Nov 2026 12:00:00 +0000
+Subject: [PATCH 12/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20clearer=20everyday=20K?=
+ =?UTF-8?q?urmanc=C3=AE?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- po/ku.po: all 731 texts reviewed for everyday Kurmancî. Rare coined
+  words are replaced by the words people use (sîstem, online/negirêdayî,
+  otomatîk, Depoya Daîmî, dîsk, bername, server, proxy, relay, nûkirin),
+  long sentences are shorter, no dashes, time units as full words.
+- Têkilî launcher and About window: Kurmancî texts in the same words.
+---
+ .../usr/local/bin/tails-about                 |    4 +-
+ .../share/applications/tekili-besop.desktop   |    4 +-
+ po/ku.po                                      | 1124 ++++++++---------
+ 3 files changed, 551 insertions(+), 581 deletions(-)
+
+diff --git a/config/chroot_local-includes/usr/local/bin/tails-about b/config/chroot_local-includes/usr/local/bin/tails-about
+index 396f0c6b3a1..e9f9c214718 100755
+--- a/config/chroot_local-includes/usr/local/bin/tails-about
++++ b/config/chroot_local-includes/usr/local/bin/tails-about
+@@ -23,8 +23,8 @@ _ = translation.gettext
+ # (license and trademark honesty).
+ MOTTO = "Me bi ciwantî dest pê kir, em ê bi ciwantî bi ser bikevin"
+ BASED_ON = {
+-    "ku": "Bêşop li ser Tails hatiye avakirin. Bêşop ne berhema Tor Project "
+-    "an jî ya projeya Tails e û ji aliyê wan ve nayê piştgirîkirin.",
++    "ku": "Bêşop li ser bingeha Tails hatiye çêkirin. Bêşop ne berhema Tor "
++    "Project û ne jî ya projeya Tails e. Ew piştgiriya Bêşop nakin.",
+     "de": "Bêşop beruht auf Tails. Bêşop ist kein Produkt des Tor Project "
+     "oder des Tails-Projekts und wird von ihnen nicht unterstützt.",
+     "en": "Bêşop is based on Tails. Bêşop is not a product of the Tor Project "
+diff --git a/config/chroot_local-includes/usr/share/applications/tekili-besop.desktop b/config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
+index 9710aa69cd6..6e0e5896ee4 100644
+--- a/config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
++++ b/config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
+@@ -2,12 +2,12 @@
+ Type=Application
+ Name=Têkilî
+ GenericName=Messenger
+-GenericName[ku]=Peyamber
++GenericName[ku]=Sepana peyaman
+ GenericName[de]=Messenger
+ GenericName[fr]=Messagerie
+ GenericName[tr]=Mesajlaşma
+ Comment=Private messenger over Tor
+-Comment[ku]=Peyambera taybet bi rêya Tor
++Comment[ku]=Peyamên taybet bi rêya Tor
+ Comment[de]=Privater Messenger über Tor
+ Comment[fr]=Messagerie privée via Tor
+ Comment[tr]=Tor üzerinden özel mesajlaşma
+diff --git a/po/ku.po b/po/ku.po
+index cbbd30a9f6d..3ec56a55e04 100644
+--- a/po/ku.po
++++ b/po/ku.po
+@@ -1,14 +1,14 @@
+ # Kurmancî (Northern Kurdish) translation of the Bêşop tools.
+ # Based on the Tails user interface strings (GPL-3.0-or-later).
+-# First draft, 2026-11-12. Needs review by a native speaker,
+-# see uebersetzung/GEGENLESEN.md in the Bêşop project.
++# First draft 2026-11-12, revised 2026-11-18 for clear everyday Kurmancî.
++# Still needs review by native speakers.
+ #
+ msgid ""
+ msgstr ""
+ "Project-Id-Version: Besop 7.17+besop1\n"
+ "Report-Msgid-Bugs-To: \n"
+ "POT-Creation-Date: 2026-11-10 13:38+0100\n"
+-"PO-Revision-Date: 2026-11-12 03:00+0000\n"
++"PO-Revision-Date: 2026-11-18 03:00+0000\n"
+ "Last-Translator: Besop\n"
+ "Language-Team: Kurmancî\n"
+ "Language: ku\n"
+@@ -23,20 +23,20 @@ msgid ""
+ "{details} Please check your list of additional software or read the system "
+ "log to understand the problem."
+ msgstr ""
+-"{details} Ji kerema xwe lîsteya nivîsbariya xwe ya zêde kontrol bike an jî "
+-"tomara pergalê bixwîne da ku pirsgirêkê fêm bikî."
++"{details} Ji kerema xwe lîsteya bernameyên xwe yên zêde kontrol bike an jî "
++"qeydên sîstemê bixwîne da ku pirsgirêkê fêm bikî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/additional_software.py:249
+ msgid ""
+ "Please check your list of additional software or read the system log to "
+ "understand the problem."
+ msgstr ""
+-"Ji kerema xwe lîsteya nivîsbariya xwe ya zêde kontrol bike an jî tomara "
+-"pergalê bixwîne da ku pirsgirêkê fêm bikî."
++"Ji kerema xwe lîsteya bernameyên xwe yên zêde kontrol bike an jî qeydên "
++"sîstemê bixwîne da ku pirsgirêkê fêm bikî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/additional_software.py:255
+ msgid "Show Log"
+-msgstr "Tomarê nîşan bide"
++msgstr "Qeydan nîşan bide"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/additional_software.py:255
+ msgid "Configure"
+@@ -58,14 +58,13 @@ msgstr "rêvebirê-şîfreyan"
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:95
+ #, python-brace-format
+ msgid "Add {packages} to your additional software?"
+-msgstr "{packages} li nivîsbariya te ya zêde were zêdekirin?"
++msgstr "Tu dixwazî {packages} têxî nav bernameyên xwe yên zêde?"
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:61
+ msgid ""
+ "To install it automatically from your persistent storage when starting Tails."
+ msgstr ""
+-"Da ku her gava Bêşop dest pê dike, ew bixweber ji Depoya te ya Mayînde were "
+-"sazkirin."
++"Da ku her gava Bêşop dest pê dike, ew otomatîk ji Depoya Daîmî were sazkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:64
+ msgid "Install Every Time"
+@@ -80,46 +79,46 @@ msgstr "Tenê carekê saz bike"
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:112
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:206
+ msgid "The configuration of your additional software failed."
+-msgstr "Mîhengkirina nivîsbariya te ya zêde bi ser neket."
++msgstr "Mîhengkirina bernameyên te yên zêde bi ser neket."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:99
+ msgid ""
+ "To install it automatically when starting Tails, you can create a Persistent "
+ "Storage and activate the <b>Additional Software</b> feature."
+ msgstr ""
+-"Ji bo ku ew di destpêka Bêşop de bixweber were sazkirin, tu dikarî Depoyeke "
+-"Mayînde çêkî û taybetmendiya <b>Nivîsbariya Zêde</b> çalak bikî."
++"Ji bo ku ew di destpêka Bêşop de otomatîk were sazkirin, tu dikarî Depoya "
++"Daîmî çêkî û beşa <b>Bernameyên Zêde</b> çalak bikî."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:103
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:312
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:331
+ msgid "Create Persistent Storage"
+-msgstr "Depoya Mayînde çêke"
++msgstr "Depoya Daîmî çêke"
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:113
+ msgid "Creating your Persistent Storage failed."
+-msgstr "Çêkirina Depoya te ya Mayînde bi ser neket."
++msgstr "Depoya Daîmî nehat çêkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:124
+ #, python-brace-format
+ msgid "You could install {packages} automatically when starting Tails"
+-msgstr "Tu dikarî {packages} di destpêka Bêşop de bixweber saz bikî"
++msgstr "Tu dikarî {packages} di destpêka Bêşop de otomatîk saz bikî"
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:126
+ msgid "To do so, you need to run Tails from a USB stick."
+-msgstr "Ji bo vê, divê tu Bêşop ji bîreke USB bidî destpêkirin."
++msgstr "Ji bo vê, divê tu Bêşop ji bîra USB dest pê bikî."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:190
+ #, python-brace-format
+ msgid "Remove {packages} from your additional software?"
+-msgstr "{packages} ji nivîsbariya te ya zêde were rakirin?"
++msgstr "Tu dixwazî {packages} ji bernameyên xwe yên zêde rakî?"
+ 
+ #. Translators: Don't translate {packages}, it's a placeholder
+ #. and will be replaced.
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:195
+ #, python-brace-format
+ msgid "This will stop installing {packages} automatically."
+-msgstr "Bi vê yekê {packages} êdî bixweber nayê sazkirin."
++msgstr "Bi vê yekê {packages} êdî otomatîk nayê sazkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-handle-package-changes:198
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:188
+@@ -151,7 +150,7 @@ msgstr ", "
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-install:45
+ msgid "The check for upgrades of your additional software failed"
+-msgstr "Kontrolkirina nûkirinên nivîsbariya te ya zêde bi ser neket"
++msgstr "Kontrolkirina nûkirinên bernameyên te yên zêde bi ser neket"
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-install:47
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-install:59
+@@ -159,16 +158,16 @@ msgid ""
+ "Please check your network connection, restart Tails, or read the system log "
+ "to understand the problem."
+ msgstr ""
+-"Ji kerema xwe girêdana xwe ya torê kontrol bike, Bêşop ji nû ve bide "
+-"destpêkirin an jî tomara pergalê bixwîne da ku pirsgirêkê fêm bikî."
++"Ji kerema xwe girêdana xwe ya înternetê kontrol bike, Bêşop ji nû ve dest pê "
++"bike an jî qeydên sîstemê bixwîne da ku pirsgirêkê fêm bikî."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-install:57
+ msgid "The upgrade of your additional software failed"
+-msgstr "Nûkirina nivîsbariya te ya zêde bi ser neket"
++msgstr "Nûkirina bernameyên te yên zêde bi ser neket"
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-install:127
+ msgid "Installing your additional software from persistent storage..."
+-msgstr "Nivîsbariya te ya zêde ji Depoya Mayînde tê sazkirin..."
++msgstr "Bernameyên te yên zêde ji Depoya Daîmî tên sazkirin..."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-install:128
+ msgid "This can take several minutes."
+@@ -176,33 +175,33 @@ msgstr "Ev dikare çend deqeyan bidome."
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-install:146
+ msgid "The installation of your additional software failed"
+-msgstr "Sazkirina nivîsbariya te ya zêde bi ser neket"
++msgstr "Sazkirina bernameyên te yên zêde bi ser neket"
+ 
+ #: config/chroot_local-includes/usr/local/lib/additional-software/asp-install:161
+ msgid "Additional software installed successfully"
+-msgstr "Nivîsbariya zêde bi serkeftî hat sazkirin"
++msgstr "Bernameyên zêde bi serkeftî hatin sazkirin"
+ 
+ #: config/chroot_local-includes/usr/share/tails/additional-software/configuration-window.ui:8
+ #: ../config/chroot_local-includes/usr/share/applications/org.boum.tails.AdditionalSoftware.desktop.in.h:1
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:648
+ msgid "Additional Software"
+-msgstr "Nivîsbariya Zêde"
++msgstr "Bernameyên Zêde"
+ 
+ #: config/chroot_local-includes/usr/share/tails/additional-software/configuration-window.ui:51
+ msgid ""
+ "You can install additional software automatically from your persistent "
+ "storage when starting Tails."
+ msgstr ""
+-"Tu dikarî nivîsbariya zêde di destpêka Bêşop de bixweber ji Depoya xwe ya "
+-"Mayînde saz bikî."
++"Tu dikarî bernameyên zêde di destpêka Bêşop de otomatîk ji Depoya Daîmî saz "
++"bikî."
+ 
+ #: config/chroot_local-includes/usr/share/tails/additional-software/configuration-window.ui:77
+ msgid ""
+ "The following software is installed automatically from your persistent "
+ "storage when starting Tails."
+ msgstr ""
+-"Ev nivîsbariyên jêrîn di destpêka Bêşop de bixweber ji Depoya te ya Mayînde "
+-"tên sazkirin."
++"Ev bernameyên jêrîn di destpêka Bêşop de otomatîk ji Depoya Daîmî tên "
++"sazkirin."
+ 
+ #: config/chroot_local-includes/usr/share/tails/additional-software/configuration-window.ui:135
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:205
+@@ -211,13 +210,13 @@ msgid ""
+ "desktop\">Synaptic Package Manager</a> or <a href=\"org.gnome.Terminal."
+ "desktop\">APT on the command line</a>."
+ msgstr ""
+-"Ji bo zêdekirina yên din, bi <a href=\"synaptic.desktop\">Rêvebirê Pakêtan "
+-"Synaptic</a> an jî bi <a href=\"org.gnome.Terminal.desktop\">APT li ser "
+-"rêzika fermanê</a> nivîsbariyekê saz bike."
++"Ji bo yên din, bernameyekê bi <a href=\"synaptic.desktop\">Synaptic "
++"(rêvebirê pakêtan)</a> an jî bi <a href=\"org.gnome.Terminal.desktop\">APT "
++"di termînalê de</a> saz bike."
+ 
+ #: config/chroot_local-includes/usr/share/tails/additional-software/configuration-window.ui:154
+ msgid "_Create persistent storage"
+-msgstr "_Depoya Mayînde çêke"
++msgstr "_Depoya Daîmî çêke"
+ 
+ #: config/chroot_local-includes/usr/local/bin/electrum:62
+ msgid ""
+@@ -226,7 +225,7 @@ msgid ""
+ "Every bit helps in our fight against surveillance and censorship!\n"
+ "\n"
+ msgstr ""
+-"Tails hewceyî bexşan e da ku her kes li ser Înternetê azad û ewle bimîne.\n"
++"Tails hewceyî bexşan e da ku her kes li ser înternetê azad û ewle bimîne.\n"
+ "\n"
+ "Di têkoşîna me ya li dijî çavdêrî û sansurê de her alîkarî bi qîmet e!\n"
+ "\n"
+@@ -238,7 +237,7 @@ msgid ""
+ "Help us keep your bitcoins safe!\n"
+ "\n"
+ msgstr ""
+-"Bêşop cuzdanê te diparêze.\n"
++"Bêşop cizdanê te diparêze.\n"
+ "\n"
+ "Alîkariya me bike ku em bitcoinên te ewle bihêlin!\n"
+ "\n"
+@@ -257,11 +256,11 @@ msgstr "Electrum bi navnîşana me ya bexşan tê vekirin..."
+ 
+ #: config/chroot_local-includes/usr/local/bin/electrum:157
+ msgid "Thank you for making the Internet a safer place!"
+-msgstr "Spas ji bo ku tu Înternetê dikî cihekî ewletir!"
++msgstr "Spas ji bo ku tu înternetê dikî cihekî ewletir!"
+ 
+ #: config/chroot_local-includes/usr/local/bin/electrum:191
+ msgid "Persistence is disabled for Electrum"
+-msgstr "Tomarkirina mayînde ji bo Electrum neçalak e"
++msgstr "Electrum di Depoya Daîmî de neçalak e"
+ 
+ #: config/chroot_local-includes/usr/local/bin/electrum:193
+ msgid ""
+@@ -270,18 +269,18 @@ msgid ""
+ "It is strongly recommended to only run Electrum when its persistence feature "
+ "is activated."
+ msgstr ""
+-"Gava tu Bêşop ji nû ve bidî destpêkirin, hemû daneyên Electrum dê winda "
+-"bibin, cuzdanê te yê Bitcoin jî di nav de.\n"
+-"Bi tundî tê pêşniyarkirin ku Electrum tenê dema taybetmendiya wê ya "
+-"tomarkirina mayînde çalak be were bikaranîn."
++"Gava tu Bêşop ji nû ve dest pê bikî, hemû daneyên Electrum dê winda bibin, "
++"cizdanê te yê Bitcoin jî.\n"
++"Em bi xurtî pêşniyar dikin ku tu Electrum tenê bi kar bînî dema ku ew di "
++"Depoya Daîmî de çalak be."
+ 
+ #: config/chroot_local-includes/usr/local/bin/electrum:195
+ msgid "Do you want to start Electrum anyway?"
+-msgstr "Tu dixwazî dîsa jî Electrum bidî destpêkirin?"
++msgstr "Tu dixwazî dîsa jî Electrum vekî?"
+ 
+ #: config/chroot_local-includes/usr/local/bin/electrum:201
+ msgid "_Launch"
+-msgstr "_Bide destpêkirin"
++msgstr "_Veke"
+ 
+ #: config/chroot_local-includes/usr/local/bin/electrum:202
+ msgid "_Exit"
+@@ -318,8 +317,8 @@ msgstr[1] "{count} roj"
+ #, perl-brace-format
+ msgid "1h"
+ msgid_plural "{count}h"
+-msgstr[0] "1 st"
+-msgstr[1] "{count} st"
++msgstr[0] "1 saet"
++msgstr[1] "{count} saet"
+ 
+ #. Translators: Don't translate {count}, it's a place holder and
+ #. will be replaced.
+@@ -328,8 +327,8 @@ msgstr[1] "{count} st"
+ #, perl-brace-format
+ msgid "1m"
+ msgid_plural "{count}m"
+-msgstr[0] "1 dq"
+-msgstr[1] "{count} dq"
++msgstr[0] "1 deqe"
++msgstr[1] "{count} deqe"
+ 
+ #. Translators: Don't translate {count}, it's a place holder and
+ #. will be replaced.
+@@ -338,15 +337,15 @@ msgstr[1] "{count} dq"
+ #, perl-brace-format
+ msgid "1s"
+ msgid_plural "{count}s"
+-msgstr[0] "1 ç"
+-msgstr[1] "{count} ç"
++msgstr[0] "1 çirke"
++msgstr[1] "{count} çirke"
+ 
+ #. Translators: don't translate {time}, {downloaded}, {size}
+ #. and {speed}, they are placeholders and will be replaced.
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/DownloadProgress.pm:139
+ #, perl-brace-format
+ msgid "#{time} left — {downloaded} of {size} ({speed}/sec)\n"
+-msgstr "#{time} maye — {downloaded} ji {size} ({speed}/çirke)\n"
++msgstr "#{time} maye, {downloaded} ji {size} ({speed}/çirke)\n"
+ 
+ #. Translators: KB is the short form for kilobyte
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Role/FormatByte.pm:32
+@@ -374,9 +373,9 @@ msgid ""
+ "b>\\n\\nCheck your network connection and restart Tails.\\n\\nIf the problem "
+ "persists, try doing a manual upgrade."
+ msgstr ""
+-"<b>Di rojanekirina mifteya îmzeyê de çewtiyek çêbû.</b>\\n\\n<b>Ji ber vê "
+-"nayê zanîn ka li ser malpera me nûkirinek heye an na.</b>\\n\\nGirêdana xwe "
+-"ya torê kontrol bike û Bêşop ji nû ve bide destpêkirin.\\n\\nHeke pirsgirêk "
++"<b>Di nûkirina mifteya îmzeyê de çewtiyek çêbû.</b>\\n\\n<b>Ji ber vê nayê "
++"zanîn ka li ser malpera me nûkirinek heye an na.</b>\\n\\nGirêdana xwe ya "
++"înternetê kontrol bike û Bêşop ji nû ve dest pê bike.\\n\\nHeke pirsgirêk "
+ "bidome, nûkirina bi destan biceribîne."
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:309
+@@ -398,29 +397,30 @@ msgid ""
+ msgstr ""
+ "<b>Nehat zanîn ka li ser malpera me nûkirinek heye an na.</b>\n"
+ "\n"
+-"Girêdana xwe ya torê kontrol bike û Bêşop ji nû ve bide destpêkirin.\n"
++"Girêdana xwe ya înternetê kontrol bike û Bêşop ji nû ve dest pê bike.\n"
+ "\n"
+ "Heke pirsgirêk bidome, nûkirina bi destan biceribîne."
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:359
+ msgid "no automatic upgrade is available from our website for this version"
+-msgstr "ji bo vê guhertoyê li ser malpera me nûkirina bixweber tune ye"
++msgstr "ji bo vê guhertoyê li ser malpera me nûkirina otomatîk tune ye"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:365
+ msgid "your device was not created using a USB image or Tails Cloner"
+-msgstr "amûra te bi wêneyekî USB an bi Kopîkera Bêşop nehatiye çêkirin"
++msgstr ""
++"bîra te ya USB ne bi îmaja USB û ne jî bi Kopîkera Bêşop hatiye çêkirin"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:370
+ msgid "Tails was started from a DVD or a read-only device"
+-msgstr "Bêşop ji DVD-yekê an ji amûreke tenê-xwendinê hatiye destpêkirin"
++msgstr "Bêşop ji DVD an ji dîskeke ku nayê nivîsandin dest pê kiriye"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:375
+ msgid "there is not enough free space on the Tails system partition"
+-msgstr "li ser beşa pergalê ya Bêşop têra xwe cihê vala tune ye"
++msgstr "li ser partîsyona sîstemê ya Bêşop têra xwe cihê vala tune ye"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:380
+ msgid "not enough memory is available on this system"
+-msgstr "li ser vê pergalê têra xwe bîra vala tune ye"
++msgstr "li ser vê kompûterê têra xwe bîra vala (RAM) tune ye"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:385
+ #, perl-brace-format
+@@ -429,7 +429,7 @@ msgstr "Ji bo sedema '{reason}' ravekirin tune ye."
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:408
+ msgid "The system is up-to-date"
+-msgstr "Pergal rojane ye"
++msgstr "Sîstem nûkirî ye"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:411
+ msgid ""
+@@ -439,7 +439,7 @@ msgstr "Tu niha guhertoya herî dawî bi kar tînî. Nûkirin tune ye.\n"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:414
+ msgid "Tails is up to date"
+-msgstr "Bêşop rojane ye"
++msgstr "Bêşop nûkirî ye"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:420
+ msgid "This version of Tails is outdated, and may have security issues."
+@@ -451,8 +451,8 @@ msgid ""
+ "The available incremental upgrade requires {space_needed} of free space on "
+ "Tails system partition,  but only {free_space} is available."
+ msgstr ""
+-"Ji bo nûkirina qismî ya berdest li ser beşa pergalê ya Bêşop {space_needed} "
+-"cihê vala pêwîst e, lê tenê {free_space} heye."
++"Ji bo nûkirina qismî {space_needed} cihê vala li ser partîsyona sîstemê ya "
++"Bêşop pêwîst e, lê tenê {free_space} heye."
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:462
+ #, perl-brace-format
+@@ -460,7 +460,7 @@ msgid ""
+ "The available incremental upgrade requires {memory_needed} of free memory, "
+ "but only {free_memory} is available."
+ msgstr ""
+-"Ji bo nûkirina qismî ya berdest {memory_needed} bîra vala pêwîst e, lê tenê "
++"Ji bo nûkirina qismî {memory_needed} bîra vala (RAM) pêwîst e, lê tenê "
+ "{free_memory} heye."
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:473
+@@ -499,7 +499,7 @@ msgid ""
+ "\n"
+ "Do you want to upgrade now?"
+ msgstr ""
+-"<b>Divê tu pergalê bo {name} {version} nû bikî.</b>\n"
++"<b>Divê tu sîstemê nû bikî: {name} {version}.</b>\n"
+ "\n"
+ "Ji bo agahiyên zêdetir li ser vê guhertoya nû, here {details_url}\n"
+ "\n"
+@@ -535,12 +535,11 @@ msgid ""
+ "\n"
+ "To learn how to do a manual upgrade, go to {manual_upgrade_url}"
+ msgstr ""
+-"<b>Divê tu bi destan bo guhertoya herî dawî ya {name} nû bikî.</b>\n"
++"<b>Divê tu bi destan guhertoya herî dawî ya {name} saz bikî.</b>\n"
+ "\n"
+ "Ji bo agahiyên zêdetir li ser vê guhertoya nû, here {details_url}\n"
+ "\n"
+-"Nûkirina bixweber a Bêşop-a te bo vê guhertoya nû ne pêkan e: "
+-"{explanation}.\n"
++"Nûkirina otomatîk bo vê guhertoya nû ne mumkin e: {explanation}.\n"
+ "\n"
+ "Ji bo ku tu hîn bibî nûkirina bi destan çawa tê kirin, here "
+ "{manual_upgrade_url}"
+@@ -563,8 +562,8 @@ msgid ""
+ "<b>The upgrade could not be downloaded.</b>\\n\\nCheck your network "
+ "connection, and restart Tails to try upgrading again."
+ msgstr ""
+-"<b>Nûkirin nehat daxistin.</b>\\n\\nGirêdana xwe ya torê kontrol bike û "
+-"Bêşop ji nû ve bide destpêkirin da ku nûkirinê dîsa biceribînî."
++"<b>Nûkirin nehat daxistin.</b>\\n\\nGirêdana xwe ya înternetê kontrol bike û "
++"Bêşop ji nû ve dest pê bike da ku nûkirinê dîsa biceribînî."
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:714
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:729
+@@ -577,8 +576,8 @@ msgid ""
+ "Output file '{output_file}' does not exist, but tails-iuk-get-target-file "
+ "did not complain. Please report a bug."
+ msgstr ""
+-"Pela derketinê '{output_file}' tune ye, lê tails-iuk-get-target-file tu "
+-"çewtî nîşan neda. Ji kerema xwe vê çewtiyê rapor bike."
++"Pelê encamê '{output_file}' tune ye, lê tails-iuk-get-target-file tu çewtî "
++"nîşan neda. Ji kerema xwe vê çewtiyê rapor bike."
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:740
+ msgid "Error while creating temporary downloading directory"
+@@ -598,7 +597,7 @@ msgid ""
+ msgstr ""
+ "Nûkirin bi serkeftî hat daxistin.\n"
+ "\n"
+-"Di dema sepandina nûkirinê de girêdana torê dê were girtin.\n"
++"Dema ku nûkirin tê sazkirin, girêdana înternetê dê were qutkirin.\n"
+ "\n"
+ "Ji kerema xwe karê xwe tomar bike û hemû sepanên din bigire."
+ 
+@@ -608,7 +607,7 @@ msgstr "Nûkirin bi serkeftî hat daxistin"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:761
+ msgid "Apply upgrade"
+-msgstr "Nûkirinê bisepîne"
++msgstr "Nûkirinê saz bike"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:768
+ msgid ""
+@@ -619,40 +618,40 @@ msgid ""
+ "\n"
+ "Do you want to restart now?"
+ msgstr ""
+-"<b>Amûra te ya Bêşop bi serkeftî hat nûkirin.</b>\n"
++"<b>Bêşop li ser bîra te ya USB bi serkeftî hat nûkirin.</b>\n"
+ "\n"
+ "Hin taybetmendiyên ewlehiyê ji bo demekê hatibûn neçalakkirin.\n"
+-"Divê tu di zûtirîn dem de Bêşop bi guhertoya nû ji nû ve bidî destpêkirin.\n"
++"Divê tu Bêşop bi lez bi guhertoya nû ji nû ve dest pê bikî.\n"
+ "\n"
+-"Tu dixwazî niha ji nû ve bidî destpêkirin?"
++"Tu dixwazî niha ji nû ve dest pê bikî?"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:773
+ msgid "Restart Tails"
+-msgstr "Bêşop ji nû ve bide destpêkirin"
++msgstr "Bêşop ji nû ve dest pê bike"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:774
+ msgid "Restart now"
+-msgstr "Niha ji nû ve bide destpêkirin"
++msgstr "Niha ji nû ve dest pê bike"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:775
+ msgid "Restart later"
+-msgstr "Paşê ji nû ve bide destpêkirin"
++msgstr "Paşê ji nû ve dest pê bike"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:786
+ msgid "Error while restarting the system"
+-msgstr "Di ji nû ve destpêkirina pergalê de çewtî"
++msgstr "Di ji nû ve destpêkirina sîstemê de çewtî"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:787
+ msgid "Failed to restart the system"
+-msgstr "Pergal ji nû ve nehat destpêkirin"
++msgstr "Sîstem ji nû ve dest pê nekir"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:800
+ msgid "Error while shutting down the network"
+-msgstr "Di girtina torê de çewtî"
++msgstr "Di qutkirina girêdana înternetê de çewtî"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:801
+ msgid "Failed to shutdown network"
+-msgstr "Tor nehat girtin"
++msgstr "Girêdana înternetê nehat qutkirin"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:811
+ msgid "Error while cancelling the upgrade download"
+@@ -664,7 +663,7 @@ msgstr "Daxistina nûkirinê nehat betalkirin"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:818
+ msgid "Upgrading the system"
+-msgstr "Pergal tê nûkirin"
++msgstr "Sîstem tê nûkirin"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:820
+ msgid ""
+@@ -672,9 +671,9 @@ msgid ""
+ "\n"
+ "For security reasons, the network connection is now disabled."
+ msgstr ""
+-"<b>Amûra te ya Bêşop tê nûkirin...</b>\n"
++"<b>Bêşop li ser bîra te ya USB tê nûkirin...</b>\n"
+ "\n"
+-"Ji ber sedemên ewlehiyê girêdana torê niha neçalak e."
++"Ji bo ewlehiyê girêdana înternetê niha girtî ye."
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:855
+ msgid ""
+@@ -683,10 +682,10 @@ msgid ""
+ "follow the instructions at file:///usr/share/doc/tails/website/doc/upgrade/"
+ "error/install.en.html"
+ msgstr ""
+-"<b>Di sazkirina nûkirinê de çewtiyek çêbû.</b>\\n\\nDivê amûra te ya Bêşop "
+-"were tamîrkirin û dibe ku nikaribe ji nû ve dest pê bike.\\n\\nJi kerema xwe "
+-"rêwerzên li vê navnîşanê bişopîne: file:///usr/share/doc/tails/website/doc/"
+-"upgrade/error/install.en.html"
++"<b>Di sazkirina nûkirinê de çewtiyek çêbû.</b>\\n\\nDivê Bêşop li ser bîra "
++"te ya USB were tamîrkirin û dibe ku ji nû ve dest pê neke.\\n\\nJi kerema "
++"xwe rêbernameya li vê navnîşanê bişopîne: file:///usr/share/doc/tails/"
++"website/doc/upgrade/error/install.en.html"
+ 
+ #: config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm:860
+ msgid "Error while installing the upgrade"
+@@ -698,9 +697,7 @@ msgstr "GNOME Software"
+ 
+ #: config/chroot_local-includes/usr/local/bin/gnome-software:14
+ msgid "GNOME Software can only start once Tor has bootstrapped."
+-msgstr ""
+-"GNOME Software tenê piştî ku girêdana bi Tor re bi tevahî ava bû dikare dest "
+-"pê bike."
++msgstr "GNOME Software tenê piştî ku Tor bi temamî girêdayî be vedibe."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/add_settings_dialog.py:32
+ msgid "Additional Settings"
+@@ -712,7 +709,7 @@ msgstr "Zêde bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/add_settings_dialog.py:52
+ msgid "Back"
+-msgstr "Paş"
++msgstr "Vegere"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/additional_settings.py:65
+ msgid "_Administration Password"
+@@ -720,21 +717,21 @@ msgstr "Şîfreya _Rêveberiyê"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/additional_settings.py:196
+ msgid "_MAC Address Anonymization"
+-msgstr "Anonîmkirina Navnîşana _MAC"
++msgstr "Veşartina Navnîşana _MAC"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/additional_settings.py:267
+ msgid "_Offline Mode"
+-msgstr "Moda _Derhêl"
++msgstr "Moda _negirêdayî (offline)"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/additional_settings.py:276
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:399
+ msgid "Enable networking (default)"
+-msgstr "Torê çalak bike (standard)"
++msgstr "Girêdana înternetê çalak bike (standard)"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/additional_settings.py:278
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:445
+ msgid "Disable all networking"
+-msgstr "Hemû girêdanên torê neçalak bike"
++msgstr "Girêdana înternetê bi temamî neçalak bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/additional_settings.py:339
+ msgid "_Unsafe Browser"
+@@ -766,18 +763,16 @@ msgstr "Girtî (standard)"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:181
+ msgid "Persistent Storage Still Locked"
+-msgstr "Depoya Mayînde hîn kilîtkirî ye"
++msgstr "Depoya Daîmî hîn kilîtkirî ye"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:183
+ msgid ""
+ "Do you really want to start Tails without unlocking your Persistent Storage?"
+-msgstr ""
+-"Bi rastî tu dixwazî bêyî vekirina Depoya xwe ya Mayînde Bêşop bidî "
+-"destpêkirin?"
++msgstr "Tu bi rastî dixwazî Bêşop dest pê bikî bêyî ku Depoya Daîmî vekî?"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:186
+ msgid "Start Without Persistent Storage"
+-msgstr "Bêyî Depoya Mayînde dest pê bike"
++msgstr "Bêyî Depoya Daîmî dest pê bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:193
+ msgid "Language and Keyboard layout"
+@@ -791,11 +786,10 @@ msgid ""
+ "Someone who finds your Tails USB stick can see your language and keyboard "
+ "layout."
+ msgstr ""
+-"Ziman û rêzkirina klavyeya te dê bê şîfrekirin li ser bîra te ya USB ya "
+-"Bêşop werin tomarkirin û di pêşerojê de bixweber werin sepandin.\n"
++"Ziman û rêzkirina klavyeya te dê bêyî şîfrekirinê li ser bîra USB ya Bêşop "
++"werin tomarkirin û paşê otomatîk werin bikaranîn.\n"
+ "\n"
+-"Kesê ku bîra te ya USB ya Bêşop bibîne dikare ziman û rêzkirina klavyeya te "
+-"bibîne."
++"Kesê ku bîra te ya USB bibîne, dikare ziman û rêzkirina klavyeya te bibîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:200
+ msgid "Save Unencrypted"
+@@ -805,8 +799,7 @@ msgstr "Bê şîfrekirin tomar bike"
+ msgid ""
+ "Impossible to unlock the Persistent Storage because the USB stick is read-"
+ "only."
+-msgstr ""
+-"Vekirina Depoya Mayînde ne pêkan e, ji ber ku bîra USB tenê-xwendinê ye."
++msgstr "Depoya Daîmî nayê vekirin, ji ber ku li ser bîra USB nayê nivîsandin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:449
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:482
+@@ -815,11 +808,11 @@ msgstr "Tê vekirin…"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:490
+ msgid "Checking the file system…"
+-msgstr "Pergala pelan tê kontrolkirin…"
++msgstr "Sîstema pelan tê kontrolkirin…"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:523
+ msgid "Repairing the File System"
+-msgstr "Pergala pelan tê tamîrkirin"
++msgstr "Sîstema pelan tê tamîrkirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:524
+ msgid "This might take a long time..."
+@@ -827,17 +820,17 @@ msgstr "Ev dikare demeke dirêj bidome..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:542
+ msgid "Failed to repair the file system of your Persistent Storage."
+-msgstr "Tamîrkirina pergala pelan a Depoya te ya Mayînde bi ser neket."
++msgstr "Sîstema pelan a Depoya Daîmî nehat tamîrkirin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:544
+ msgid "Start Tails to send an error report and learn how to recover your data."
+ msgstr ""
+-"Bêşop bide destpêkirin da ku rapora çewtiyê bişînî û hîn bibî ka tu çawa "
+-"dikarî daneyên xwe vegerînî."
++"Bêşop dest pê bike da ku rapora çewtiyê bişînî û hîn bibî ka tu çawa dikarî "
++"daneyên xwe vegerînî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:559
+ msgid "File System Repaired Successfully"
+-msgstr "Pergala pelan bi serkeftî hat tamîrkirin"
++msgstr "Sîstema pelan bi serkeftî hat tamîrkirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:561
+ msgid ""
+@@ -845,7 +838,7 @@ msgid ""
+ "contents of your Persistent Storage and restore any lost data from a backup."
+ msgstr ""
+ "Dibe ku di dema tamîrkirinê de hin dane winda bûbin. Ji kerema xwe naveroka "
+-"Depoya xwe ya Mayînde kontrol bike û daneyên windabûyî ji paşvegirtinekê "
++"Depoya Daîmî kontrol bike û daneyên winda ji kopiya ewlehiyê (backup) "
+ "vegerîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:565
+@@ -859,22 +852,22 @@ msgid ""
+ "without Persistent Storage or restart the computer to try repairing the file "
+ "system again."
+ msgstr ""
+-"Te tamîrkirina pergala pelan rawestand. Tu dikarî an Bêşop bêyî Depoya "
+-"Mayînde bidî destpêkirin, an jî kompûterê ji nû ve bidî destpêkirin da ku "
+-"tamîrkirina pergala pelan dîsa biceribînî."
++"Te tamîrkirina sîstema pelan rawestand. Tu dikarî Bêşop bêyî Depoya Daîmî "
++"dest pê bikî, an jî kompûterê ji nû ve dest pê bikî û tamîrkirinê dîsa "
++"biceribînî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:866
+ msgid "Start Tails and open the Persistent Storage settings to find out more."
+ msgstr ""
+-"Bêşop bide destpêkirin û mîhengên Depoya Mayînde veke da ku zêdetir hîn bibî."
++"Bêşop dest pê bike û mîhengên Depoya Daîmî veke da ku zêdetir hîn bibî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:896
+ msgid ""
+ "Your Persistent Storage is unlocked. Its content will be available until you "
+ "shut down Tails."
+ msgstr ""
+-"Depoya te ya Mayînde vekirî ye. Naveroka wê dê heta ku tu Bêşop bigirî "
+-"berdest be."
++"Depoya Daîmî vekirî ye. Heta ku tu Bêşop bigirî, naveroka wê li ber destê te "
++"ye."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:911
+ msgid "Incorrect passphrase. Please try again."
+@@ -885,17 +878,17 @@ msgid ""
+ "Error reading data from your Persistent Storage. The hardware of your USB "
+ "stick is probably failing."
+ msgstr ""
+-"Di xwendina daneyên ji Depoya te ya Mayînde de çewtî. Bi îhtîmaleke mezin "
+-"perçeyên bîra te ya USB xera dibin."
++"Di xwendina daneyên Depoya Daîmî de çewtî çêbû. Belkî bîra te ya USB xera "
++"dibe."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:924
+ msgid "Start Tails to learn how to recover your data."
+ msgstr ""
+-"Bêşop bide destpêkirin da ku hîn bibî ka tu çawa dikarî daneyên xwe vegerînî."
++"Bêşop dest pê bike da ku hîn bibî ka tu çawa dikarî daneyên xwe vegerînî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:935
+ msgid "File System Errors"
+-msgstr "Çewtiyên pergala pelan"
++msgstr "Çewtiyên sîstema pelan"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:937
+ msgid ""
+@@ -910,43 +903,43 @@ msgid ""
+ "If you don't have a backup, we recommend that you create a partition image "
+ "of your Persistent Storage first."
+ msgstr ""
+-"Di pergala pelan a Depoya te ya Mayînde de çewtî hatin dîtin.\n"
++"Di sîstema pelan a Depoya Daîmî de çewtî hatin dîtin.\n"
+ "\n"
+-"Bêşop dikare hewl bide van çewtiyan sererast bike, lê dibe ku ev hin daneyên "
+-"te jê bibe û demeke dirêj bidome.\n"
++"Bêşop dikare hewl bide van çewtiyan rast bike, lê dibe ku hin daneyên te jê "
++"biçin û ev demeke dirêj bidome.\n"
+ "\n"
+-"Heke paşvegirtineke te ya rojane ya Depoya Mayînde jixwe hebe, em pêşniyar "
+-"dikin ku tu tamîrkirinê biceribînî.\n"
++"Heke kopiyeke te ya ewlehiyê (backup) ya nû ya Depoya Daîmî hebe, em "
++"pêşniyar dikin ku tu tamîrkirinê biceribînî.\n"
+ "\n"
+-"Heke paşvegirtina te tune be, em pêşniyar dikin ku tu pêşî wêneyekî beşê yê "
+-"Depoya xwe ya Mayînde çêkî."
++"Heke kopiya te ya ewlehiyê tune be, em pêşniyar dikin ku tu pêşî îmajeke "
++"partîsyona Depoya Daîmî çêkî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:946
+ msgid "Repair File System"
+-msgstr "Pergala pelan tamîr bike"
++msgstr "Sîstema pelan tamîr bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:947
+ msgid "Create Partition Image"
+-msgstr "Îmaja beşê çêbike"
++msgstr "Îmaja partîsyonê çêke"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:958
+ msgid ""
+ "Start Tails to learn how to create a partition image of your Persistent "
+ "Storage."
+ msgstr ""
+-"Bêşop dest pê bike da ku hîn bibî ka îmaja beşa Depoya Mayînde ya te çawa tê "
+-"çêkirin."
++"Bêşop dest pê bike da ku hîn bibî ka tu çawa îmaja partîsyona Depoya Daîmî "
++"çêdikî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:967
+ msgid "Failed to unlock the Persistent Storage due to file system errors."
+-msgstr "Ji ber çewtiyên pergala pelan Depoya Mayînde nehat vekirin."
++msgstr "Ji ber çewtiyên sîstema pelan Depoya Daîmî nehat vekirin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:976
+ msgid ""
+ "Failed to upgrade the Persistent Storage. Please start Tails and send an "
+ "error report."
+ msgstr ""
+-"Nûkirina Depoya Mayînde bi ser neket. Ji kerema xwe Bêşop dest pê bike û "
++"Nûkirina Depoya Daîmî bi ser neket. Ji kerema xwe Bêşop dest pê bike û "
+ "rapora çewtiyê bişîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:983
+@@ -954,7 +947,7 @@ msgid ""
+ "Failed to unlock the Persistent Storage. Please start Tails and send an "
+ "error report."
+ msgstr ""
+-"Vekirina Depoya Mayînde bi ser neket. Ji kerema xwe Bêşop dest pê bike û "
++"Vekirina Depoya Daîmî bi ser neket. Ji kerema xwe Bêşop dest pê bike û "
+ "rapora çewtiyê bişîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:991
+@@ -962,35 +955,33 @@ msgid ""
+ "Failed to activate the Persistent Storage. Please start Tails and send an "
+ "error report."
+ msgstr ""
+-"Çalakkirina Depoya Mayînde bi ser neket. Ji kerema xwe Bêşop dest pê bike û "
++"Çalakkirina Depoya Daîmî bi ser neket. Ji kerema xwe Bêşop dest pê bike û "
+ "rapora çewtiyê bişîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/main_window.py:1002
+ msgid "Upgrading the Persistent Storage. This might take a while…"
+-msgstr "Depoya Mayînde tê nûkirin. Dibe ku ev hinekî dem bigire…"
++msgstr "Depoya Daîmî tê nûkirin. Dibe ku ev hinekî dem bigire…"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/persistence.py:125
+ msgid "Error unlocking Persistent Storage: {}"
+-msgstr "Di vekirina Depoya Mayînde de çewtî: {}"
++msgstr "Di vekirina Depoya Daîmî de çewtî: {}"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/persistence.py:150
+ msgid "Error upgrading Persistent Storage: {}"
+-msgstr "Di nûkirina Depoya Mayînde de çewtî: {}"
++msgstr "Di nûkirina Depoya Daîmî de çewtî: {}"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/persistence.py:176
+ #, python-brace-format
+ msgid "Failed to activate some features of the Persistent Storage: {features}."
+-msgstr "Hin taybetmendiyên Depoya Mayînde nehatin çalakkirin: {features}."
++msgstr "Hin taybetmendiyên Depoya Daîmî nehatin çalakkirin: {features}."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/persistence.py:181
+ msgid "Error activating Persistent Storage: {}"
+-msgstr "Di çalakkirina Depoya Mayînde de çewtî: {}"
++msgstr "Di çalakkirina Depoya Daîmî de çewtî: {}"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/persistence.py:202
+ msgid "Failed to abort when repairing Persistent Storage filesystem: {}"
+-msgstr ""
+-"Di dema tamîrkirina pergala pelan a Depoya Mayînde de rawestandin bi ser "
+-"neket: {}"
++msgstr "Rawestandina tamîrkirina sîstema pelan a Depoya Daîmî bi ser neket: {}"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/ui/region_settings.py:191
+ msgid "_Language"
+@@ -1012,11 +1003,11 @@ msgstr "Li ser %(device)s nayê nivîsandin, tê derbaskirin."
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:371
+ #, python-format
+ msgid "Wrote to device at %(speed)d MB/s"
+-msgstr "Li amûrê bi leza %(speed)d MB/s hat nivîsandin"
++msgstr "Li ser dîskê bi leza %(speed)d MB/s hat nivîsandin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:383
+ msgid "Extracting live image to the target device..."
+-msgstr "Îmaja zindî li amûra armanc tê derxistin..."
++msgstr "Îmaja Live li ser dîska armanc tê derxistin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:478
+ #, python-format
+@@ -1025,7 +1016,7 @@ msgid ""
+ "A more detailed error log has been written to \"%(filename)s\"."
+ msgstr ""
+ "Di xebitandina vê fermanê de pirsgirêk derket: `%(command)s`.\n"
+-"Tomareke çewtiyan a berfirehtir li \"%(filename)s\" hat nivîsandin."
++"Qeydên çewtiyê yên berfirehtir di \"%(filename)s\" de hatin nivîsandin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:497
+ #, python-format
+@@ -1033,13 +1024,13 @@ msgid ""
+ "Not enough free space on device.\n"
+ "%(iso_size)dMB ISO + %(overlay_size)dMB overlay > %(free_space)dMB free space"
+ msgstr ""
+-"Li ser amûrê cihê vala têrê nake.\n"
++"Li ser dîskê cihê vala têrê nake.\n"
+ "%(iso_size)dMB ISO + %(overlay_size)dMB overlay > %(free_space)dMB cihê vala"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:510
+ #, python-format
+ msgid "Creating %sMB persistent overlay"
+-msgstr "Qata mayînde (overlay) ya %sMB tê çêkirin"
++msgstr "Qata daîmî (overlay) ya %sMB tê çêkirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:576
+ #, python-format
+@@ -1048,12 +1039,12 @@ msgstr "%(infile)s li %(outfile)s nayê kopîkirin: %(message)s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:589
+ msgid "Removing existing Tails system"
+-msgstr "Pergala Bêşop a heyî tê rakirin"
++msgstr "Sîstema Bêşop a heyî tê rakirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:600
+ #, python-format
+ msgid "Unable to remove file from previous Tails system: %(message)s"
+-msgstr "Pel ji pergala Bêşop a berê nayê rakirin: %(message)s"
++msgstr "Pel ji sîstema Bêşop a berê nayê rakirin: %(message)s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:610
+ #, python-format
+@@ -1063,75 +1054,75 @@ msgstr "Mafên %(file)s nayên guhertin (chmod): %(message)s"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:618
+ #, python-format
+ msgid "Unable to remove directory from previous Tails system: %(message)s"
+-msgstr "Peldank ji pergala Bêşop a berê nayê rakirin: %(message)s"
++msgstr "Peldank ji sîstema Bêşop a berê nayê rakirin: %(message)s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:669
+ #, python-format
+ msgid "Cannot find device %s"
+-msgstr "Amûra %s nayê dîtin"
++msgstr "Dîska %s nayê dîtin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:705
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1025
+ msgid "Unknown filesystem.  Your device may need to be reformatted."
+ msgstr ""
+-"Pergala pelan nenas e.  Dibe ku pêwîst be amûra te ji nû ve were formatkirin."
++"Sîstema pelan nenas e.  Dibe ku pêwîst be dîska te ji nû ve were formatkirin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:708
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1028
+ #, python-format
+ msgid "Unsupported filesystem: %s"
+-msgstr "Pergala pelan nayê piştgirîkirin: %s"
++msgstr "Sîstema pelan nayê piştgirîkirin: %s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:724
+ #, python-format
+ msgid "Unknown GLib exception while trying to mount device: %(message)s"
+-msgstr "Di dema siwarkirina amûrê de çewtiyeke GLib a nenas: %(message)s"
++msgstr "Di vekirina dîskê de çewtiyeke GLib a nenas: %(message)s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:731
+ #, python-format
+ msgid "Unable to mount device: %(message)s"
+-msgstr "Amûr nayê siwarkirin: %(message)s"
++msgstr "Dîsk nayê vekirin: %(message)s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:736
+ msgid "No mount points found"
+-msgstr "Tu xala siwarkirinê nehat dîtin"
++msgstr "Cihê vekirinê (mount point) nehat dîtin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:806
+ msgid "Target device has opened files"
+-msgstr "Li ser amûra armanc pelên vekirî hene"
++msgstr "Li ser dîska armanc pelên vekirî hene"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:834
+ #, python-format
+ msgid "Mount %s exists after unmounting"
+-msgstr "Xala siwarkirinê %s piştî veqetandinê hîn jî heye"
++msgstr "Cihê vekirinê %s piştî girtinê hîn jî heye"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:865
+ #, python-format
+ msgid "Partitioning device %(device)s"
+-msgstr "Amûra %(device)s tê beşkirin"
++msgstr "Partîsyonên dîska %(device)s tên çêkirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1009
+ #, python-format
+ msgid "Unsupported device '%(device)s', please report a bug."
+ msgstr ""
+-"Amûra '%(device)s' nayê piştgirîkirin, ji kerema xwe vê çewtiyê ragihîne."
++"Dîska '%(device)s' nayê piştgirîkirin, ji kerema xwe vê çewtiyê rapor bike."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1012
+ msgid "Trying to continue anyway."
+-msgstr "Dîsa jî hewl tê dayîn ku kar bidome."
++msgstr "Dîsa jî em hewl didin berdewam bikin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1021
+ msgid "Verifying filesystem..."
+-msgstr "Pergala pelan tê kontrolkirin..."
++msgstr "Sîstema pelan tê kontrolkirin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1044
+ #, python-format
+ msgid "Unable to change volume label: %s"
+-msgstr "Etîketa cildê nayê guhertin: %s"
++msgstr "Navê dîskê nayê guhertin: %s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1050
+ msgid "Installing bootloader..."
+-msgstr "Barkera destpêkê tê sazkirin..."
++msgstr "Bootloader (bernameya destpêkê) tê sazkirin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1058
+ #, python-format
+@@ -1140,16 +1131,16 @@ msgstr "%(file)s tê rakirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1087
+ msgid "Cloning Persistent Storage..."
+-msgstr "Depoya Mayînde tê kopîkirin..."
++msgstr "Depoya Daîmî tê kopîkirin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1170
+ #, python-format
+ msgid "%s already bootable"
+-msgstr "%s jixwe dikare were destpêkirin"
++msgstr "%s jixwe amade ye ji bo destpêkirinê"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1191
+ msgid "Unable to find partition"
+-msgstr "Beş nayê dîtin"
++msgstr "Partîsyon nayê dîtin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1213
+ #, python-format
+@@ -1175,15 +1166,15 @@ msgstr "Master Boot Record a %s tê sifirkirin"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1314
+ #, python-format
+ msgid "Writing random seed to LBA 34 of %s"
+-msgstr "Tovê tesadufî li LBA 34 a %s tê nivîsandin"
++msgstr "Tovê rasthatî li LBA 34 a %s tê nivîsandin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1321
+ msgid "Drive is a loopback, skipping MBR reset"
+-msgstr "Ajoker loopback e, sifirkirina MBR tê derbaskirin"
++msgstr "Dîsk loopback e, sifirkirina MBR tê derbaskirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/creator.py:1325
+ msgid "Synchronizing data on disk..."
+-msgstr "Dane li ser dîskê tên hevdemkirin..."
++msgstr "Dane li ser dîskê tên nivîsandin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:157
+ msgid ""
+@@ -1191,16 +1182,15 @@ msgid ""
+ "files on the target USB stick, restart Tails Cloner, and try to clone again."
+ msgstr ""
+ "Kopîkirin nabe, ji ber ku bîra USB ya armanc tê bikaranîn. Hemû pelên vekirî "
+-"yên li ser bîra USB ya armanc bigire, Kopîkera Bêşop ji nû ve bide "
+-"destpêkirin û dîsa kopîkirinê biceribîne."
++"yên li ser wê bigire, Kopîkera Bêşop ji nû ve veke û dîsa biceribîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:189
+ msgid ""
+ "Error: Cannot set the label or obtain the UUID of your device.  Unable to "
+ "continue."
+ msgstr ""
+-"Çewtî: Etîketa amûra te nayê danîn an jî UUID-ya wê nayê wergirtin.  "
+-"Berdewamkirin ne pêkan e."
++"Çewtî: Navê dîska te nayê danîn an jî UUID-ya wê nayê xwendin.  "
++"Berdewamkirin ne mumkin e."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:234
+ #, python-format
+@@ -1232,7 +1222,7 @@ msgstr "Nû bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:454
+ msgid "Manual Upgrade Instructions"
+-msgstr "Rêwerzên nûkirina bi destan"
++msgstr "Rêbernameya nûkirina bi destan"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:465
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:730
+@@ -1243,16 +1233,16 @@ msgstr "Saz bike"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:468
+ #: ../config/chroot_local-includes/usr/share/tails-installer/tails-installer.ui.in:131
+ msgid "Installation Instructions"
+-msgstr "Rêwerzên sazkirinê"
++msgstr "Rêbernameya sazkirinê"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:471
+ msgid "Backup Instructions"
+-msgstr "Rêwerzên paşvegirtinê"
++msgstr "Rêbernameya kopiya ewlehiyê"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:482
+ #, python-format
+ msgid "%(size)s %(vendor)s %(model)s device (%(device)s)"
+-msgstr "Amûra %(size)s %(vendor)s %(model)s (%(device)s)"
++msgstr "Dîska %(size)s %(vendor)s %(model)s (%(device)s)"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:495
+ msgid "No ISO image selected"
+@@ -1267,22 +1257,21 @@ msgid ""
+ "Clone the current Persistent Storage\n"
+ "Impossible to clone the Persistent Storage because it is locked."
+ msgstr ""
+-"Depoya Mayînde ya heyî kopî bike\n"
+-"Kopîkirina Depoya Mayînde ne pêkan e, ji ber ku kilîtkirî ye."
++"Depoya Daîmî ya heyî kopî bike\n"
++"Depoya Daîmî nayê kopîkirin, ji ber ku kilîtkirî ye."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:550
+ #: ../config/chroot_local-includes/usr/share/tails-installer/tails-installer.ui.in:180
+ msgid "Clone the current Persistent Storage"
+-msgstr "Depoya Mayînde ya heyî kopî bike"
++msgstr "Depoya Daîmî ya heyî kopî bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:553
+ msgid ""
+ "Clone the current Persistent Storage\n"
+ "You can only choose to reinstall when cloning the Persistent Storage."
+ msgstr ""
+-"Depoya Mayînde ya heyî kopî bike\n"
+-"Dema Depoya Mayînde tê kopîkirin, tu tenê dikarî ji nû ve sazkirinê "
+-"hilbijêrî."
++"Depoya Daîmî ya heyî kopî bike\n"
++"Dema ku Depoya Daîmî tê kopîkirin, tu tenê dikarî ji nû ve saz bikî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:591
+ #, python-format
+@@ -1291,14 +1280,14 @@ msgid ""
+ "manufacturer and Tails will fail to start from it. Please try installing on "
+ "a different model."
+ msgstr ""
+-"Bîra USB \"%(pretty_name)s\" ji aliyê çêkerê xwe ve wekî amûreke ku nayê "
+-"derxistin hatiye mîhengkirin û Bêşop ji ser wê dest pê nake. Ji kerema xwe "
+-"sazkirinê li ser modeleke din biceribîne."
++"Çêkerê bîra USB \"%(pretty_name)s\" ew wekî dîskeke ku nayê derxistin mîheng "
++"kiriye, lewma Bêşop ji ser wê dest pê nake. Ji kerema xwe modeleke din "
++"biceribîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:600
+ #, python-format
+ msgid "The device \"%(pretty_name)s\" is read-only."
+-msgstr "Amûra \"%(pretty_name)s\" tenê tê xwendin."
++msgstr "Li ser dîska \"%(pretty_name)s\" nayê nivîsandin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:608
+ #, python-format
+@@ -1306,7 +1295,7 @@ msgid ""
+ "The device \"%(pretty_name)s\" is too small to install Tails (at least "
+ "%(size)s GB is required)."
+ msgstr ""
+-"Amûra \"%(pretty_name)s\" ji bo sazkirina Bêşop pir biçûk e (herî kêm "
++"Dîska \"%(pretty_name)s\" ji bo sazkirina Bêşop pir biçûk e (herî kêm "
+ "%(size)s GB pêwîst e)."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:623
+@@ -1316,18 +1305,18 @@ msgid ""
+ "downloaded Tails ISO image:\n"
+ "%(dl_url)s"
+ msgstr ""
+-"Ji bo nûkirina amûra \"%(pretty_name)s\" ji vê Bêşop, divê tu îmajeke ISO ya "
+-"Bêşop a daxistî bi kar bînî:\n"
++"Ji bo nûkirina dîska \"%(pretty_name)s\" ji vê sîstemê, divê tu îmajeke ISO "
++"ya Bêşop a daxistî bi kar bînî:\n"
+ "%(dl_url)s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:644
+ msgid "No device suitable to install Tails could be found"
+-msgstr "Tu amûreke guncaw ji bo sazkirina Bêşop nehat dîtin"
++msgstr "Tu dîskeke guncaw ji bo sazkirina Bêşop nehat dîtin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:647
+ #, python-format
+ msgid "Plug in a USB stick of at least %0.1f GB."
+-msgstr "Bîreke USB ya herî kêm %0.1f GB pê ve bike."
++msgstr "Bîreke USB ya herî kêm %0.1f GB têxe kompûterê."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:660
+ msgid "An error happened while installing Tails"
+@@ -1340,7 +1329,7 @@ msgstr "Sazkirin temam bû!"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:773
+ #, python-format
+ msgid "%(parent_size)s %(vendor)s %(model)s device (%(device)s)"
+-msgstr "Amûra %(parent_size)s %(vendor)s %(model)s (%(device)s)"
++msgstr "Dîska %(parent_size)s %(vendor)s %(model)s (%(device)s)"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:786
+ msgid ""
+@@ -1350,11 +1339,11 @@ msgid ""
+ msgstr ""
+ "\n"
+ "\n"
+-"Depoya Mayînde ya li ser vê bîra USB dê winda bibe."
++"Depoya Daîmî ya li ser vê bîra USB dê winda bibe."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:788
+ msgid "Delete Persistent Storage and Reinstall"
+-msgstr "Depoya Mayînde jê bibe û ji nû ve saz bike"
++msgstr "Depoya Daîmî jê bibe û ji nû ve saz bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:790
+ msgid ""
+@@ -1381,7 +1370,7 @@ msgstr "Bîra USB ya armanc piştrast bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:827
+ msgid "Unable to mount device"
+-msgstr "Amûr nayê siwarkirin"
++msgstr "Dîsk nayê vekirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:856
+ msgid ""
+@@ -1396,8 +1385,8 @@ msgid ""
+ "Unable to use the selected file.  You may have better luck if you move your "
+ "ISO to the root of your drive (ie: C:\\)"
+ msgstr ""
+-"Pelê hilbijartî nayê bikaranîn.  Dibe ku baştir be tu ISO ya xwe bibî koka "
+-"ajokera xwe (mînak: C:\\)"
++"Pelê hilbijartî nayê bikaranîn.  Dibe ku baştir be tu pelê ISO bibî koka "
++"dîska xwe (mînak: C:\\)"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/gui.py:875
+ #, python-format
+@@ -1411,7 +1400,7 @@ msgstr "Bêşop di ISO de nehat dîtin"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/source.py:44
+ #, python-format
+ msgid "Could not guess underlying block device: %s"
+-msgstr "Amûra blokê ya bingehîn nehat texmînkirin: %s"
++msgstr "Dîska bingehîn (block device) nehat dîtin: %s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/source.py:61
+ #, python-format
+@@ -1450,7 +1439,7 @@ msgstr ""
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tails_installer/utils.py:144
+ msgid "Could not open device for writing."
+-msgstr "Amûr ji bo nivîsandinê nehat vekirin."
++msgstr "Dîsk ji bo nivîsandinê nehat vekirin."
+ 
+ #: config/chroot_local-includes/usr/local/bin/secrets:19
+ #, sh-format
+@@ -1463,13 +1452,13 @@ msgid ""
+ "Renaming your database to <i>${default_filename}</i> allows <i>Secrets</i> "
+ "to open it automatically in the future."
+ msgstr ""
+-"Di peldanka te ya <i>Persistent</i> de danegeheke <i>KeePassXC</i> an "
++"Di peldanka te ya <i>Persistent</i> de pelekî şîfreyan ê <i>KeePassXC</i> an "
+ "<i>Secrets</i> heye:\n"
+ "\n"
+ "<i>${filename}</i>\n"
+ "\n"
+-"Ger tu navê danegeha xwe bikî <i>${default_filename}</i>, <i>Secrets</i> dê "
+-"di pêşerojê de wê bixweber veke."
++"Ger tu navê wî bikî <i>${default_filename}</i>, <i>Secrets</i> dê wî paşê "
++"otomatîk veke."
+ 
+ #: config/chroot_local-includes/usr/local/bin/secrets:25
+ msgid "Rename"
+@@ -1481,7 +1470,7 @@ msgstr "Navê niha bihêle"
+ 
+ #: config/chroot_local-includes/usr/local/bin/secrets:29
+ msgid "Rename Password Database?"
+-msgstr "Navê danegeha şîfreyan were guhertin?"
++msgstr "Tu dixwazî navê pelê şîfreyan biguherînî?"
+ 
+ #: config/chroot_local-includes/usr/local/bin/replace-su-with-sudo:19
+ msgid "su is disabled. Please use sudo instead."
+@@ -1489,11 +1478,11 @@ msgstr "su neçalak e. Ji kerema xwe li şûna wê sudo bi kar bîne."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-ioerrors:3
+ msgid "Error Reading Data from Tails USB Stick"
+-msgstr "Di xwendina daneyan ji bîra USB ya Bêşop de çewtî"
++msgstr "Daneyên bîra USB ya Bêşop nayên xwendin"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-ioerrors:4
+ msgid "The hardware of your USB stick is probably failing."
+-msgstr "Bi îhtimaleke mezin bîra te ya USB ji aliyê fîzîkî ve xera dibe."
++msgstr "Belkî bîra te ya USB xera dibe."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-ioerrors:5
+ msgid "We recommend that you reinstall Tails on a different USB stick."
+@@ -1506,7 +1495,7 @@ msgid ""
+ "and recover the data from your Persistent Storage as soon as possible."
+ msgstr ""
+ "Em pêşniyar dikin ku tu Bêşop li ser bîreke USB ya din ji nû ve saz bikî\n"
+-"û daneyên Depoya Mayînde ya xwe di zûtirîn dem de rizgar bikî."
++"û daneyên Depoya Daîmî bi lez rizgar bikî."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-ioerrors:10
+ msgid "Dismiss"
+@@ -1522,19 +1511,19 @@ msgstr "Zêdetir hîn bibe"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-partitioning-errors:18
+ msgid "Partitioning Error"
+-msgstr "Çewtiya beşkirinê"
++msgstr "Çewtiya partîsyonan"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-partitioning-errors:19
+ msgid "Errors were detected in the partitioning of your Tails USB stick."
+-msgstr "Di beşkirina bîra te ya USB ya Bêşop de çewtî hatin dîtin."
++msgstr "Di partîsyonên bîra te ya USB ya Bêşop de çewtî hatin dîtin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-partitioning-errors:26
+ msgid ""
+ "We recommend that you create a backup of your Tails using <i>Tails Cloner</"
+ "i> to migrate to a new USB stick."
+ msgstr ""
+-"Em pêşniyar dikin ku tu bi <i>Kopîkera Bêşop</i> paşvegirtineke Bêşop a xwe "
+-"çêbikî da ku derbasî bîreke USB ya nû bibî."
++"Em pêşniyar dikin ku tu bi <i>Kopîkera Bêşop</i> kopiyeke ewlehiyê (backup) "
++"ji Bêşop çêkî û derbasî bîreke USB ya nû bibî."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-partitioning-errors:33
+ msgid "Open Tails Cloner"
+@@ -1542,15 +1531,15 @@ msgstr "Kopîkera Bêşop veke"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-partitioning-errors:42
+ msgid "Creation of Persistent Storage has been disabled."
+-msgstr "Çêkirina Depoya Mayînde hat neçalakkirin."
++msgstr "Çêkirina Depoya Daîmî hat neçalakkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-report-disk-partitioning-errors:44
+ msgid ""
+ "We recommend that you reinstall Tails from scratch. If the error persists, "
+ "reinstall on a new USB stick."
+ msgstr ""
+-"Em pêşniyar dikin ku tu Bêşop ji serî ve ji nû ve saz bikî. Ger çewtî "
+-"berdewam bike, li ser bîreke USB ya nû ji nû ve saz bike."
++"Em pêşniyar dikin ku tu Bêşop ji serî ve saz bikî. Ger çewtî berdewam bike, "
++"wê li ser bîreke USB ya nû saz bike."
+ 
+ #: config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm:207
+ #: config/chroot_local-includes/usr/local/bin/tails-upgrade-frontend-wrapper:79
+@@ -1567,7 +1556,7 @@ msgid ""
+ "The device Tails is running from cannot be found. Maybe you used the 'toram' "
+ "option?"
+ msgstr ""
+-"Amûra ku Bêşop ji ser wê dixebite nayê dîtin. Dibe ku te vebijêrka 'toram' "
++"Dîska ku Bêşop ji ser wê dixebite nayê dîtin. Dibe ku te vebijarka 'toram' "
+ "bi kar anîbe?"
+ 
+ #: config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm:237
+@@ -1575,13 +1564,13 @@ msgid ""
+ "The drive Tails is running from cannot be found. Maybe you used the 'toram' "
+ "option?"
+ msgstr ""
+-"Ajokera ku Bêşop ji ser wê dixebite nayê dîtin. Dibe ku te vebijêrka 'toram' "
++"Dîska ku Bêşop ji ser wê dixebite nayê dîtin. Dibe ku te vebijarka 'toram' "
+ "bi kar anîbe?"
+ 
+ #: config/chroot_local-includes/usr/share/gnome-shell/extensions/status-menu-helper@tails.boum.org/extension.js:106
+ #: config/chroot_local-includes/usr/local/bin/tails-screen-locker:120
+ msgid "Lock Screen"
+-msgstr "Dîmenderê kilît bike"
++msgstr "Ekranê kilît bike"
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-about:27
+ #: ../config/chroot_local-includes/usr/share/desktop-directories/Tails.directory.in.h:1
+@@ -1591,7 +1580,7 @@ msgstr "Bêşop"
+ #: config/chroot_local-includes/usr/local/bin/tails-about:30
+ #: ../config/chroot_local-includes/usr/share/applications/tails-about.desktop.in.h:1
+ msgid "About Tails"
+-msgstr "Der barê Bêşop de"
++msgstr "Derbarê Bêşop"
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-about:34
+ msgid "Check for Upgrades"
+@@ -1612,8 +1601,8 @@ msgid ""
+ "Remove {package} from your additional software? This will stop installing "
+ "the package automatically."
+ msgstr ""
+-"{package} ji Nivîsbariya te ya Zêde were rakirin? Piştî vê, ev pakêt êdî "
+-"bixweber nayê sazkirin."
++"Tu dixwazî {package} ji bernameyên xwe yên zêde rakî? Piştre ev pakêt êdî "
++"otomatîk nayê sazkirin."
+ 
+ #. Translators: Don't translate {pkg}, it's a placeholder and will be replaced.
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:127
+@@ -1623,13 +1612,13 @@ msgstr "Rakirina {pkg} bi ser neket"
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:155
+ msgid "Failed to read additional software configuration"
+-msgstr "Mîhengên Nivîsbariya Zêde nehatin xwendin"
++msgstr "Mîhengên Bernameyên Zêde nehatin xwendin"
+ 
+ #. Translators: Don't translate {package}, it's a placeholder and will be replaced.
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:184
+ #, python-brace-format
+ msgid "Stop installing {package} automatically"
+-msgstr "Êdî {package} bixweber saz neke"
++msgstr "Êdî {package} otomatîk saz neke"
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:215
+ msgid ""
+@@ -1637,9 +1626,9 @@ msgid ""
+ "Package Manager</a> or <a href=\"org.gnome.Terminal.desktop\">APT on the "
+ "command line</a>."
+ msgstr ""
+-"Ji bo vê yekê, bi <a href=\"synaptic.desktop\">Rêveberê Pakêtan Synaptic</a> "
+-"an jî bi <a href=\"org.gnome.Terminal.desktop\">APT di rêzika fermanan de</"
+-"a> hin nivîsbarî saz bike."
++"Ji bo vê yekê, bi <a href=\"synaptic.desktop\">Synaptic (rêvebirê pakêtan)</"
++"a> an jî bi <a href=\"org.gnome.Terminal.desktop\">APT di termînalê de</a> "
++"hin bernameyan saz bike."
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:227
+ msgid ""
+@@ -1647,10 +1636,10 @@ msgid ""
+ "some software using <a href=\"synaptic.desktop\">Synaptic Package Manager</"
+ "a> or <a href=\"org.gnome.Terminal.desktop\">APT on the command line</a>."
+ msgstr ""
+-"Ji bo vê yekê, dema Bêşop dest pê dike Depoya Mayînde ya xwe veke û bi <a "
+-"href=\"synaptic.desktop\">Rêveberê Pakêtan Synaptic</a> an jî bi <a "
+-"href=\"org.gnome.Terminal.desktop\">APT di rêzika fermanan de</a> hin "
+-"nivîsbarî saz bike."
++"Ji bo vê yekê, dema Bêşop dest pê dike Depoya Daîmî veke û bi <a "
++"href=\"synaptic.desktop\">Synaptic (rêvebirê pakêtan)</a> an jî bi <a "
++"href=\"org.gnome.Terminal.desktop\">APT di termînalê de</a> hin bernameyan "
++"saz bike."
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:240
+ msgid ""
+@@ -1658,26 +1647,25 @@ msgid ""
+ "href=\"synaptic.desktop\">Synaptic Package Manager</a> or <a href=\"org."
+ "gnome.Terminal.desktop\">APT on the command line</a>."
+ msgstr ""
+-"Ji bo vê yekê, Depoyeke Mayînde çêbike û bi <a href=\"synaptic."
+-"desktop\">Rêveberê Pakêtan Synaptic</a> an jî bi <a href=\"org.gnome."
+-"Terminal.desktop\">APT di rêzika fermanan de</a> hin nivîsbarî saz bike."
++"Ji bo vê yekê, Depoya Daîmî çêke û bi <a href=\"synaptic.desktop\">Synaptic "
++"(rêvebirê pakêtan)</a> an jî bi <a href=\"org.gnome.Terminal.desktop\">APT "
++"di termînalê de</a> hin bernameyan saz bike."
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:258
+ msgid "To do so, install Tails on a USB stick and create a Persistent Storage."
+-msgstr ""
+-"Ji bo vê yekê, Bêşop li ser bîreke USB saz bike û Depoyeke Mayînde çêbike."
++msgstr "Ji bo vê yekê, Bêşop li ser bîreke USB saz bike û Depoya Daîmî çêke."
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:304
+ msgid "[package not available]"
+-msgstr "[pakêt ne berdest e]"
++msgstr "[pakêt tune ye]"
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-additional-software-config:311
+ msgid "[description not available]"
+-msgstr "[danasîn ne berdest e]"
++msgstr "[danasîn tune ye]"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-htp-notify-user:68
+ msgid "Failed to synchronize the clock!"
+-msgstr "Hevdemkirina saetê bi ser neket!"
++msgstr "Saet nehat rastkirin!"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-low-ram-notify-user:26
+ msgid "Insufficient Memory Detected"
+@@ -1691,7 +1679,7 @@ msgid ""
+ "instability, or crashes."
+ msgstr ""
+ "Bêşop {required_ram_gb} GB RAM dixwaze, lê di vê kompûterê de tenê "
+-"{installed_ram_gb} GB heye. Dibe ku pergal hêdî bixebite, bêîstîqrar be an "
++"{installed_ram_gb} GB heye. Dibe ku sîstem hêdî bixebite, xelet bixebite an "
+ "jî ji nişka ve bisekine."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-low-ram-notify-user:41
+@@ -1702,11 +1690,11 @@ msgstr "Careke din nîşan nede"
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-screen-locker:132
+ msgid "Screen Locker"
+-msgstr "Kilîtkera dîmenderê"
++msgstr "Kilîta ekranê"
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-screen-locker:138
+ msgid "Set up a password to unlock the screen."
+-msgstr "Ji bo vekirina dîmenderê şîfreyekê diyar bike."
++msgstr "Ji bo vekirina ekranê şîfreyekê diyar bike."
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-screen-locker:147
+ msgid "Show Password"
+@@ -1733,7 +1721,7 @@ msgstr "Pirsgirêkên ewlehiyê yên naskirî"
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:60
+ #, sh-format
+ msgid "Wi-Fi Interface Disabled"
+-msgstr "Navrûya Wi-Fi hat neçalakkirin"
++msgstr "Karta Wi-Fi hat neçalakkirin"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:61
+ #, sh-format
+@@ -1741,8 +1729,8 @@ msgid ""
+ "MAC address anonymization failed for one of your Wi-Fi interfaces, so it is "
+ "temporarily disabled."
+ msgstr ""
+-"Veşartina navnîşana MAC ji bo yek ji navrûyên te yên Wi-Fi bi ser neket, "
+-"lewma ew bi awayekî demkî hat neçalakkirin."
++"Veşartina navnîşana MAC ji bo yek ji kartên te yên Wi-Fi bi ser neket, lewma "
++"ew ji bo demekê hat neçalakkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:64
+ #, sh-format
+@@ -1755,13 +1743,13 @@ msgid ""
+ "MAC address anonymization failed for your Wi-Fi interface, so it is "
+ "temporarily disabled."
+ msgstr ""
+-"Veşartina navnîşana MAC ji bo navrûya te ya Wi-Fi bi ser neket, ji ber vê "
+-"yekê ew ji bo demekê hate neçalakkirin."
++"Veşartina navnîşana MAC ji bo karta te ya Wi-Fi bi ser neket, lewma ew ji bo "
++"demekê hat neçalakkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:67
+ #, sh-format
+ msgid "Wired Interface Disabled"
+-msgstr "Navrûya bi kablo hate neçalakkirin"
++msgstr "Girêdana bi kablo hat neçalakkirin"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:68
+ #, sh-format
+@@ -1769,13 +1757,13 @@ msgid ""
+ "MAC address anonymization failed for one of your wired interfaces, so it is "
+ "temporarily disabled."
+ msgstr ""
+-"Veşartina navnîşana MAC ji bo yek ji navrûyên te yên bi kablo bi ser neket, "
+-"ji ber vê yekê ew ji bo demekê hate neçalakkirin."
++"Veşartina navnîşana MAC ji bo yek ji girêdanên te yên bi kablo bi ser neket, "
++"lewma ew ji bo demekê hat neçalakkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:71
+ #, sh-format
+ msgid "Wired Network Disabled"
+-msgstr "Tora bi kablo hate neçalakkirin"
++msgstr "Înterneta bi kablo hat neçalakkirin"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:72
+ #, sh-format
+@@ -1783,13 +1771,13 @@ msgid ""
+ "MAC address anonymization failed for your wired interface, so it is "
+ "temporarily disabled."
+ msgstr ""
+-"Veşartina navnîşana MAC ji bo navrûya te ya bi kablo bi ser neket, ji ber vê "
+-"yekê ew ji bo demekê hate neçalakkirin."
++"Veşartina navnîşana MAC ji bo girêdana te ya bi kablo bi ser neket, lewma ew "
++"ji bo demekê hat neçalakkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:74
+ #, sh-format
+ msgid "Network Interface Disabled"
+-msgstr "Navrûya torê hate neçalakkirin"
++msgstr "Karta torê hat neçalakkirin"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:75
+ #, sh-format
+@@ -1797,12 +1785,12 @@ msgid ""
+ "MAC address anonymization failed for one of your network interfaces, so it "
+ "is temporarily disabled."
+ msgstr ""
+-"Veşartina navnîşana MAC ji bo yek ji navrûyên te yên torê bi ser neket, ji "
+-"ber vê yekê ew ji bo demekê hate neçalakkirin."
++"Veşartina navnîşana MAC ji bo yek ji kartên te yên torê bi ser neket, lewma "
++"ew ji bo demekê hat neçalakkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:87
+ msgid "All Networking Disabled"
+-msgstr "Hemû girêdanên torê hatin neçalakkirin"
++msgstr "Hemû girêdanên înternetê hatin neçalakkirin"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:89
+ #, sh-format
+@@ -1810,9 +1798,9 @@ msgid ""
+ "MAC address anonymization failed for one of your network interfaces. The "
+ "error recovery also failed, so all networking is disabled."
+ msgstr ""
+-"Veşartina navnîşana MAC ji bo yek ji navrûyên te yên torê bi ser neket. "
+-"Sererastkirina çewtiyê jî bi ser neket, ji ber vê yekê hemû girêdanên torê "
+-"hatin neçalakkirin."
++"Veşartina navnîşana MAC ji bo yek ji kartên te yên torê bi ser neket. "
++"Rastkirina çewtiyê jî bi ser neket, lewma hemû girêdanên înternetê hatin "
++"neçalakkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-spoof-mac:92
+ #, sh-format
+@@ -1820,13 +1808,12 @@ msgid ""
+ "MAC address anonymization failed for your network interface. The error "
+ "recovery also failed, so all networking is disabled."
+ msgstr ""
+-"Veşartina navnîşana MAC ji bo navrûya te ya torê bi ser neket. "
+-"Sererastkirina çewtiyê jî bi ser neket, ji ber vê yekê hemû girêdanên torê "
+-"hatin neçalakkirin."
++"Veşartina navnîşana MAC ji bo karta te ya torê bi ser neket. Rastkirina "
++"çewtiyê jî bi ser neket, lewma hemû girêdanên înternetê hatin neçalakkirin."
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-uefi-ca-notify-user:28
+ msgid "Secure Boot Update Needed"
+-msgstr "Rojanekirina Secure Boot pêwîst e"
++msgstr "Nûkirina Secure Boot pêwîst e"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-uefi-ca-notify-user:30
+ msgid ""
+@@ -1834,9 +1821,9 @@ msgid ""
+ "Apply all available updates from your regular operating system to update to "
+ "the latest Secure Boot certificates of Microsoft."
+ msgstr ""
+-"Di pêşerojê de, ji demekê şûn de Bêşop dê êdî li ser vê kompûterê dest pê "
+-"neke. Hemû rojanekirinên berdest ên pergala xwe ya xebatê ya asayî saz bike, "
+-"da ku sertîfîkayên herî nû yên Secure Boot ên Microsoft werin sazkirin."
++"Rojekê Bêşop dê êdî li ser vê kompûterê dest pê neke. Hemû nûkirinan di "
++"sîstema ku tu her roj bi kar tînî de saz bike, da ku sertîfîkayên herî nû "
++"yên Secure Boot ên Microsoft werin sazkirin."
+ 
+ #: config/chroot_local-includes/usr/local/bin/tails-upgrade-frontend-wrapper:37
+ #, python-brace-format
+@@ -1851,13 +1838,13 @@ msgid ""
+ "Or do a manual upgrade.\n"
+ "See {manual_upgrade_url}"
+ msgstr ""
+-"<b>Ji bo lêgerîna nûkirinan bîra (RAM) têr tune ye.</b>\n"
++"<b>Ji bo lêgerîna nûkirinan bîra (RAM) têrê nake.</b>\n"
+ "\n"
+-"Piştrast bike ku ev pergal şertên pêwîst ên xebitandina Bêşop pêk tîne.\n"
++"Piştrast bike ku ev kompûter şertên Bêşop pêk tîne.\n"
+ "Li file:///usr/share/doc/tails/website/doc/about/requirements.en.html "
+ "binêre\n"
+ "\n"
+-"Bêşop ji nû ve bide destpêkirin û careke din li nûkirinan bigere.\n"
++"Bêşop ji nû ve dest pê bike û careke din li nûkirinan bigere.\n"
+ "\n"
+ "An jî bi destan nû bike.\n"
+ "Li {manual_upgrade_url} binêre"
+@@ -1869,11 +1856,11 @@ msgstr "çewtî:"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-virt-notify-user:24
+ msgid "Warning: virtual machine detected!"
+-msgstr "Hişyarî: makîneyeke farazî hate dîtin!"
++msgstr "Hişyarî: kompûtera virtual (VM) hat dîtin!"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-virt-notify-user:26
+ msgid "Warning: non-free virtual machine detected!"
+-msgstr "Hişyarî: makîneyeke farazî ya ne-azad hate dîtin!"
++msgstr "Hişyarî: kompûtera virtual (VM) ya ne azad hat dîtin!"
+ 
+ #: config/chroot_local-includes/usr/local/lib/tails-virt-notify-user:28
+ msgid ""
+@@ -1882,10 +1869,9 @@ msgid ""
+ "trustworthy, for both the host operating system and the virtualization "
+ "software."
+ msgstr ""
+-"Hem pergala xebatê ya mêvandar hem jî nivîsbariya farazîkirinê dikarin "
+-"bişopînin ka tu di Bêşop de çi dikî. Hem ji bo pergala xebatê ya mêvandar "
+-"hem jî ji bo nivîsbariya farazîkirinê, tenê nivîsbariya azad dikare wekî "
+-"pêbawer were hesibandin."
++"Hem sîstema bingehîn (host) hem jî bernameya VM dikarin bibînin ka tu di "
++"Bêşop de çi dikî. Tenê bernameyên azad dikarin pêbawer bin, hem ji bo "
++"sîstema bingehîn hem jî ji bo bernameya VM."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/config.py:9
+ #: config/chroot_local-includes/usr/local/bin/tca:11
+@@ -1896,7 +1882,7 @@ msgstr "Girêdana Tor"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:283
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:331
+ msgid "Automatic"
+-msgstr "Bixweber"
++msgstr "Otomatîk"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:284
+ msgid "Frequently selected regions"
+@@ -1915,8 +1901,8 @@ msgid ""
+ "To save your bridge, <a href=\"doc/persistent_storage\">unlock your "
+ "Persistent Storage</a>."
+ msgstr ""
+-"Ji bo tomarkirina pira xwe, <a href=\"doc/persistent_storage\">Depoya xwe ya "
+-"Mayînde veke</a>."
++"Ji bo tomarkirina pira xwe, <a href=\"doc/persistent_storage\">Depoya Daîmî "
++"veke</a>."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:418
+ msgid ""
+@@ -1924,7 +1910,7 @@ msgid ""
+ "Storage</a> on your Tails USB stick."
+ msgstr ""
+ "Ji bo tomarkirina pira xwe, li ser bîra USB ya Bêşop <a href=\"doc/"
+-"persistent_storage\">Depoyeke Mayînde çêbike</a>."
++"persistent_storage\">Depoya Daîmî çêke</a>."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:438
+ #, python-brace-format
+@@ -1936,12 +1922,12 @@ msgid ""
+ "You need to configure a WebTunnel or an obfs4 bridge to hide that you are "
+ "using Tor"
+ msgstr ""
+-"Ji bo veşartina ku tu Tor bi kar tînî, divê tu pireke WebTunnel an obfs4 saz "
+-"bikî"
++"Ji bo ku kes nebîne tu Tor bi kar tînî, divê tu pireke WebTunnel an obfs4 "
++"mîheng bikî"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:514
+ msgid "Failed to configure your Persistent Storage"
+-msgstr "Mîhengkirina Depoya te ya Mayînde bi ser neket"
++msgstr "Mîhengkirina Depoya Daîmî bi ser neket"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:566
+ msgid "Failed to detect a webcam. Maybe your webcam is too old."
+@@ -1950,7 +1936,7 @@ msgstr "Tu webcam nehat dîtin. Dibe ku webcama te pir kevn be."
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:577
+ msgid "Failed to scan QR code. Try with more light or closer to the camera."
+ msgstr ""
+-"Xwendina koda QR bi ser neket. Bi ronahiyeke zêdetir an nêzîktirî kamerayê "
++"Koda QR nehat xwendin. Bi ronahiya zêdetir an nêzîkî kamerayê dîsa "
+ "biceribîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:588
+@@ -1959,7 +1945,7 @@ msgstr "Koda QR nederbasdar e. E-nameyeke din bişîne û ji nû ve bixwîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:649
+ msgid "Synchronizing the system's clock…"
+-msgstr "Saeta pergalê tê hevdemkirin…"
++msgstr "Saeta sîstemê tê rastkirin…"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:726
+ msgid "Asking for a Tor bridge based on your region…"
+@@ -1994,7 +1980,7 @@ msgstr "Girêdana bi Tor re bi ser ket"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:920
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2365
+ msgid "You can now browse the Internet anonymously and uncensored."
+-msgstr "Tu niha dikarî bi awayekî nenas û bê sansur li Înternetê bigerî."
++msgstr "Tu niha dikarî li înternetê bigerî, bê ku kes te nas bike û bê sansur."
+ 
+ #. Translators: only translate "Bridge:" and adjust
+ #. text-direction
+@@ -2020,11 +2006,11 @@ msgstr "Proxy: <b>{proxy}</b>"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:1323
+ #, python-brace-format
+ msgid "Scanned {bridge_type} bridge: <b>{bridge_info}</b>."
+-msgstr "Pira {bridge_type} hate xwendin: <b>{bridge_info}</b>."
++msgstr "Pira {bridge_type} hat xwendin: <b>{bridge_info}</b>."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:1408
+ msgid "Are you sure you want to lose progress?"
+-msgstr "Tu bi rastî dixwazî pêşveçûnê winda bikî?"
++msgstr "Tu bi rastî dixwazî bigirî?"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:1412
+ msgid ""
+@@ -2043,7 +2029,7 @@ msgstr ""
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:1418
+ msgid "Close and Lose Progress"
+-msgstr "Bigire û pêşveçûnê winda bike"
++msgstr "Dîsa jî bigire"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tca/ui/main_window.py:1420
+ msgid "Wait"
+@@ -2055,11 +2041,11 @@ msgstr "Tor ne amade ye"
+ 
+ #: config/chroot_local-includes/usr/local/lib/launch-tor-browser:39
+ msgid "Tor is not ready. Start Tor Browser anyway?"
+-msgstr "Tor ne amade ye. Dîsa jî Tor Browser dest pê bike?"
++msgstr "Tor ne amade ye. Tu dîsa jî dixwazî Tor Browser vekî?"
+ 
+ #: config/chroot_local-includes/usr/local/lib/launch-tor-browser:40
+ msgid "Start Tor Browser Offline"
+-msgstr "Tor Browser bêyî girêdanê dest pê bike"
++msgstr "Tor Browser bêyî girêdanê veke"
+ 
+ #: config/chroot_local-includes/usr/local/lib/launch-tor-browser:41
+ msgid "Open Tor Connection"
+@@ -2076,7 +2062,7 @@ msgstr "Alîkarê Girêdana Tor veke"
+ #: config/chroot_local-includes/usr/share/gnome-shell/extensions/torstatus@tails.boum.org/extension.js:51
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2406
+ msgid "View Tor Circuits"
+-msgstr "Çerxên Tor nîşan bide"
++msgstr "Rêyên Tor nîşan bide"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/device.py:353
+ #, python-brace-format
+@@ -2086,14 +2072,14 @@ msgid ""
+ "\n"
+ "Try again after closing some applications or rebooting."
+ msgstr ""
+-"Tenê {available_memory} KiB bîr (RAM) berdest e, herî kêm {required_memory} "
+-"KiB pêwîst e.\n"
++"Tenê {available_memory} KiB bîr (RAM) heye, herî kêm {required_memory} KiB "
++"pêwîst e.\n"
+ "\n"
+-"Hin sepanan bigire an kompûterê ji nû ve bide destpêkirin û dîsa biceribîne."
++"Hin sepanan bigire an kompûterê ji nû ve dest pê bike û dîsa biceribîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/device.py:367
+ msgid "Creating a partition for the Persistent Storage..."
+-msgstr "Ji bo Depoya Mayînde beşek tê çêkirin..."
++msgstr "Ji bo Depoya Daîmî partîsyonek tê çêkirin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/device.py:389
+ msgid ""
+@@ -2109,15 +2095,15 @@ msgstr "Şîfrekirin tê vekirin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/device.py:428
+ msgid "Formatting the file system..."
+-msgstr "Pergala pelan tê formatkirin..."
++msgstr "Sîstema pelan tê formatkirin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/device.py:446
+ msgid "Activating the Persistent Storage..."
+-msgstr "Depoya Mayînde tê çalakkirin..."
++msgstr "Depoya Daîmî tê çalakkirin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/device.py:451
+ msgid "Finishing setting up the Persistent Storage..."
+-msgstr "Sazkirina Depoya Mayînde tê qedandin..."
++msgstr "Sazkirina Depoya Daîmî tê qedandin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/device.py:704
+ msgid ""
+@@ -2126,18 +2112,17 @@ msgid ""
+ "doesn't work, restart Tails and try deleting the Persistent Storage without "
+ "unlocking it."
+ msgstr ""
+-"Depoya Mayînde nayê veqetandin, pêvajoyek hê jî wê bi kar tîne. Ji kerema "
+-"xwe hemû sepanên ku dibe ku xwe bigihînin wê bigire û dîsa biceribîne. Ger "
+-"ev bi kêr neyê, Bêşop ji nû ve bide destpêkirin û bêyî vekirina Depoya "
+-"Mayînde jêbirina wê biceribîne."
++"Depoya Daîmî nayê girtin, ji ber ku bernameyek hîn wê bi kar tîne. Ji kerema "
++"xwe hemû sepanên ku dibe wê bi kar bînin bigire û dîsa biceribîne. Ger ev "
++"nebe, Bêşop ji nû ve dest pê bike û Depoya Daîmî bêyî ku wê vekî jê bibe."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/device.py:737
+ msgid ""
+ "Not enough memory to change the passphrase of the Persistent Storage. Try "
+ "again after closing some applications or rebooting."
+ msgstr ""
+-"Ji bo guhertina hevoka şîfreyê ya Depoya Mayînde bîra (RAM) têr tune ye. Hin "
+-"sepanan bigire an kompûterê ji nû ve bide destpêkirin û dîsa biceribîne."
++"Ji bo guhertina hevoka şîfreyê ya Depoya Daîmî bîra (RAM) têrê nake. Hin "
++"sepanan bigire an kompûterê ji nû ve dest pê bike û dîsa biceribîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps/configuration/binding.py:411
+ #, python-brace-format
+@@ -2145,19 +2130,19 @@ msgid ""
+ "Can't unmount target {target}, some process is still using it. Please close "
+ "all applications that could be accessing the target and try again."
+ msgstr ""
+-"Armanc {target} nayê veqetandin, pêvajoyek hê jî wê bi kar tîne. Ji kerema "
+-"xwe hemû sepanên ku dibe ku xwe bigihînin armancê bigire û dîsa biceribîne."
++"{target} nayê girtin, ji ber ku bernameyek hîn wê bi kar tîne. Ji kerema xwe "
++"hemû sepanên ku dibe wê bi kar bînin bigire û dîsa biceribîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/application.py:30
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:50
+ #: ../config/chroot_local-includes/usr/share/applications/org.boum.tails.PersistentStorage.desktop.in.h:1
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/window.ui.in:24
+ msgid "Persistent Storage"
+-msgstr "Depoya Mayînde"
++msgstr "Depoya Daîmî"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/application.py:56
+ msgid "Failed to start the Persistent Storage service"
+-msgstr "Destpêkirina xizmeta Depoya Mayînde bi ser neket"
++msgstr "Xizmeta Depoya Daîmî dest pê nekir"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/application.py:80
+ msgid "Could not find the WhisperBack application"
+@@ -2224,10 +2209,10 @@ msgid ""
+ "\n"
+ "If you cancel, the data will be restored when you turn this feature on again."
+ msgstr ""
+-"Hemû daneyên taybetmendiya {} yên ku di Depoya Mayînde de tomarkirî ne werin "
+-"jêbirin?\n"
++"Tu dixwazî hemû daneyên taybetmendiya {} ku di Depoya Daîmî de tomarkirî ne "
++"jê bibî?\n"
+ "\n"
+-"Ger tu betal bikî, dema ku tu vê taybetmendiyê dîsa vekî dê dane vegerin."
++"Ger tu betal bikî, dema ku tu vê taybetmendiyê dîsa vekî, dane dê vegerin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/feature.py:379
+ msgid "_Delete Data"
+@@ -2317,10 +2302,10 @@ msgid ""
+ "To delete the Persistent Storage, restart Tails without unlocking the "
+ "Persistent Storage and open the Persistent Storage settings again."
+ msgstr ""
+-"Heta ku Depoya Mayînde vekirî be, jêbirina wê ne mumkin e.\n"
++"Heta ku Depoya Daîmî vekirî be, nayê jêbirin.\n"
+ "\n"
+-"Ji bo jêbirina Depoya Mayînde, Bêşop bêyî vekirina Depoya Mayînde ji nû ve "
+-"bide destpêkirin û mîhengên Depoya Mayînde dîsa veke."
++"Ji bo jêbirina wê, Bêşop ji nû ve dest pê bike bêyî ku Depoya Daîmî vekî, û "
++"mîhengên Depoya Daîmî dîsa veke."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:168
+ msgid ""
+@@ -2331,29 +2316,27 @@ msgid ""
+ "USB stick, restart Tails without unlocking the Persistent Storage and open "
+ "the Persistent Storage settings again."
+ msgstr ""
+-"Jêbirina Depoya Mayînde ne mumkin e, ji ber ku bîra USB tenê ji bo xwendinê "
+-"ye.\n"
++"Depoya Daîmî nayê jêbirin, ji ber ku li ser bîra USB nayê nivîsandin.\n"
+ "\n"
+-"Ji bo jêbirina Depoya Mayînde, parastina tenê-xwendinê ya bîra USB rake, "
+-"Bêşop bêyî vekirina Depoya Mayînde ji nû ve bide destpêkirin û mîhengên "
+-"Depoya Mayînde dîsa veke."
++"Ji bo jêbirina wê, parastina li dijî nivîsandinê ya bîra USB rake, Bêşop ji "
++"nû ve dest pê bike bêyî ku Depoya Daîmî vekî, û mîhengên Depoya Daîmî dîsa "
++"veke."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:176
+ msgid "Impossible to delete the Persistent Storage"
+-msgstr "Jêbirina Depoya Mayînde ne mumkin e"
++msgstr "Depoya Daîmî nayê jêbirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:184
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:219
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/window.ui.in:35
+ msgid "Delete Persistent Storage"
+-msgstr "Depoya Mayînde jê bibe"
++msgstr "Depoya Daîmî jê bibe"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:188
+ msgid ""
+ "Are you sure that you want to delete your Persistent Storage? This action "
+ "cannot be undone."
+-msgstr ""
+-"Tu bi rastî dixwazî Depoya xwe ya Mayînde jê bibî? Ev kar nayê vegerandin."
++msgstr "Tu bi rastî dixwazî Depoya Daîmî jê bibî? Ev nayê vegerandin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:192
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:56
+@@ -2365,11 +2348,11 @@ msgstr "_Betal bike"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:193
+ msgid "_Delete Persistent Storage"
+-msgstr "Depoya Mayînde _jê bibe"
++msgstr "Depoya Daîmî _jê bibe"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:203
+ msgid "Deleting your Persistent Storage..."
+-msgstr "Depoya te ya Mayînde tê jêbirin..."
++msgstr "Depoya Daîmî tê jêbirin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:222
+ msgid "_OK"
+@@ -2378,7 +2361,7 @@ msgstr "_Temam"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:231
+ msgid ""
+ "Sorry, you can't close this app until the ongoing operation has completed."
+-msgstr "Bibore, heta ku karê ku niha dimeşe neqede tu nikarî vê sepanê bigirî."
++msgstr "Bibore, heta ku kar biqede tu nikarî vê sepanê bigirî."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:234
+ msgid "Please wait"
+@@ -2386,24 +2369,24 @@ msgstr "Ji kerema xwe li bendê bimîne"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:270
+ msgid "Not enough memory to create Persistent Storage"
+-msgstr "Ji bo çêkirina Depoya Mayînde bîra (RAM) têr tune ye"
++msgstr "Ji bo çêkirina Depoya Daîmî bîra (RAM) têrê nake"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:277
+ msgid "Failed to create Persistent Storage"
+-msgstr "Çêkirina Depoya Mayînde bi ser neket"
++msgstr "Çêkirina Depoya Daîmî bi ser neket"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:278
+ msgid "An error occurred while creating the Persistent Storage."
+-msgstr "Dema çêkirina Depoya Mayînde çewtiyek çêbû."
++msgstr "Dema çêkirina Depoya Daîmî çewtiyek çêbû."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:298
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:305
+ msgid "Error deleting Persistent Storage"
+-msgstr "Di jêbirina Depoya Mayînde de çewtî"
++msgstr "Di jêbirina Depoya Daîmî de çewtî"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:306
+ msgid "An error occurred while deleting the Persistent Storage."
+-msgstr "Dema jêbirina Depoya Mayînde çewtiyek çêbû."
++msgstr "Dema jêbirina Depoya Daîmî çewtiyek çêbû."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:346
+ msgid "Details (command output)"
+@@ -2411,7 +2394,7 @@ msgstr "Hûrgilî (encama fermanê)"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/tps_frontend/window.py:361
+ msgid "Failed to open the documentation"
+-msgstr "Vekirina belgekirinê bi ser neket"
++msgstr "Rêbername nehat vekirin"
+ 
+ #. Translators: Don't translate {volume_label} or {volume_size},
+ #. they are placeholders and will be replaced. They need
+@@ -2435,14 +2418,14 @@ msgstr "{partition_name} ({partition_size})"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:94
+ #, python-brace-format
+ msgid "{volume_size} Volume"
+-msgstr "Cilda {volume_size}"
++msgstr "Dîska {volume_size}"
+ 
+ #. Translators: Don't translate {volume_name}, it's a placeholder and
+ #. will be replaced. It needs to be present in the translated string.
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:140
+ #, python-brace-format
+ msgid "{volume_name} (Read-Only)"
+-msgstr "{volume_name} (tenê-xwendin)"
++msgstr "{volume_name} (tenê ji bo xwendinê)"
+ 
+ #. Translators: Don't translate {partition_name} and {container_path}, they
+ #. are placeholders and will be replaced. They need to be present
+@@ -2458,7 +2441,7 @@ msgstr "{partition_name} di {container_path} de"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:157
+ #, python-brace-format
+ msgid "{volume_name} – {path_to_file_container}"
+-msgstr "{volume_name} – {path_to_file_container}"
++msgstr "{volume_name} di {path_to_file_container} de"
+ 
+ #. Translators: Don't translate {partition_name} and {drive_name}, they
+ #. are placeholders and will be replaced. They need to be present
+@@ -2474,7 +2457,7 @@ msgstr "{partition_name} li ser {drive_name}"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:173
+ #, python-brace-format
+ msgid "{volume_name} – {drive_name}"
+-msgstr "{volume_name} – {drive_name}"
++msgstr "{volume_name} li ser {drive_name}"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:278
+ msgid "Wrong passphrase or parameters"
+@@ -2482,7 +2465,7 @@ msgstr "Hevoka şîfreyê an parametre çewt in"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:280
+ msgid "Error unlocking volume"
+-msgstr "Di vekirina cildê de çewtî"
++msgstr "Di vekirina dîskê de çewtî"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:286
+ #, python-brace-format
+@@ -2490,12 +2473,12 @@ msgid ""
+ "Couldn't unlock volume {volume_name}:\n"
+ "{error_message}"
+ msgstr ""
+-"Cilda {volume_name} nehat vekirin:\n"
++"Dîska {volume_name} nehat vekirin:\n"
+ "{error_message}"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:403
+ msgid "One or more applications are keeping the volume busy."
+-msgstr "Sepanek an çend sepan cildê mijûl dikin."
++msgstr "Sepanek an çend sepan hîn dîskê bi kar tînin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:411
+ #, python-brace-format
+@@ -2503,12 +2486,12 @@ msgid ""
+ "Couldn't lock volume {volume_name}:\n"
+ "{error_message}"
+ msgstr ""
+-"Cilda {volume_name} nehat kilîtkirin:\n"
++"Dîska {volume_name} nehat kilîtkirin:\n"
+ "{error_message}"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume.py:413
+ msgid "Locking the volume failed"
+-msgstr "Kilîtkirina cildê bi ser neket"
++msgstr "Kilîtkirina dîskê bi ser neket"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_list.py:83
+ msgid "No file containers added"
+@@ -2516,12 +2499,12 @@ msgstr "Tu konteynera pelan nehatiye zêdekirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_list.py:99
+ msgid "No VeraCrypt devices detected"
+-msgstr "Tu amûra VeraCrypt nehat dîtin"
++msgstr "Tu dîska VeraCrypt nehat dîtin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_manager.py:43
+ #: ../config/chroot_local-includes/usr/share/applications/unlock-veracrypt-volumes.desktop.in.h:1
+ msgid "Unlock VeraCrypt Volumes"
+-msgstr "Cildên VeraCrypt veke"
++msgstr "Dîskên VeraCrypt veke"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_manager.py:120
+ msgid "Container already added"
+@@ -2534,7 +2517,7 @@ msgstr "Divê konteynera pelan %s jixwe di lîsteyê de be."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_manager.py:142
+ msgid "Container opened read-only"
+-msgstr "Konteyner tenê ji bo xwendinê hate vekirin"
++msgstr "Konteyner tenê ji bo xwendinê hat vekirin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_manager.py:145
+ #, python-brace-format
+@@ -2545,7 +2528,7 @@ msgid ""
+ "{error_message}"
+ msgstr ""
+ "Konteynera pelan {path} bi mafê nivîsandinê nehat vekirin. Li şûna wê, tenê "
+-"ji bo xwendinê hate vekirin. Tu yê nikaribî naveroka konteynerê biguherînî.\n"
++"ji bo xwendinê hat vekirin. Tu yê nikaribî naveroka konteynerê biguherînî.\n"
+ "{error_message}"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_manager.py:151
+@@ -2559,7 +2542,7 @@ msgstr "Ev ne konteynereke VeraCrypt e"
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_manager.py:179
+ #, python-format
+ msgid "The file %s does not seem to be a VeraCrypt container."
+-msgstr "Xuya ye ku pela %s ne konteynereke VeraCrypt e."
++msgstr "Xuya ye ku pelê %s ne konteynereke VeraCrypt e."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_manager.py:183
+ msgid "Failed to add container"
+@@ -2571,8 +2554,7 @@ msgid ""
+ "Could not add file container %s: Timeout while waiting for loop setup.\n"
+ "Please try using the <i>Disks</i> application instead."
+ msgstr ""
+-"Konteynera pelan %s nehat zêdekirin: Dema li benda amadekirina amûra loop "
+-"bû, dem derbas bû.\n"
++"Konteynera pelan %s nehat zêdekirin: amadekirina loop pir dirêj kişand.\n"
+ "Ji kerema xwe li şûna wê sepana <i>Dîsk</i> biceribîne."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/unlock_veracrypt_volumes/volume_manager.py:241
+@@ -2581,39 +2563,39 @@ msgstr "Konteynera pelan hilbijêre"
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:47
+ msgid "The Unsafe Browser was disabled in the Welcome Screen.\\n\\n"
+-msgstr "Geroka Neewle di Dîmendera Bixêrhatinê de hate neçalakkirin.\\n\\n"
++msgstr "Geroka Neewle li Ekrana Bixêrhatinê hat neçalakkirin.\\n\\n"
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:50
+ msgid ""
+ "To use the Unsafe Browser, restart Tails and make sure that the Unsafe "
+ "Browser is enabled in the additional settings of the Welcome Screen."
+ msgstr ""
+-"Ji bo bikaranîna Geroka Neewle, Bêşop ji nû ve bide destpêkirin û piştrast "
+-"bike ku Geroka Neewle di mîhengên zêde yên Dîmendera Bixêrhatinê de çalak e."
++"Ji bo bikaranîna Geroka Neewle, Bêşop ji nû ve dest pê bike û di mîhengên "
++"zêde yên Ekrana Bixêrhatinê de Geroka Neewle çalak bike."
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:52
+ msgid "To use the Unsafe Browser, restart Tails."
+-msgstr "Ji bo bikaranîna Geroka Neewle, Bêşop ji nû ve bide destpêkirin."
++msgstr "Ji bo bikaranîna Geroka Neewle, Bêşop ji nû ve dest pê bike."
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:55
+ msgid "_Restart"
+-msgstr "_Ji nû ve bide destpêkirin"
++msgstr "_Ji nû ve dest pê bike"
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:57
+ msgid ""
+ "Do you really want to restart Tails now?\\n\\nAll your current work will be "
+ "lost."
+ msgstr ""
+-"Tu bi rastî dixwazî Bêşop niha ji nû ve bidî destpêkirin?\\n\\nHemû karên te "
+-"yên niha dê winda bibin."
++"Tu bi rastî dixwazî Bêşop niha ji nû ve dest pê bikî?\\n\\nHemû karê te yê "
++"niha dê winda bibe."
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:58
+ msgid "Restart Now"
+-msgstr "Niha ji nû ve bide destpêkirin"
++msgstr "Niha ji nû ve dest pê bike"
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:63
+ msgid "Failed to restart the system."
+-msgstr "Ji nû ve destpêkirina pergalê bi ser neket."
++msgstr "Sîstem ji nû ve dest pê nekir."
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:71
+ msgid "Shutting down the Unsafe Browser..."
+@@ -2624,8 +2606,8 @@ msgid ""
+ "This may take a while, and you may not restart the Unsafe Browser until it "
+ "is properly shut down."
+ msgstr ""
+-"Dibe ku ev hinekî dem bigire, û heta ku Geroka Neewle bi tevahî neyê girtin, "
+-"tu nikarî wê ji nû ve bidî destpêkirin."
++"Dibe ku ev hinekî dem bigire. Heta ku Geroka Neewle bi temamî neyê girtin, "
++"tu nikarî wê dîsa vekî."
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:85
+ #: ../config/chroot_local-includes/usr/share/applications/unsafe-browser.desktop.in.h:1
+@@ -2647,13 +2629,12 @@ msgid ""
+ "Unsafe Browser, you first need to connect to a Wi-Fi, wired, or mobile "
+ "network."
+ msgstr ""
+-"Tu hîn bi toreke herêmî ve nehatiyî girêdan.\\n\\nJi bo ku tu bikaribî "
+-"Geroka Neewle bidî destpêkirin, divê tu pêşî xwe bi toreke Wi-Fi, bi kablo "
+-"an jî mobîl ve girêdî."
++"Tu hîn bi Wi-Fi, kablo an tora mobîl ve ne girêdayî yî.\\n\\nJi bo vekirina "
++"Geroka Neewle, divê tu pêşî xwe bi yek ji wan ve girê bidî."
+ 
+ #: config/chroot_local-includes/usr/local/sbin/unsafe-browser:146
+ msgid "Failed to run browser."
+-msgstr "Destpêkirina gerokê bi ser neket."
++msgstr "Gerok nehat vekirin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/exceptions.py:45
+ #, python-format
+@@ -2661,19 +2642,19 @@ msgid ""
+ "The %s variable was not found in the configuration file: /etc/whisperback/"
+ "config.py"
+ msgstr ""
+-"Guherbara %s di pelê veavakirinê de nehat dîtin: /etc/whisperback/config.py"
++"Guherbara %s di pelê mîhengan de nehat dîtin: /etc/whisperback/config.py"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:136
+ msgid "Unable to load a valid configuration."
+-msgstr "Veavakirineke derbasdar nehat barkirin."
++msgstr "Mîhengên derbasdar nehatin barkirin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:162
+ msgid "Sending mail..."
+-msgstr "E-peyam tê şandin..."
++msgstr "E-name tê şandin..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:163
+ msgid "Sending mail"
+-msgstr "Şandina e-peyamê"
++msgstr "E-name tê şandin"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:165
+ msgid "This could take a while..."
+@@ -2681,15 +2662,15 @@ msgstr "Dibe ku ev hinekî dem bigire..."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:199
+ msgid "The contact email address doesn't seem valid."
+-msgstr "Xuya ye navnîşana e-peyamê ya têkiliyê ne derbasdar e."
++msgstr "Xuya ye navnîşana e-nameyê ya ji bo têkiliyê ne derbasdar e."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:220
+ msgid "Unable to send the mail: SMTP error."
+-msgstr "E-peyam nehat şandin: çewtiya SMTP."
++msgstr "E-name nehat şandin: çewtiya SMTP."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:222
+ msgid "Unable to connect to the server."
+-msgstr "Girêdana bi rajekarê re pêk nehat."
++msgstr "Girêdana bi serverê re pêk nehat."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:224
+ msgid "Tor is not ready yet"
+@@ -2697,7 +2678,7 @@ msgstr "Tor hîn ne amade ye"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:226
+ msgid "Unable to create or to send the mail."
+-msgstr "E-peyam nehat çêkirin an jî nehat şandin."
++msgstr "E-name nehat çêkirin an jî nehat şandin."
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/gui.py:231
+ msgid ""
+@@ -2725,7 +2706,7 @@ msgstr ""
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/whisperback.py:57
+ #, python-format
+ msgid "Invalid contact email: %s"
+-msgstr "E-peyama têkiliyê ne derbasdar e: %s"
++msgstr "E-nameya têkiliyê ne derbasdar e: %s"
+ 
+ #: config/chroot_local-includes/usr/lib/python3/dist-packages/whisperBack/whisperback.py:76
+ #, python-format
+@@ -2742,18 +2723,18 @@ msgid ""
+ "It is impossible to connect to Tor in Offline Mode.\n"
+ "To connect to Tor and the Internet, restart Tails without Offline Mode."
+ msgstr ""
+-"Te di Dîmendera Bixêrhatinê de Moda Derhêl vekiriye.\n"
+-"Di Moda Derhêl de girêdana bi Tor re ne pêkan e.\n"
+-"Ji bo girêdana bi Tor û Înternetê re, Bêşop bêyî Moda Derhêl ji nû ve bide "
+-"destpêkirin."
++"Te li Ekrana Bixêrhatinê Moda negirêdayî (offline) vekiriye.\n"
++"Di vê modê de girêdana bi Tor re ne mumkin e.\n"
++"Ji bo girêdana bi Tor û înternetê re, Bêşop bêyî Moda negirêdayî ji nû ve "
++"dest pê bike."
+ 
+ #: config/chroot_local-includes/usr/local/lib/polkit-policy-change-message:65
+ msgid ""
+ "Authentication is required to run the Synaptic Package Manager. Enter the "
+ "administration password that you set up in the Welcome Screen."
+ msgstr ""
+-"Ji bo xebitandina Rêvebirê Pakêtan Synaptic piştrastkirina nasnameyê pêwîst "
+-"e. Şîfreya rêveberiyê ya ku te di Dîmendera Bixêrhatinê de daniye binivîse."
++"Ji bo xebitandina Synaptic (rêvebirê pakêtan) şîfreya rêveberiyê pêwîst e. "
++"Şîfreya rêveberiyê ya ku te li Ekrana Bixêrhatinê daniye binivîse."
+ 
+ #: config/chroot_local-includes/usr/local/lib/polkit-policy-change-message:71
+ msgid ""
+@@ -2762,24 +2743,22 @@ msgid ""
+ "administration password in the Welcome Screen."
+ msgstr ""
+ "Ji bo ewlehiyeke baştir, di Bêşop de bi awayê standard şîfreya rêveberiyê "
+-"nayê danîn. Ji bo xebitandina Rêvebirê Pakêtan Synaptic, Bêşop ji nû ve bide "
+-"destpêkirin û di Dîmendera Bixêrhatinê de şîfreyeke rêveberiyê deyne."
++"tune ye. Ji bo xebitandina Synaptic, Bêşop ji nû ve dest pê bike û li Ekrana "
++"Bixêrhatinê şîfreyeke rêveberiyê deyne."
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/org.boum.tails.PersistentStorage.desktop.in.h:2
+ msgid ""
+ "Configure which files and application configuration are saved between "
+ "working sessions"
+-msgstr ""
+-"Diyar bike ka kîjan pel û mîhengên sepanan di navbera danişînên xebatê de "
+-"tên tomarkirin"
++msgstr "Diyar bike ka kîjan pel û mîhengên sepanan piştî girtina Bêşop jî bimînin"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/org.boum.tails.PersistentStorage.desktop.in.h:3
+ msgid "configuration;saved"
+-msgstr "veavakirin;mîheng;tomarkirî"
++msgstr "mîheng;tomarkirî;depo"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tails-documentation.desktop.in.h:1
+ msgid "Tails Documentation"
+-msgstr "Belgekirin"
++msgstr "Rêbername"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tails-documentation.desktop.in.h:2
+ msgid "Learn how to use Tails"
+@@ -2795,18 +2774,18 @@ msgstr "Li ser Bêşop zêdetir hîn bibe"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tails-backup.desktop.in.h:1
+ msgid "Back Up Persistent Storage"
+-msgstr "Paşvegirtina Depoya Mayînde"
++msgstr "Kopiya ewlehiyê ya Depoya Daîmî"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tails-backup.desktop.in.h:2
+ msgid ""
+ "Make a backup of the Tails Persistent Storage to another Tails USB stick"
+ msgstr ""
+-"Paşvegirtineke Depoya Mayînde ya Bêşop li ser bîreke din a USB ya Bêşop "
+-"çêbike"
++"Kopiyeke ewlehiyê (backup) ya Depoya Daîmî li ser bîreke din a USB ya Bêşop "
++"çêke"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tails-backup.desktop.in.h:3
+ msgid "backup"
+-msgstr "paşvegirtin"
++msgstr "kopiya ewlehiyê;backup"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tails-installer.desktop.in.h:2
+ msgid "Install, clone, upgrade Tails"
+@@ -2814,7 +2793,7 @@ msgstr "Bêşop saz bike, kopî bike, nû bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tails-installer.desktop.in.h:3
+ msgid "install;clone;upgrade;manual;backup"
+-msgstr "sazkirin;kopîkirin;nûkirin;bi destan;paşvegirtin"
++msgstr "sazkirin;kopîkirin;nûkirin;bi destan;kopiya ewlehiyê"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tca.desktop.in.h:2
+ msgid "Connect Tails to the Tor network"
+@@ -2822,7 +2801,7 @@ msgstr "Bêşop bi tora Tor ve girêde"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/tca.desktop.in.h:3
+ msgid "connect;tor;network"
+-msgstr "girêdan;tor;tora"
++msgstr "girêdan;tor;înternet"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/org.boum.tails.TorBrowser.desktop.in.h:1
+ msgid "Tor Browser"
+@@ -2838,7 +2817,7 @@ msgstr "web;tor;gerok"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/unsafe-browser.desktop.in.h:2
+ msgid "Browse the World Wide Web without anonymity"
+-msgstr "Bêyî bênavbûnê li World Wide Web bigere"
++msgstr "Li webê bigere, bêyî ku veşartî bimînî"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/unsafe-browser.desktop.in.h:3
+ msgid "Unsafe Web Browser"
+@@ -2850,7 +2829,7 @@ msgstr "web;portal;têketin"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/unlock-veracrypt-volumes.desktop.in.h:2
+ msgid "Mount VeraCrypt encrypted file containers and devices"
+-msgstr "Pel-konteyner û amûrên şîfrekirî yên VeraCrypt veke"
++msgstr "Pelên konteyner û dîskên şîfrekirî yên VeraCrypt veke"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/unlock-veracrypt-volumes.desktop.in.h:3
+ msgid "mount;encrypted;container;truecrypt"
+@@ -2861,12 +2840,12 @@ msgid ""
+ "Configure the additional software installed from your Persistent Storage "
+ "when starting Tails"
+ msgstr ""
+-"Nivîsbariya zêde ya ku di destpêkirina Bêşop de ji Depoya te ya Mayînde tê "
+-"sazkirin, mîheng bike"
++"Bernameyên zêde yên ku di destpêka Bêşop de ji Depoya Daîmî tên sazkirin "
++"mîheng bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/org.boum.tails.AdditionalSoftware.desktop.in.h:3
+ msgid "persistent;storage;package;install"
+-msgstr "mayînde;depo;pakêt;sazkirin"
++msgstr "daîmî;depo;pakêt;sazkirin"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/whisperback.desktop.in.h:1
+ msgid "WhisperBack Error Reporting"
+@@ -2874,7 +2853,7 @@ msgstr "Ragihandina Çewtiyan a WhisperBack"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/whisperback.desktop.in.h:2
+ msgid "Send feedback via encrypted e-mail"
+-msgstr "Bi e-peyama şîfrekirî nêrîna xwe bişîne"
++msgstr "Bi e-nameya şîfrekirî nêrîna xwe bişîne"
+ 
+ #: ../config/chroot_local-includes/usr/share/applications/whisperback.desktop.in.h:3
+ msgid "feedback;bug;report;tails;error;"
+@@ -2882,19 +2861,19 @@ msgstr "nêrîn;çewtî;rapor;bêşop;tails;"
+ 
+ #: ../config/chroot_local-includes/usr/share/desktop-directories/Tails.directory.in.h:2
+ msgid "Tails specific tools"
+-msgstr "Alavên taybet ên Bêşop"
++msgstr "Amûrên taybet ên Bêşop"
+ 
+ #: ../config/chroot_local-includes/usr/share/polkit-1/actions/org.boum.tails.AdditionalSoftware.policy.in.h:1
+ msgid "Remove an additional software package"
+-msgstr "Pakêteke nivîsbariya zêde rake"
++msgstr "Pakêtekê ji bernameyên zêde rake"
+ 
+ #: ../config/chroot_local-includes/usr/share/polkit-1/actions/org.boum.tails.AdditionalSoftware.policy.in.h:2
+ msgid ""
+ "Authentication is required to remove a package from your additional software "
+ "($(command_line))"
+ msgstr ""
+-"Ji bo rakirina pakêtekê ji nivîsbariya te ya zêde piştrastkirina nasnameyê "
+-"pêwîst e ($(command_line))"
++"Ji bo rakirina pakêtekê ji bernameyên te yên zêde şîfreya rêveberiyê pêwîst "
++"e ($(command_line))"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:18
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:56
+@@ -2926,7 +2905,7 @@ msgstr "Neçalak bike"
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:186
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:873
+ msgid "MAC Address Anonymization"
+-msgstr "Bênavkirina Navnîşana MAC"
++msgstr "Veşartina Navnîşana MAC"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:202
+ msgid ""
+@@ -2935,30 +2914,30 @@ msgid ""
+ "generally safer as it helps you hide your geographical location. But it "
+ "might also create connectivity problems or look suspicious."
+ msgstr ""
+-"Bênavkirina navnîşana MAC hejmara rêzê ya navrûya tora te (Wi-Fi an bi "
+-"kablo) ji tora herêmî vedişêre. Bênavkirina navnîşanên MAC bi gelemperî "
+-"ewletir e, ji ber ku alîkariya te dike ku tu cihê xwe yê erdnîgarî veşêrî. "
+-"Lê dibe ku ew di girêdanê de pirsgirêkan jî derxe an jî gumanbar xuya bike."
++"Veşartina navnîşana MAC hejmara taybet a karta te ya torê (Wi-Fi an kablo) "
++"vedişêre, da ku tora ku tu pê ve girêdayî yî wê nebîne. Bi gelemperî "
++"veşartina navnîşanên MAC ewletir e, ji ber ku alîkariya te dike ku cihê xwe "
++"veşêrî. Lê dibe ku pirsgirêkên girêdanê derxe an jî gumanbar xuya bike."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:244
+ msgid "Anonymize all MAC addresses (default)"
+-msgstr "Hemû navnîşanên MAC bênav bike (standard)"
++msgstr "Hemû navnîşanên MAC veşêre (standard)"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:290
+ msgid "Don't anonymize MAC addresses"
+-msgstr "Navnîşanên MAC bênav neke"
++msgstr "Navnîşanên MAC veneşêre"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:343
+ msgid "Offline Mode"
+-msgstr "Moda Derhêl"
++msgstr "Moda negirêdayî (offline)"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:359
+ msgid ""
+ "If you want to work completely offline, you can disable all networking for "
+ "increased security."
+ msgstr ""
+-"Heke tu dixwazî bi tevahî derhêl bixebitî, ji bo ewlehiyeke zêdetir tu "
+-"dikarî hemû girêdanên torê neçalak bikî."
++"Heke tu dixwazî bi temamî bêyî înternetê bixebitî, ji bo ewlehiyeke zêdetir "
++"tu dikarî hemû girêdanan neçalak bikî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/additional_settings.ui.in:514
+ msgid ""
+@@ -2975,9 +2954,9 @@ msgstr ""
+ "Geroka Neewle dihêle ku tu bi rêya portaleke têketinê (captive portal) "
+ "têkevî torekê.\n"
+ "\n"
+-"Portala têketinê rûpeleke webê ye ku berî ku tu bigihîjî Înternetê tê "
+-"nîşandan. Portalên têketinê bi gelemperî dixwazin ku tu têkevî torê an jî "
+-"agahiyên wekî navnîşana e-peyamê binivîsî.\n"
++"Portala têketinê rûpeleke webê ye ku berî ku tu bigihîjî înternetê tê "
++"nîşandan. Bi gelemperî ew dixwaze ku tu têkevî torê an jî agahiyên wekî "
++"navnîşana e-nameyê binivîsî.\n"
+ "\n"
+ "Geroka Neewle ne bênav e û dikare nasnameya te eşkere bike. Wê tenê ji bo "
+ "têketina toran bi kar bîne."
+@@ -2992,11 +2971,11 @@ msgstr "Geroka Neewle neçalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:46
+ msgid "Settings were loaded from the Persistent Storage."
+-msgstr "Mîheng ji Depoya Mayînde hatin barkirin."
++msgstr "Mîheng ji Depoya Daîmî hatin barkirin."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:98
+ msgid "Welcome to Tails!"
+-msgstr "Tu bi xêr hatî Bêşop!"
++msgstr "Bi xêr hatî Bêşop!"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:131
+ msgid "Language and Formats"
+@@ -3014,7 +2993,7 @@ msgstr "Tomar bike"
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:267
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:379
+ msgid "_Persistent Storage"
+-msgstr "_Depoya Mayînde"
++msgstr "_Depoya Daîmî"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:287
+ msgid ""
+@@ -3022,13 +3001,13 @@ msgid ""
+ "Storage on your Tails USB stick: your documents, browser bookmarks, Wi-Fi "
+ "passwords, and so on."
+ msgstr ""
+-"Tu dikarî hin pel û mîhengên xwe di Depoyeke Mayînde ya şîfrekirî de li ser "
+-"bîra xwe ya USB ya Bêşop tomar bikî: belgeyên xwe, bijareyên gerokê, "
+-"şîfreyên Wi-Fi û hwd."
++"Tu dikarî hin pel û mîhengên xwe di Depoya Daîmî ya şîfrekirî de li ser bîra "
++"USB ya Bêşop tomar bikî: belgeyên xwe, bijareyên gerokê, şîfreyên Wi-Fi û "
++"hwd."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:314
+ msgid "Create and configure a Persistent Storage after starting Tails"
+-msgstr "Piştî destpêkirina Bêşop Depoyeke Mayînde çêbike û mîheng bike"
++msgstr "Piştî destpêkirina Bêşop Depoya Daîmî çêke û mîheng bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:406
+ msgid "Show Passphrase"
+@@ -3044,11 +3023,11 @@ msgstr "Şîfrekirinê veke"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:545
+ msgid "Impossible to unlock the Persistent Storage."
+-msgstr "Vekirina Depoya Mayînde ne pêkan e."
++msgstr "Depoya Daîmî nayê vekirin."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:605
+ msgid "Partitioning Errors"
+-msgstr "Çewtiyên Beşkirina Bîrê"
++msgstr "Çewtiyên Partîsyonan"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:641
+ msgid ""
+@@ -3056,10 +3035,10 @@ msgid ""
+ "\n"
+ "Try reinstalling Tails. If the error persists, reinstall on a new USB stick."
+ msgstr ""
+-"Di beşkirina (partîsyonên) bîra te ya USB ya Bêşop de çewtî hatin dîtin.\n"
++"Di partîsyonên bîra te ya USB ya Bêşop de çewtî hatin dîtin.\n"
+ "\n"
+-"Biceribîne ku Bêşop ji nû ve saz bikî. Heke çewtî berdewam bike, li ser "
+-"bîreke nû ya USB ji nû ve saz bike."
++"Bêşop ji nû ve saz bike. Heke çewtî berdewam bike, wê li ser bîreke USB ya "
++"nû saz bike."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:673
+ msgid "_Additional Settings"
+@@ -3067,7 +3046,7 @@ msgstr "Mîhengên _Zêde"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:756
+ msgid "Add an additional setting"
+-msgstr "Mîhengeke zêde lê zêde bike"
++msgstr "Mîhengekê zêde bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:803
+ msgid "Shutdown"
+@@ -3082,12 +3061,12 @@ msgid ""
+ "The default settings are safe in most situations. To add a custom setting, "
+ "press the \"+\" button below."
+ msgstr ""
+-"Mîhengên standard di piraniya rewşan de ewle ne. Ji bo lêzêdekirina "
+-"mîhengeke xweser, li bişkoka \"+\" ya li jêr bitikîne."
++"Mîhengên standard di piraniya rewşan de ewle ne. Ji bo ku mîhengeke taybet "
++"zêde bikî, li bişkoka \"+\" ya li jêr bitikîne."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/greeter/main.ui.in:877
+ msgid "Network Configuration"
+-msgstr "Mîhengên Torê"
++msgstr "Mîhengên girêdanê"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/change_passphrase_dialog.ui.in:94
+ msgid "Current _Passphrase"
+@@ -3117,7 +3096,7 @@ msgstr "_Biguherîne"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/deleted_view.ui.in:20
+ msgid "The Persistent Storage was successfully deleted."
+-msgstr "Depoya Mayînde bi serkeftî hat jêbirin."
++msgstr "Depoya Daîmî bi serkeftî hat jêbirin."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/deleted_view.ui.in:36
+ msgid "_Close"
+@@ -3134,9 +3113,9 @@ msgid ""
+ "You can send an error report or check the output of the following commands "
+ "to investigate:"
+ msgstr ""
+-"Xizmeta Depoya Mayînde ji nişka ve rawestiya.\n"
++"Xizmeta Depoya Daîmî ji nişka ve rawestiya.\n"
+ "\n"
+-"Ji bo lêkolînê tu dikarî rapora çewtiyê bişînî an jî li encamên van fermanan "
++"Tu dikarî rapora çewtiyê bişînî an jî ji bo lêkolînê li encamên van fermanan "
+ "binêrî:"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/fail_view.ui.in:78
+@@ -3152,20 +3131,20 @@ msgid ""
+ "<a href=\"doc/persistent_storage/backup\">Learn how to make a backup of your "
+ "Persistent Storage.</a>"
+ msgstr ""
+-"Depoya te ya Mayînde vekirî ye.\n"
++"Depoya Daîmî vekirî ye.\n"
+ "\n"
+-"Naveroka wê heta ku tu Bêşop bigirî berdest e.\n"
++"Heta ku tu Bêşop bigirî, naveroka wê li ber destê te ye.\n"
+ "\n"
+-"<a href=\"doc/persistent_storage/backup\">Hîn bibe ka paşvegirtina Depoya te "
+-"ya Mayînde çawa tê çêkirin.</a>"
++"<a href=\"doc/persistent_storage/backup\">Hîn bibe ka tu çawa kopiyeke "
++"ewlehiyê ya Depoya Daîmî çêdikî.</a>"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:91
+ msgid ""
+ "Turn on the features of the Persistent Storage for the data that you want to "
+ "save to your Tails USB stick."
+ msgstr ""
+-"Ji bo daneyên ku tu dixwazî li ser bîra xwe ya USB ya Bêşop tomar bikî, "
+-"taybetmendiyên Depoya Mayînde veke."
++"Ji bo daneyên ku tu dixwazî li ser bîra USB ya Bêşop tomar bikî, "
++"taybetmendiyên Depoya Daîmî veke."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:108
+ msgid "Personal Documents"
+@@ -3173,7 +3152,7 @@ msgstr "Belgeyên Kesane"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:136
+ msgid "Persistent Folder"
+-msgstr "Peldanka Mayînde"
++msgstr "Peldanka Daîmî"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:137
+ msgid "A folder where you can save your documents."
+@@ -3181,23 +3160,23 @@ msgstr "Peldankek ku tu dikarî belgeyên xwe tê de tomar bikî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:162
+ msgid "Open Persistent Folder"
+-msgstr "Peldanka Mayînde veke"
++msgstr "Peldanka Daîmî veke"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:175
+ msgid "Activate Persistent Folder"
+-msgstr "Peldanka Mayînde çalak bike"
++msgstr "Peldanka Daîmî çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:202
+ msgid "System Settings"
+-msgstr "Mîhengên Pergalê"
++msgstr "Mîhengên Sîstemê"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:230
+ msgid "Welcome Screen"
+-msgstr "Dîmendera Bixêrhatinê"
++msgstr "Ekrana Bixêrhatinê"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:246
+ msgid "Activate Welcome Screen"
+-msgstr "Dîmendera Bixêrhatinê çalak bike"
++msgstr "Ekrana Bixêrhatinê çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:259
+ msgid "Printers"
+@@ -3209,19 +3188,19 @@ msgstr "Çaperan çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:302
+ msgid "Network"
+-msgstr "Tora Kompûterê"
++msgstr "Înternet"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:330
+ msgid "Network Connections"
+-msgstr "Girêdanên Torê"
++msgstr "Girêdanên Înternetê"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:331
+ msgid "Save Wi-Fi passwords and mobile broadband configuration."
+-msgstr "Şîfreyên Wi-Fi û mîhengên Înterneta mobîl tomar bike."
++msgstr "Şîfreyên Wi-Fi û mîhengên înterneta mobîl tomar bike."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:347
+ msgid "Activate Network Connections"
+-msgstr "Girêdanên Torê çalak bike"
++msgstr "Girêdanên Înternetê çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:360
+ msgid "Tor Bridge"
+@@ -3253,11 +3232,11 @@ msgstr "Cizdanê Bitcoin Electrum çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:489
+ msgid "Thunderbird Email Client"
+-msgstr "Sepana E-peyamê Thunderbird"
++msgstr "Thunderbird (sepana e-nameyê)"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:505
+ msgid "Activate Thunderbird Email Client"
+-msgstr "Sepana E-peyamê Thunderbird çalak bike"
++msgstr "Thunderbird çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:518
+ msgid "GnuPG"
+@@ -3265,8 +3244,7 @@ msgstr "GnuPG"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:519
+ msgid "OpenPGP keys outside of Thunderbird, including in Kleopatra."
+-msgstr ""
+-"Mifteyên OpenPGP yên li derveyî Thunderbird, yên di Kleopatra de jî tê de."
++msgstr "Mifteyên OpenPGP ên derveyî Thunderbird, ên Kleopatra jî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:535
+ msgid "Activate GnuPG"
+@@ -3274,19 +3252,19 @@ msgstr "GnuPG çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:548
+ msgid "Pidgin Internet Messenger"
+-msgstr "Peyamnêra Înternetê Pidgin"
++msgstr "Pidgin (sepana peyaman)"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:564
+ msgid "Activate Pidgin Internet Messenger"
+-msgstr "Peyamnêra Înternetê Pidgin çalak bike"
++msgstr "Pidgin çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:577
+ msgid "SSH Client"
+-msgstr "Rajegira SSH"
++msgstr "Sepana SSH"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:593
+ msgid "Activate SSH Client"
+-msgstr "Rajegira SSH çalak bike"
++msgstr "Sepana SSH çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:620
+ msgid "Advanced Settings"
+@@ -3294,15 +3272,15 @@ msgstr "Mîhengên Pêşketî"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:649
+ msgid "Install additional software automatically when starting Tails."
+-msgstr "Di destpêkirina Bêşop de nivîsbariya zêde bixweber saz bike."
++msgstr "Di destpêka Bêşop de bernameyên zêde otomatîk saz bike."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:674
+ msgid "Configure Additional Software"
+-msgstr "Nivîsbariya Zêde mîheng bike"
++msgstr "Bernameyên Zêde mîheng bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:687
+ msgid "Activate Additional Software"
+-msgstr "Nivîsbariya Zêde çalak bike"
++msgstr "Bernameyên Zêde çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:700
+ msgid "Flatpak"
+@@ -3319,8 +3297,8 @@ msgstr "Dotfiles"
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:730
+ msgid "Symlink every file in the Dotfiles folder into the Home folder."
+ msgstr ""
+-"Ji bo her pelê di peldanka Dotfiles de, di peldanka Malê de girêdaneke "
+-"sembolîk (symlink) çêbike."
++"Ji bo her pelê di peldanka Dotfiles de, di peldanka Malê de lînkek (symlink) "
++"çêke."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:763
+ msgid "Activate Dotfiles"
+@@ -3328,14 +3306,14 @@ msgstr "Dotfiles çalak bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:795
+ msgid "Custom"
+-msgstr "Xweser"
++msgstr "Taybet"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:814
+ msgid ""
+ "To add or remove custom features, modify /live/persistence/"
+ "TailsData_unlocked/persistence.conf."
+ msgstr ""
+-"Ji bo lêzêdekirin an rakirina taybetmendiyên xweser, /live/persistence/"
++"Ji bo zêdekirin an rakirina taybetmendiyên xwe, /live/persistence/"
+ "TailsData_unlocked/persistence.conf biguherîne."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/features_view.ui.in:856
+@@ -3343,8 +3321,7 @@ msgid ""
+ "<a href=\"doc/persistent_storage\">Learn more about the Persistent Storage.</"
+ "a>"
+ msgstr ""
+-"<a href=\"doc/persistent_storage\">Li ser Depoya Mayînde zêdetir hîn bibe.</"
+-"a>"
++"<a href=\"doc/persistent_storage\">Li ser Depoya Daîmî zêdetir hîn bibe.</a>"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/locked_view.ui.in:53
+ msgid ""
+@@ -3356,26 +3333,24 @@ msgid ""
+ "To delete your Persistent Storage, click <b>Delete</b> on the right of the "
+ "title bar."
+ msgstr ""
+-"<b>Depoya te ya Mayînde kilîtkirî ye.</b>\n"
++"<b>Depoya Daîmî kilîtkirî ye.</b>\n"
+ "\n"
+-"Ji bo bikaranîn an mîhengkirina Depoya xwe ya Mayînde, di destpêkirina Bêşop "
+-"de wê di Dîmendera Bixêrhatinê de veke.\n"
++"Ji bo bikaranîn an mîhengkirina wê, dema Bêşop dest pê dike wê li Ekrana "
++"Bixêrhatinê veke.\n"
+ "\n"
+-"Ji bo jêbirina Depoya xwe ya Mayînde, li aliyê rastê yê darika sernavê li "
+-"<b>Jê bibe</b> bitikîne."
++"Ji bo jêbirina Depoya Daîmî, li aliyê rastê yê darika sernavê li <b>Jê bibe</"
++"b> bitikîne."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/passphrase_view.ui.in:60
+ msgid ""
+ "Choose the passphrase that you will use to unlock the encryption of your "
+ "Persistent Storage and all its data."
+ msgstr ""
+-"Hevoka şîfreyê ya ku tu yê pê şîfrekirina Depoya xwe ya Mayînde û hemû "
+-"daneyên wê vekî, hilbijêre."
++"Hevoka şîfreyê hilbijêre ku tu yê pê Depoya Daîmî û hemû daneyên wê vekî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/passphrase_view.ui.in:80
+ msgid "We recommend a long passphrase of 5 to 7 random words."
+-msgstr ""
+-"Em hevokeke şîfreyê ya dirêj pêşniyar dikin, ji 5 heta 7 peyvên tesadufî."
++msgstr "Em hevokeke şîfreyê ya dirêj pêşniyar dikin: 5 heta 7 peyvên rasthatî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/passphrase_view.ui.in:92
+ msgid " For example:"
+@@ -3402,7 +3377,7 @@ msgstr "_Vegere"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/passphrase_view.ui.in:378
+ msgid "_Create Persistent Storage"
+-msgstr "Depoya Mayînde _biafirîne"
++msgstr "Depoya Daîmî _çêke"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/welcome_view.ui.in:56
+ msgid ""
+@@ -3419,9 +3394,9 @@ msgid ""
+ "<a href=\"doc/persistent_storage\">Learn more about the Persistent Storage.</"
+ "a>"
+ msgstr ""
+-"Her tiştê ku tu dikî, dema ku tu Bêşop digirî bixweber winda dibe.\n"
++"Her tiştê ku tu dikî, dema tu Bêşop digirî otomatîk winda dibe.\n"
+ "\n"
+-"Lê tu dikarî hin pel û mîhengên xwe di Depoya Mayînde ya şîfrekirî de li ser "
++"Lê tu dikarî hin pel û mîhengên xwe di Depoya Daîmî ya şîfrekirî de li ser "
+ "bîra USB ya Bêşop tomar bikî, mînak:\n"
+ "\n"
+ "• Belgeyên te\n"
+@@ -3429,8 +3404,7 @@ msgstr ""
+ "• Bijareyên geroka te\n"
+ "• ...\n"
+ "\n"
+-"<a href=\"doc/persistent_storage\">Li ser Depoya Mayînde zêdetir hîn bibe.</"
+-"a>"
++"<a href=\"doc/persistent_storage\">Li ser Depoya Daîmî zêdetir hîn bibe.</a>"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/welcome_view.ui.in:93
+ msgid ""
+@@ -3439,11 +3413,10 @@ msgid ""
+ "To be able to use Tails with a Persistent Storage, please follow our "
+ "instructions on <a href=\"install\">installing Tails on a USB stick</a>."
+ msgstr ""
+-"Bibore, li ser vê amûrê afirandina Depoya Mayînde ne pêkan e.\n"
++"Bibore, li ser vê dîskê Depoya Daîmî nayê çêkirin.\n"
+ "\n"
+-"Ji bo ku tu bikaribî Bêşop bi Depoya Mayînde bi kar bînî, ji kerema xwe li "
+-"gorî rêbernameya me ya <a href=\"install\">sazkirina Bêşop li ser bîra USB</"
+-"a> tevbigere."
++"Ji bo ku tu Bêşop bi Depoya Daîmî bi kar bînî, ji kerema xwe rêbernameya me "
++"ya <a href=\"install\">sazkirina Bêşop li ser bîra USB</a> bişopîne."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/welcome_view.ui.in:141
+ #: ../config/chroot_local-includes/usr/share/tails-installer/passphrase_dialog.ui.in:232
+@@ -3460,7 +3433,7 @@ msgstr "Hevoka şîfreyê _biguherîne…"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/persistent-storage/window.ui.in:66
+ msgid "_Restart Tails"
+-msgstr "Bêşop ji nû ve bide _destpêkirin"
++msgstr "Bêşop ji nû ve _dest pê bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/main.ui.in:61
+ msgid "File Containers"
+@@ -3468,23 +3441,22 @@ msgstr "Konteynerên pelan"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/main.ui.in:80
+ msgid "_Add"
+-msgstr "_Lê zêde bike"
++msgstr "_Zêde bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/main.ui.in:86
+ msgid "Add a file container"
+-msgstr "Konteynereke pelan lê zêde bike"
++msgstr "Konteynereke pelan zêde bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/main.ui.in:103
+ msgid "Partitions and Drives"
+-msgstr "Beş û dîsk"
++msgstr "Partîsyon û dîsk"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/main.ui.in:121
+ msgid ""
+ "This application is not affiliated with or endorsed by the VeraCrypt project "
+ "or IDRIX."
+ msgstr ""
+-"Ev sepan ne girêdayî projeya VeraCrypt an IDRIX e û ji aliyê wan ve nehatiye "
+-"pejirandin."
++"Ev sepan ne girêdayî projeya VeraCrypt an IDRIX e û ew piştgiriya wê nakin."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/volume.ui.in:29
+ msgid "_Open"
+@@ -3492,7 +3464,7 @@ msgstr "_Veke"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/volume.ui.in:38
+ msgid "Lock this volume"
+-msgstr "Vê cildê kilît bike"
++msgstr "Vê dîskê kilît bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/volume.ui.in:52
+ msgid "_Unlock"
+@@ -3500,7 +3472,7 @@ msgstr "_Kilîtê veke"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/unlock-veracrypt-volumes/volume.ui.in:61
+ msgid "Detach this volume"
+-msgstr "Vê cildê veqetîne"
++msgstr "Vê dîskê veqetîne"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails-installer/passphrase_dialog.ui.in:8
+ msgid "Choose Passphrase"
+@@ -3508,7 +3480,7 @@ msgstr "Hevoka şîfreyê hilbijêre"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails-installer/passphrase_dialog.ui.in:30
+ msgid "Choose the passphrase for the cloned Persistent Storage."
+-msgstr "Ji bo Depoya Mayînde ya kopîkirî hevoka şîfreyê hilbijêre."
++msgstr "Ji bo Depoya Daîmî ya kopîkirî hevoka şîfreyê hilbijêre."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails-installer/tails-installer.ui.in:281
+ msgid "Target USB stick:"
+@@ -3523,9 +3495,9 @@ msgid ""
+ "If you want us to encrypt messages when we respond to you, add your key ID, "
+ "a link to your key, or the key as a public key block:"
+ msgstr ""
+-"Heke tu dixwazî em bersivên xwe ji te re şîfrekirî bişînin, nasnameya "
+-"mifteya xwe (key ID), lînkekê ber bi mifteya xwe, an jî mifteyê bi xwe wekî "
+-"bloka mifteya giştî lê zêde bike:"
++"Heke tu dixwazî em bersivên xwe şîfrekirî ji te re bişînin, nasnameya "
++"mifteya xwe (key ID), lînka mifteya xwe, an jî mifteya xwe ya giştî (public "
++"key block) li vir binivîse:"
+ 
+ #: ../config/chroot_local-includes/usr/share/whisperback/whisperback.ui.in:226
+ msgid "WhisperBack"
+@@ -3545,7 +3517,7 @@ msgid ""
+ "Describe the error with as many details as possible."
+ msgstr ""
+ "<b>Li şûna wê çi qewimî?</b>\n"
+-"Çewtiyê bi qasî ku pêkan e bi hûrgilî vebêje."
++"Çewtiyê bi qasî ku dibe bi hûrgilî vebêje."
+ 
+ #: ../config/chroot_local-includes/usr/share/whisperback/whisperback.ui.in:385
+ msgid ""
+@@ -3614,7 +3586,7 @@ msgstr "Konteynera TrueCrypt/VeraCrypt"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:82
+ msgid "Configure a Tor bridge"
+-msgstr "Pireke Tor saz bike"
++msgstr "Pireke Tor mîheng bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:106
+ msgid ""
+@@ -3623,8 +3595,8 @@ msgid ""
+ "\n"
+ "You can use <i>obfs4</i> and <i>WebTunnel</i> bridges in Tails.\n"
+ msgstr ""
+-"Pir releyên Tor ên veşartî ne. Heke li cihê ku tu lê yî gihîştina Tor hatibe "
+-"astengkirin, pirekê wekî releya xwe ya yekem a Tor bi kar bîne.\n"
++"Pir relayên Tor ên veşartî ne. Heke li cihê ku tu lê yî Tor hatibe "
++"astengkirin, pirekê wekî relaya xwe ya yekem a Tor bi kar bîne.\n"
+ "\n"
+ "Tu dikarî di Bêşop de pirên <i>obfs4</i> û <i>WebTunnel</i> bi kar bînî.\n"
+ 
+@@ -3664,13 +3636,13 @@ msgid ""
+ "Riseup email address with your phone and scan the QR code that is attached "
+ "to the automatic reply."
+ msgstr ""
+-"Bi telefona xwe ji navnîşaneke e-nameyê ya Gmail an Riseup e-nameyeke vala "
+-"ji <tt>bridges@torproject.org</tt> re bişîne û koda QR ya ku bi bersiva "
+-"bixweber re tê, bişopîne."
++"Bi telefona xwe, ji navnîşaneke Gmail an Riseup, e-nameyeke vala ji "
++"<tt>bridges@torproject.org</tt> re bişîne. Paşê koda QR ya di bersiva "
++"otomatîk de bixwîne."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:333
+ msgid "Scan _QR code"
+-msgstr "Koda _QR bişopîne"
++msgstr "Koda _QR bixwîne"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:434
+ msgid "_Enter a bridge that you already know"
+@@ -3686,11 +3658,11 @@ msgstr "obfs4 an webtunnel…"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:546
+ msgid "Save bridge to _Persistent Storage"
+-msgstr "Pirê di _Depoya Mayînde de tomar bike"
++msgstr "Pirê di _Depoya Daîmî de tomar bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:571
+ msgid "Save bridge to Persistent Storage"
+-msgstr "Pirê di Depoya Mayînde de tomar bike"
++msgstr "Pirê di Depoya Daîmî de tomar bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:711
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1462
+@@ -3704,11 +3676,11 @@ msgstr "Di girêdana bi Tor re çewtî"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:783
+ msgid "This local network seems to be blocking access to Tor."
+-msgstr "Xuya ye ev tora herêmî gihîştina Tor asteng dike."
++msgstr "Xuya ye tora te gihîştina Tor asteng dike."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:811
+ msgid "Error connecting to Tor with this bridge"
+-msgstr "Bi vê pirê girêdana bi Tor re çewtî da"
++msgstr "Bi vê pirê girêdana bi Tor re bi ser neket"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:827
+ msgid ""
+@@ -3719,11 +3691,11 @@ msgstr "An ev pira Tor naxebite, an jî tora te gihîştina wê asteng dike."
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:856
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:930
+ msgid "Try configuring another bridge."
+-msgstr "Hewl bide pireke din saz bikî."
++msgstr "Pireke din biceribîne."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:884
+ msgid "Error connecting to Tor with default bridges"
+-msgstr "Bi pirên standard girêdana bi Tor re çewtî da"
++msgstr "Bi pirên standard girêdana bi Tor re bi ser neket"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:900
+ msgid "Your network is blocking access to Tor and the default bridges."
+@@ -3735,7 +3707,7 @@ msgstr "Pir: <b>pirên standard</b>"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:958
+ msgid "Error connecting to Tor with bridges"
+-msgstr "Bi piran girêdana bi Tor re çewtî da"
++msgstr "Bi piran girêdana bi Tor re bi ser neket"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:974
+ msgid "None of the bridges recommended for this region worked."
+@@ -3787,7 +3759,7 @@ msgid ""
+ "local network using the Unsafe Browser."
+ msgstr ""
+ "Heke tu li dikanekê, otêlekê an balafirgehekê bî, dibe ku pêwîst be tu bi "
+-"Geroka Neewle têkevî tora herêmî."
++"Geroka Neewle têkevî tora wê derê."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1246
+ msgid "Try _Signing in to the Network"
+@@ -3795,19 +3767,19 @@ msgstr "Hewl bide _têkevî torê"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1285
+ msgid "• Local proxy"
+-msgstr "• Proksiya herêmî"
++msgstr "• Proxy"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1305
+ msgid ""
+ "If you are on a corporate or university network, you might need to configure "
+ "a local proxy."
+ msgstr ""
+-"Heke tu li ser tora şîrketekê an zanîngehekê bî, dibe ku pêwîst be tu "
+-"proksiyeke herêmî saz bikî."
++"Heke tu li ser tora şîrketekê an zanîngehekê bî, dibe ku pêwîst be tu proxy "
++"mîheng bikî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1335
+ msgid "Configure a Local _Proxy"
+-msgstr "_Proksiyeke herêmî saz bike"
++msgstr "_Proxy mîheng bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1374
+ msgid "• Tor bridge"
+@@ -3819,13 +3791,13 @@ msgid ""
+ "connections to Tor are blocked, for example in some countries, by some "
+ "public networks, or by some parental controls."
+ msgstr ""
+-"Pirên Tor releyên Tor ên veşartî ne. Heke girêdanên bi Tor re hatibin "
+-"astengkirin, mînak li hin welatan, ji aliyê hin torên giştî an hin kontrolên "
+-"dêûbavan ve, pirekê wekî releya xwe ya yekem a Tor bi kar bîne."
++"Pirên Tor relayên Tor ên veşartî ne. Heke girêdanên bi Tor re hatibin "
++"astengkirin, mînak li hin welatan, li hin torên giştî an ji ber kontrola "
++"dêûbavan, pirekê wekî relaya xwe ya yekem a Tor bi kar bîne."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1410
+ msgid "Configure a Tor _Bridge"
+-msgstr "_Pireke Tor saz bike"
++msgstr "_Pireke Tor mîheng bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1449
+ msgid ""
+@@ -3840,7 +3812,7 @@ msgstr ""
+ msgid ""
+ "Everything you do on the Internet from Tails goes through the Tor network."
+ msgstr ""
+-"Her tiştê ku tu ji Bêşop li ser Înternetê dikî, di tora Tor re derbas dibe."
++"Her tiştê ku tu ji Bêşop li ser înternetê dikî, di tora Tor re derbas dibe."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1508
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1917
+@@ -3849,14 +3821,14 @@ msgid ""
+ "Tor relays are servers operated by different organizations and volunteers "
+ "around the world."
+ msgstr ""
+-"Tor girêdana te şîfre dike û bênav dike, bi derbaskirina wê di 3 releyan "
+-"re.\n"
+-"Releyên Tor pêşkêşker in ku ji aliyê rêxistin û dilxwazên cuda ve li "
+-"seranserê cîhanê tên xebitandin."
++"Tor girêdana te şîfre dike û nasnameya te vedişêre: ew wê di 3 relayan re "
++"derbas dike.\n"
++"Relayên Tor server in ku ji aliyê rêxistin û dilxwazên cuda ve li seranserê "
++"cîhanê tên xebitandin."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1544
+ msgid "<b>Connect to Tor _automatically</b>"
+-msgstr "<b>Bi Tor ve _bixweber girêde</b>"
++msgstr "<b>Bi Tor ve _otomatîk girêde</b>"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1594
+ msgid ""
+@@ -3864,7 +3836,7 @@ msgid ""
+ "network or if many people in your country use Tor to circumvent censorship."
+ msgstr ""
+ "Heke tu li ser toreke Wi-Fi ya giştî bî an jî li welatê te gelek kes Tor ji "
+-"bo derbaskirina sansurê bi kar bînin, em pêşniyar dikin ku tu bixweber bi "
++"bo derbaskirina sansurê bi kar bînin, em pêşniyar dikin ku tu otomatîk bi "
+ "Tor ve girêdî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1612
+@@ -3877,12 +3849,12 @@ msgstr ""
+ "Bêşop dê rêyên cuda yên girêdana bi Tor re biceribîne heta ku bi ser "
+ "bikeve.\n"
+ "\n"
+-"Kesekî ku girêdana te ya Înternetê dişopîne dikare fêm bike ku ev hewldan ji "
++"Kesê ku girêdana te ya înternetê dişopîne dikare fêm bike ku ev hewldan ji "
+ "bikarhênerekî Bêşop tên."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1646
+ msgid "Configure a Tor _bridge"
+-msgstr "Pireke _Tor saz bike"
++msgstr "Pireke _Tor mîheng bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1692
+ msgid ""
+@@ -3894,24 +3866,23 @@ msgid ""
+ "Tails will autodetect whether you need a bridge to connect to Tor from your "
+ "local network."
+ msgstr ""
+-"Pirên Tor releyên Tor ên veşartî ne. Heke girêdanên bi Tor re hatibin "
+-"astengkirin, mînak li hin welatan, ji aliyê hin torên giştî an hin kontrolên "
+-"dêûbavan ve, pirekê wekî releya xwe ya yekem a Tor bi kar bîne.\n"
++"Pirên Tor relayên Tor ên veşartî ne. Heke girêdanên bi Tor re hatibin "
++"astengkirin, mînak li hin welatan, li hin torên giştî an ji ber kontrola "
++"dêûbavan, pirekê wekî relaya xwe ya yekem a Tor bi kar bîne.\n"
+ "\n"
+-"Heke tu jixwe dizanî ku pêdiviya te bi pirekê heye, vê vebijarkê hilbijêre. "
+-"Wekî din, Bêşop dê bixweber kifş bike ka ji bo girêdana bi Tor re ji tora te "
+-"ya herêmî pêdivî bi pirekê heye an na."
++"Heke tu jixwe dizanî ku pirek ji te re pêwîst e, vê vebijarkê hilbijêre. Wekî din, "
++"Bêşop dê otomatîk kifş bike ka ji bo girêdana bi Tor re pir pêwîst e an na."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1734
+ msgid "<b>_Hide to my local network that I'm connecting to Tor</b>"
+-msgstr "<b>Ji tora min a herêmî _veşêre ku ez bi Tor ve têm girêdan</b>"
++msgstr "<b>Ji tora ku ez pê ve girêdayî me _veşêre ku ez Tor bi kar tînim</b>"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1784
+ msgid ""
+ "You might need to go unnoticed if using Tor could look suspicious to someone "
+ "who monitors your Internet connection."
+ msgstr ""
+-"Heke bikaranîna Tor li ber çavê kesekî ku girêdana te ya Înternetê dişopîne "
++"Heke bikaranîna Tor li ber çavê kesê ku girêdana te ya înternetê dişopîne "
+ "gumanbar xuya bike, dibe ku pêwîst be tu neyî dîtin."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1802
+@@ -3926,14 +3897,14 @@ msgid ""
+ "yet, if you connect from a public Wi-Fi network, or if you are in the "
+ "Eastern Hemisphere."
+ msgstr ""
+-"Bêşop dê tenê piştî ku te pireke Tor saz kir bi Tor ve girêde. Pir releyên "
+-"Tor ên veşartî ne ku vedişêrin ku tu bi Tor ve têyî girêdan.\n"
++"Bêşop dê tenê piştî ku te pireke Tor mîheng kir bi Tor ve girê bide. Pir "
++"relayên Tor ên veşartî ne û vedişêrin ku tu bi Tor ve têyî girêdan.\n"
+ "\n"
+-"Tîma me çi ji destê wê tê dike da ku alîkariya te bike ku tu bi cureyên herî "
+-"nediyar ên pirên Tor bi Tor ve girêdî.\n"
++"Tîma me çi ji destê wê tê dike da ku tu bi pirên Tor ên herî kêm xuya bi Tor "
++"ve girê bidî.\n"
+ "\n"
+-"Heke tu hîn tu pirên Tor nizanî, heke tu ji toreke Wi-Fi ya giştî têyî "
+-"girêdan, an jî heke tu li Nîvkada Rojhilat bî, divê tu mîhengên zêde bikî."
++"Heke tu hîn ti pirên Tor nas nakî, heke tu ji toreke Wi-Fi ya giştî têyî "
++"girêdan, an jî heke tu li rojhilatê cîhanê bî, divê tu mîhengên zêde bikî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1847
+ msgid ""
+@@ -3945,7 +3916,7 @@ msgstr ""
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1937
+ msgid "No Wi-Fi hardware detected"
+-msgstr "Tu amûreke Wi-Fi nehat dîtin"
++msgstr "Tu karta Wi-Fi nehat dîtin"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:1955
+ msgid ""
+@@ -3961,15 +3932,15 @@ msgid ""
+ " • Buy a USB Wi-Fi adapter that works in Tails.\n"
+ "                "
+ msgstr ""
+-"Bêşop li ser kompûtera te tu amûreke Wi-Fi nedît. Heke amûreke Wi-Fi ya "
++"Bêşop li ser kompûtera te tu karta Wi-Fi nedît. Heke karta Wi-Fi ya "
+ "kompûtera te hebe, dibe ku ew di Bêşop de nexebite.\n"
+ "\n"
+-"Ji bo girêdana bi Înternetê re tu dikarî van biceribînî:\n"
++"Ji bo girêdana bi înternetê re tu dikarî van biceribînî:\n"
+ "\n"
+ " • Li şûna Wi-Fi kabloyeke Ethernet bi kar bîne. Di Bêşop de girêdanên bi "
+-"kablo ji Wi-Fi gelek pêbawertir dixebitin.\n"
+-" • Bi parvekirina Înternetê bi USB (USB tethering) girêdana Wi-Fi an daneyên "
+-"mobîl ên telefona xwe bi kabloyekê parve bike.\n"
++"kablo ji Wi-Fi gelek baştir dixebitin.\n"
++" • Bi USB tethering, girêdana Wi-Fi an daneyên mobîl ên telefona xwe bi "
++"kabloyê parve bike.\n"
+ " • Adaptoreke Wi-Fi ya USB bikire ku di Bêşop de dixebite.\n"
+ "                "
+ 
+@@ -3989,16 +3960,15 @@ msgstr ""
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2007
+ msgid "Connect to a local network"
+-msgstr "Bi toreke herêmî ve girêde"
++msgstr "Bi torekê ve girêde"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2024
+ msgid ""
+ "You are not connected to a local network yet. To be able to connect to the "
+ "Tor network, you first need to connect to a Wi-Fi, wired, or mobile network."
+ msgstr ""
+-"Tu hîn bi toreke herêmî ve ne girêdayî yî. Ji bo ku tu bikaribî bi tora Tor "
+-"ve girêdî, divê tu pêşî bi toreke Wi-Fi, toreke bi kablo an toreke mobîl ve "
+-"girêdî."
++"Tu hîn bi Wi-Fi, kablo an tora mobîl ve ne girêdayî yî. Ji bo girêdana bi "
++"tora Tor ve, divê tu pêşî xwe bi yek ji wan ve girê bidî."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2038
+ msgid "Open Wi-Fi Settings"
+@@ -4006,11 +3976,11 @@ msgstr "Mîhengên Wi-Fi veke"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2087
+ msgid "Testing Internet access…"
+-msgstr "Gihîştina Înternetê tê ceribandin…"
++msgstr "Gihîştina înternetê tê ceribandin…"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2127
+ msgid "You have access to the Internet"
+-msgstr "Gihîştina te bi Înternetê heye"
++msgstr "Tu dikarî bigihîjî înternetê"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2161
+ msgid "Testing access to Tor…"
+@@ -4026,7 +3996,7 @@ msgstr "Girêdana bi Tor re bêyî piran bi ser neket."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2250
+ msgid "This local network is blocking access to Tor."
+-msgstr "Ev tora herêmî gihîştina Tor asteng dike."
++msgstr "Tora te gihîştina Tor asteng dike."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2282
+ msgid "Connecting to Tor…"
+@@ -4034,19 +4004,19 @@ msgstr "Bi Tor ve tê girêdan…"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2387
+ msgid "Start Tor Browser"
+-msgstr "Tor Browser dest pê bike"
++msgstr "Tor Browser veke"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2446
+ msgid "Configure a Local Proxy"
+-msgstr "Proksiyeke herêmî saz bike"
++msgstr "Proxy mîheng bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2472
+ msgid "Proxy Type"
+-msgstr "Cureya proksiyê"
++msgstr "Cureyê proxy"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2489
+ msgid "No proxy"
+-msgstr "Bê proksî"
++msgstr "Bê proxy"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2490
+ msgid "SOCKS 4"
+@@ -4070,7 +4040,7 @@ msgstr "Navê bikarhêner"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2545
+ msgid "IP address or hostname"
+-msgstr "Navnîşana IP an navê pêşkêşkerê"
++msgstr "Navnîşana IP an navê serverê"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2563
+ msgid "Port"
+@@ -4078,11 +4048,11 @@ msgstr "Port"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/main.ui.in:2687
+ msgid "_Save Proxy Settings"
+-msgstr "Mîhengên proksiyê _tomar bike"
++msgstr "Mîhengên proxy _tomar bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/time-dialog.ui.in:7
+ msgid "Tor Connection - Fix Clock"
+-msgstr "Girêdana Tor - Saetê rast bike"
++msgstr "Girêdana Tor: Saetê rast bike"
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/time-dialog.ui.in:76
+ msgid ""
+@@ -4090,9 +4060,9 @@ msgid ""
+ "never be sent over the network and will only be used to fix your clock and "
+ "connect to Tor."
+ msgstr ""
+-"Herêma demê ya te nikare ji bo naskirin an dîtina cihê te were bikaranîn. "
+-"Herêma demê ya te tu carî di ser torê re nayê şandin û dê tenê ji bo "
+-"rastkirina saeta te û girêdana bi Tor re were bikaranîn."
++"Kes nikare bi herêma demê te nas bike an cihê te bibîne. Herêma demê tu carî "
++"li ser înternetê nayê şandin; ew tenê ji bo rastkirina saetê û girêdana bi "
++"Tor re tê bikaranîn."
+ 
+ #: ../config/chroot_local-includes/usr/share/tails/tca/time-dialog.ui.in:142
+ msgid "Time zone"
+-- 
+2.43.0
+

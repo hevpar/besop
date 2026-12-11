@@ -4,3 +4,11 @@
 0f730c640f93ea6d98439d40ee21be7d9e3a694498198836bc0f3d4eeedc4e4f  config/chroot_local-includes/usr/local/lib/tails-virt-notify-user
 697525e30a281f46354114b9cdeaccdd1b3a197ccb274c4a731d34f77a21fac0  config/chroot_local-includes/usr/local/lib/tails-low-ram-notify-user
 a039a673cfb61bb97949d02593fd792feb59783d875815111ea03bf04ab6dd90  config/chroot_local-includes/usr/local/lib/tails-uefi-ca-notify-user
+ad1e7640f4a623dea3a63555ec09422ec37158fc886eaf88e078dc2d6b187823  config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm
+8ddeca251042ce6e07b9f7a7fb22106e8cbb2067ca2870d9e00d340388c900f0  config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm
+9b01489a5d052cc0fd82139a0f07b5a5fce7c5e6536abf0e4502615baf387c04  config/chroot_local-includes/usr/src/perl5lib/lib/Tails/Download/HTTPS.pm
+4cff04b1159fbaa3942497ea47db29db51f27e293df5bc6b0bb38a47c6f3b334  config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm
+23be643192233e2c4c8c5ba0459b958d213098e3d7b2034159050381d4aa1985  config/chroot_local-includes/usr/local/bin/tails-upgrade-frontend-wrapper
+8fb346253f8b1c8241a5bb0cae1283c6a7cf77a0f89063a9ed86cd4059bc538c  config/chroot_local-includes/usr/local/bin/tails-about
+1c99258e7ee63085f73ff26c325effdb7c3459940525653a76dbac645d30a6e4  config/chroot_local-includes/usr/local/bin/tekili-besop
+55e8e9b0300fb50091bab1bdda2039f03070d785eaa8968e62de8925195502ac  config/chroot_local-hooks/53-besop-dienste

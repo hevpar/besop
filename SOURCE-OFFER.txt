@@ -1,0 +1,61 @@
+Bêşop 7.17+besop3: written offer for the source code
+=====================================================
+
+Bêşop is free software. It is based on Tails 7.17 and Debian, and it
+contains Têkilî. Most programs in it are licensed under the GNU General
+Public License (GPL) or the GNU Lesser General Public License (LGPL).
+
+Where to get the source code now, at no charge:
+
+  * Bêşop changes (patches, scripts, pictures, translation):
+    https://github.com/hevpar/besop
+  * Source archive of this version (Tails source tree with the Bêşop
+    patches, Têkilî source, list of all packages in the image):
+    https://github.com/hevpar/besop/releases (file besop-7.17+besop3-source.tar)
+  * Tails 7.17: git://git.tails.net/tails.git, signed tag 7.17
+  * Têkilî: https://github.com/hevpar/tekili
+  * Debian packages in the image: https://snapshot.debian.org
+    (exact names and versions are in the package list of the source archive)
+
+Written offer: for at least three years after Hevpar last distributes this
+version, and in any case until 31 December 2029, Hevpar will give anyone
+who has a copy of it the complete corresponding source code of every
+program in Bêşop 7.17+besop3 that is licensed under the GPL or LGPL.
+You can get it either by download at no charge, or on a USB stick for no
+more than the cost of the stick and the postage. Write to
+hevpar@protonmail.com and name the version 7.17+besop3.
+
+
+Kurmancî
+--------
+
+Bêşop nermalava azad e. Li ser bingeha Tails 7.17 û Debian ava bûye û
+Têkilî tê de ye. Piraniya bernameyên tê de bi lîsansa GNU GPL an LGPL in.
+Koda çavkaniyê niha belaş li van cihan e: github.com/hevpar/besop (û di
+beşa "releases" de arşîva çavkaniyê), github.com/hevpar/tekili,
+git.tails.net (nîşana 7.17) û snapshot.debian.org.
+
+Soza nivîskî: herî kêm sê salan piştî ku Hevpar vê guhertoyê cara dawî
+belav dike, û di her rewşê de heta 31.12.2029, Hevpar koda çavkaniyê ya
+temam a her bernameyeke Bêşop 7.17+besop3 ku bi GPL an LGPL e, dide her
+kesê ku kopiyek wê heye. Hûn dikarin wê belaş daxin an jî li ser bîreke
+USB bistînin, ji bilî bihayê bîrê û şandinê tiştek nayê xwestin. Ji
+hevpar@protonmail.com re binivîsin û guhertoya 7.17+besop3 bidin zanîn.
+
+
+Deutsch
+-------
+
+Bêşop ist freie Software. Es beruht auf Tails 7.17 und Debian und enthält
+Têkilî. Die meisten Programme darin stehen unter der GNU GPL oder LGPL.
+Den Quellcode gibt es jetzt kostenlos unter github.com/hevpar/besop (dazu
+das Quellarchiv unter "Releases"), github.com/hevpar/tekili,
+git.tails.net (Marke 7.17) und snapshot.debian.org.
+
+Schriftliches Angebot: Mindestens drei Jahre nach der letzten Weitergabe
+dieser Fassung durch Hevpar, in jedem Fall bis zum 31.12.2029, gibt
+Hevpar allen, die eine Kopie davon haben, den vollständigen
+entsprechenden Quellcode jedes Programms in Bêşop 7.17+besop3, das unter
+der GPL oder LGPL steht. Kostenlos zum Herunterladen oder auf einem
+USB-Stick zum Preis von Stick und Porto. Schreiben Sie an
+hevpar@protonmail.com und nennen Sie die Fassung 7.17+besop3.

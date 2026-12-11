@@ -1,7 +1,7 @@
-From 2d76033483c0df611b2dfa26712fed816309ddb8 Mon Sep 17 00:00:00 2001
+From dcd46997d1620389a1b7f7feeb44a67da7a4f9cd Mon Sep 17 00:00:00 2001
 From: Hevpar <366860586+hevpar@users.noreply.github.com>
 Date: Wed, 9 Dec 2026 12:00:00 +0000
-Subject: [PATCH 11/11] =?UTF-8?q?B=C3=AA=C5=9Fop:=20own=20look=20(wallpape?=
+Subject: [PATCH 11/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20own=20look=20(wallpape?=
  =?UTF-8?q?r,=20icons,=20colours,=20pictures)=20and=20the=20visible=20name?=
  =?UTF-8?q?=20everywhere?=
 MIME-Version: 1.0
@@ -16228,7 +16228,7 @@ index fa1d3603cc3..74f16c63ab7 100644
  #: ../config/chroot_local-includes/usr/share/applications/tails-documentation.desktop.in.h:3
  msgid "learn"
 diff --git a/po/en.po b/po/en.po
-index 3eaad583490..d8799157b0b 100644
+index 3a92b5ba39f..406615d43f9 100644
 --- a/po/en.po
 +++ b/po/en.po
 @@ -663,3 +663,11 @@ msgstr ""
@@ -16244,7 +16244,7 @@ index 3eaad583490..d8799157b0b 100644
 +msgid "Learn how to use Tails"
 +msgstr "Learn how to use Bêşop"
 diff --git a/po/en_US.po b/po/en_US.po
-index 114a00b2cf4..b9cad66093b 100644
+index 1e1274e8958..e8c49eb16e3 100644
 --- a/po/en_US.po
 +++ b/po/en_US.po
 @@ -663,3 +663,11 @@ msgstr ""
@@ -16278,7 +16278,7 @@ index 134ac925be3..c9aa7c54d70 100644
  #: ../config/chroot_local-includes/usr/share/applications/tails-documentation.desktop.in.h:3
  msgid "learn"
 diff --git a/po/ku.po b/po/ku.po
-index 62eb371eeec..e74fb1a22fc 100644
+index 0060cb7d6f0..cbbd30a9f6d 100644
 --- a/po/ku.po
 +++ b/po/ku.po
 @@ -2779,11 +2779,11 @@ msgstr "veavakirin;mîheng;tomarkirî"

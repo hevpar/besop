@@ -1,0 +1,8 @@
+# Bêşop: files in the image that may differ from the original 7.17 image because they come from a newer Debian package.
+# Columns: SHA-256 of the file as it is in the image | package version of libreoffice-common | file name in etc/apparmor.d
+# As of 2026-12-11: values from the build of 7.17+besop3. Checked: file = package file according to the dpkg status plus
+# Tails hook 48, profile blocks and flags as in the original. Not yet compared with an independently fetched Debian package.
+16444526001364f89378894d4c8e23f03d76952a93df0cfa492b96e5e1426844  4:26.8.3.1-0+deb13u1  libreoffice-oosplash
+2dc323a73916b756852006ea9ceaecd877502a93d26d0ec1488509911e940fbf  4:26.8.3.1-0+deb13u1  libreoffice-senddoc
+ada167f918f81be83fc9b6e550b63bb336e0ae75320e872a1d070996fbfbb8fa  4:26.8.3.1-0+deb13u1  libreoffice-soffice.bin
+783f56705bb4d86469cc8b67f0f187aaac3c95a702abc33804d0b96afd93bdb7  4:26.8.3.1-0+deb13u1  libreoffice-xpdfimport

@@ -1,7 +1,8 @@
 #!/bin/bash
 # Checks a finished Bêşop image from the outside, without starting or modifying it.
 #   check-image.sh <besop.img> <original-tails.img> [with-tekili|without-tekili]
-# 1. Content: name, languages, disabled services, removed programs, Kurmanji packages, Têkilî.
+# 1. Content: name, languages, disabled services, removed programs, Kurmanji packages, Têkilî,
+#    own update function (key, service switched on, only Bêşop addresses in the upgrader).
 # 2. Security core in the image: the runtime files of the core (firewall, Tor, AppArmor, sudo rules,
 #    Tor Browser, MAC address anonymization, storage encryption) are extracted from both images and compared.
 # Needs mtools and squashfs-tools, no root. Works in a temporary folder that is removed at the end.
@@ -9,7 +10,7 @@ set -euo pipefail
 B="${1:?Bêşop image missing}"; O="${2:?original image missing}"; TEK="${3:-with-tekili}"
 [ -f "$B" ] && [ -f "$O" ] || { echo "Image missing."; exit 2; }
 case "$TEK" in with-tekili|without-tekili) ;; *) echo "with-tekili or without-tekili"; exit 2;; esac
-W="$(mktemp -d)"; mkdir -p "$W/b" "$W/o"
+H="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; W="$(mktemp -d)"; mkdir -p "$W/b" "$W/o"
 trap 'rm -rf "$W"' EXIT
 ERRORS=0
 good() { echo "✓ $*"; }
@@ -18,6 +19,7 @@ bad() { echo "ERROR: $*"; ERRORS=$((ERRORS+1)); }
 mcopy -n -i "$B@@1M" ::live/filesystem.squashfs "$W/b.squashfs"
 mcopy -n -i "$O@@1M" ::live/filesystem.squashfs "$W/o.squashfs"
 mcopy -n -i "$B@@1M" ::live/filesystem.packages "$W/b.packages"
+mcopy -n -i "$O@@1M" ::live/filesystem.packages "$W/o.packages"
 mcopy -n -i "$B@@1M" ::EFI/debian/grub.cfg "$W/grub.cfg"
 
 CORE=(etc/ferm etc/tor etc/onion-grater.d etc/apparmor.d etc/sudoers.d etc/NetworkManager etc/sysctl.d
@@ -29,7 +31,10 @@ CORE=(etc/ferm etc/tor etc/onion-grater.d etc/apparmor.d etc/sudoers.d etc/Netwo
   usr/lib/systemd/system/tor@default.service.d usr/lib/systemd/system/htpdate.service usr/sbin/ferm usr/bin/tor)
 CONTENT=(etc/os-release etc/systemd/user usr/share/tails/greeter/supported_locales usr/share/applications
   usr/share/locale/ku/LC_MESSAGES/tails.mo usr/lib/libreoffice/program/resource/kmr-Latn usr/share/hunspell
-  etc/tekili opt/tekili/bin usr/local/bin/tekili-besop etc/apt/sources.list.d etc/apt/sources.list)
+  etc/tekili opt/tekili/bin usr/local/bin/tekili-besop etc/apt/sources.list.d etc/apt/sources.list
+  usr/share/besop usr/local/share/perl usr/local/bin/tails-upgrade-frontend-wrapper usr/local/bin/tails-upgrade-frontend
+  usr/local/bin/tails-iuk-get-upgrade-description-file usr/lib/systemd/user/tails-upgrade-frontend.service
+  usr/share/X11/xkb/rules/evdev.xml usr/lib/python3/dist-packages/tailsgreeter/settings usr/share/doc/besop var/lib/dpkg/status)
 # shellcheck disable=SC2068
 unsquashfs -q -n -no-xattrs -ignore-errors -d "$W/b/r" "$W/b.squashfs" ${CORE[@]} ${CONTENT[@]} >/dev/null 2>&1 || true
 # shellcheck disable=SC2068
@@ -38,10 +43,39 @@ unsquashfs -q -n -no-xattrs -ignore-errors -d "$W/o/r" "$W/o.squashfs" ${CORE[@]
 echo "== 1. Content =="
 grep -q "^menuentry 'Bêşop " "$W/grub.cfg" && ! grep -q "^menuentry 'Tails" "$W/grub.cfg" && good "boot menu says Bêşop" || bad "boot menu"
 grep -qx 'PRETTY_NAME="Bêşop"' "$W/b/r/etc/os-release" && good "system name Bêşop ($(grep '^VERSION=' "$W/b/r/etc/os-release"))" || bad "os-release"
-for u in tails-upgrade-frontend.service tails-security-check.service tails-post-greeter-whisperback.service; do
+for u in tails-security-check.service tails-post-greeter-whisperback.service; do
   [ "$(readlink "$W/b/r/etc/systemd/user/$u" 2>/dev/null)" = /dev/null ] && good "service disabled: $u" || bad "service not disabled: $u"
   [ ! -e "$W/b/r/etc/systemd/user/desktop.target.wants/$u" ] || bad "service still linked: $u"
 done
+# Own update function: update check switched on, only the Bêşop key, only Bêşop addresses
+KEYFILE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/update-key/besop-update-signing.asc"
+u=tails-upgrade-frontend.service
+[ ! -e "$W/b/r/etc/systemd/user/$u" ] && [ ! -L "$W/b/r/etc/systemd/user/$u" ] \
+  && [ "$(readlink "$W/b/r/etc/systemd/user/desktop.target.wants/$u" 2>/dev/null)" = "/usr/lib/systemd/user/$u" ] \
+  && [ -f "$W/b/r/usr/lib/systemd/user/$u" ] \
+  && good "update check switched on (not masked): $u" || bad "update check not switched on or masked: $u"
+K="$W/b/r/usr/share/besop/besop-update-signing.asc"
+[ -f "$K" ] && [ ! -L "$K" ] && [ -f "$KEYFILE" ] && cmp -s "$K" "$KEYFILE" \
+  && good "update key in the image, byte-identical with update-key/besop-update-signing.asc" || bad "update key missing or different"
+PL=""; for d in "$W/b/r"/usr/local/share/perl/*/Tails; do [ -d "$d" ] && PL="$d"; done
+UPG=("$PL/RunningSystem.pm" "$PL/Download/HTTPS.pm" "$PL/IUK/Frontend.pm" "$PL/IUK/UpgradeDescriptionFile/Download.pm"
+  "$PL/IUK/TargetFile/Download.pm" "$W/b/r/usr/local/bin/tails-upgrade-frontend-wrapper" "$W/b/r/usr/local/bin/tails-upgrade-frontend"
+  "$W/b/r/usr/local/bin/tails-iuk-get-upgrade-description-file")
+MISSING=0; for f in "${UPG[@]}"; do [ -n "$PL" ] && [ -f "$f" ] || { bad "upgrader file missing in the image: ${f#"$W/b/r/"}"; MISSING=1; }; done
+if [ "$MISSING" -eq 0 ]; then
+  grep -q "_build_baseurl () { 'https://hevpar.github.io/besop' }" "$PL/RunningSystem.pm" \
+    && grep -q "_build_product_name () { 'Besop' }" "$PL/RunningSystem.pm" \
+    && grep -q "'http://hevparu4mqbopmlxe5dme4neyxdvmrsxcgtrt6zteglqv2i7drwwg7id.onion/besop'" "$PL/RunningSystem.pm" \
+    && grep -q "path('/usr/share/besop/besop-update-signing.asc')" "$PL/IUK/UpgradeDescriptionFile/Download.pm" \
+    && grep -q 'manual_upgrade_url="https://hevpar.github.io/besop.html"' "$W/b/r/usr/local/bin/tails-upgrade-frontend-wrapper" \
+    && grep -q 'hevpar.github.io/besop' "$PL/IUK/Frontend.pm" \
+    && good "upgrader asks hevpar.github.io/besop (fallback onion), product name Besop, trusts the Bêşop key" \
+    || bad "upgrader: Bêşop address, product name or key path missing"
+  TN="$(grep -HnE "https?://[^[:space:]\"'}]*tails\.net" "${UPG[@]}" || true)"
+  [ -z "$TN" ] && good "no tails.net address to fetch from in the upgrader and the wrapper" || { bad "tails.net address in the upgrader"; echo "$TN" | sed "s#$W/b/r/##; s/^/    /" | head -5; }
+  SK="$(grep -Hn 'tails-signing' "${UPG[@]}" || true)"
+  [ -z "$SK" ] && good "no tails-signing-minimal and no Tails signing key in the upgrader" || { bad "Tails signing key in the upgrader"; echo "$SK" | sed "s#$W/b/r/##; s/^/    /" | head -5; }
+fi
 for p in electrum audacity brasero; do
   if grep -qE "^$p[[:space:]]" "$W/b.packages" || [ -e "$W/b/r/usr/share/applications/$p.desktop" ]; then bad "program still present: $p"; else good "program removed: $p"; fi
 done
@@ -55,6 +89,13 @@ X="$W/b/r/usr/share/X11/xkb/rules/evdev.xml"
 grep -q '<description>Kurdî (Bakur, Latînî Q)</description>' "$X" && ! grep -qE '<description>Kurdish \((Turkey|Iraq|Iran|Syria)' "$X" \
   && grep -q 'besop_kurdistan' "$W/b/r/usr/lib/python3/dist-packages/tailsgreeter/settings/language.py" \
   && good "Kurdish named after Bakur, Başûr, Rojhilat, Rojava" || bad "Kurdish region names missing"
+G="$W/b/r/usr/lib/python3/dist-packages/tailsgreeter/settings"
+grep -q 'return language if region is None else f"{language} - {region}"' "$G/besop_kurdistan.py" \
+  && grep -q 'return language if region is None else f"{region} - {language}"' "$G/besop_kurdistan.py" \
+  && grep -q 'besop_kurdistan.format_name(locale_code)' "$G/formats.py" \
+  && good "Display \"Kurdî - Bakur\" (language) and \"Bakur - Kurdî\" (formats)" || bad "Order of the Kurdish names wrong"
+grep -q 'written offer' "$W/b/r/usr/share/doc/besop/SOURCE-OFFER.txt" 2>/dev/null \
+  && good "Written source offer in the image" || bad "Source offer missing"
 [ -s "$W/b/r/usr/share/locale/ku/LC_MESSAGES/tails.mo" ] && good "Kurmanji translation in the image" || bad "Kurmanji translation missing"
 if [ "$TEK" = with-tekili ]; then
   [ -x "$W/b/r/opt/tekili/bin/tekili" ] && grep -qx '127.0.0.1:9050' "$W/b/r/etc/tekili/system-tor" && grep -qx 'owner=debian-tor' "$W/b/r/etc/tekili/system-tor" \
@@ -65,6 +106,49 @@ else
 fi
 
 echo "== 2. Security core in the image against the original =="
+# AppArmor profiles of LibreOffice: they come from the Debian package libreoffice-common, not from Tails. When a
+# Debian security update brings a newer LibreOffice, the files have other names and new content. Exactly these
+# files are therefore checked on their own and then removed from both working copies, so that the general
+# comparison of etc/apparmor.d below runs without any exception:
+#   - per program exactly one profile (regular file) directly in etc/apparmor.d and one EMPTY file in local/
+#   - same package version: profile byte-identical with the original, same name
+#   - other package version: the profile is exactly the file from the Debian package (checksum in the dpkg status
+#     of the image, conffiles of libreoffice-common), changed only by the unchanged Tails hook 48, which adds the
+#     flag attach_disconnected to every profile. In addition the same profile blocks and flags as in the original.
+LO_O="$(awk '$1=="libreoffice-common"{print $2}' "$W/o.packages")"; LO_B="$(awk '$1=="libreoffice-common"{print $2}' "$W/b.packages")"
+AP="etc/apparmor.d"
+lo_file() { local r="$1" p="$2" n; for n in "usr.lib.libreoffice.program.$p" "libreoffice-$p"; do [ -f "$W/$r/r/$AP/$n" ] && [ ! -L "$W/$r/r/$AP/$n" ] && { echo "$W/$r/r/$AP/$n"; return 0; }; done; return 0; }
+[ -n "$LO_O" ] && [ -n "$LO_B" ] || bad "package libreoffice-common missing in one of the package lists"
+for r in o b; do
+  [ "$(find "$W/$r/r/$AP" -maxdepth 1 -type f \( -name 'usr.lib.libreoffice.program.*' -o -name 'libreoffice-*' \) | wc -l)" -eq 4 ] || bad "AppArmor ($r): not exactly four LibreOffice profiles (regular files)"
+done
+for p in oosplash senddoc soffice.bin xpdfimport; do
+  FO="$(lo_file o "$p")"; FB="$(lo_file b "$p")"
+  if [ -z "$FO" ] || [ -z "$FB" ]; then bad "AppArmor: LibreOffice profile missing: $p"; continue; fi
+  for r in o b; do
+    if [ "$r" = o ]; then L="$W/o/r/$AP/local/$(basename "$FO")"; else L="$W/b/r/$AP/local/$(basename "$FB")"; fi
+    if [ -f "$L" ] && [ ! -L "$L" ] && [ ! -s "$L" ]; then rm -f -- "$L"; else bad "AppArmor ($r): local file for the LibreOffice profile $p is missing or not empty"; fi
+  done
+  if [ "$LO_O" = "$LO_B" ]; then
+    [ "$(basename "$FO")" = "$(basename "$FB")" ] && cmp -s "$FO" "$FB" || bad "AppArmor: LibreOffice profile $p differs although the package version is the same"
+  else
+    # Undo Tails hook 48 (it only adds the flag attach_disconnected); after that the file must have exactly the
+    # checksum that the Debian package records for it in the image. Any other difference is an error.
+    SOLL="$(awk -v f="/$AP/$(basename "$FB")" '$1=="Package:"{pk=$2} pk=="libreoffice-common" && $1==f {print $2}' "$W/b/r/var/lib/dpkg/status")"
+    IST="$(perl -pe 's/flags=[(]complain,attach_disconnected[)] [{]/flags=(complain) {/; s/([a-z]+\s+)flags=[(]attach_disconnected[)] [{]/$1\{/' "$FB" | md5sum | cut -d' ' -f1)"
+    [[ "$SOLL" =~ ^[0-9a-f]{32}$ ]] && [ "$IST" = "$SOLL" ] || bad "AppArmor: LibreOffice profile $p is not the file from the Debian package plus Tails hook 48 (checksum does not match the dpkg status)"
+    # The dpkg status is inside the image under test. So a list outside the image counts in addition:
+    # the file (as it is in the image) must be pinned for exactly this package version.
+    IST256="$(sha256sum "$FB" | cut -d' ' -f1)"
+    PIN="$(awk -v v="$LO_B" -v n="$(basename "$FB")" '$1!~/^#/ && $2==v && $3==n {print $1}' "$H/pinned-image.sha256" 2>/dev/null || true)"
+    [ -n "$PIN" ] && [ "$PIN" = "$IST256" ] || bad "AppArmor: LibreOffice profile $p is not pinned for package version $LO_B or differs. After review against the Debian package add to pinned-image.sha256: $IST256  $LO_B  $(basename "$FB")"
+    SO="$(grep -E '^[[:space:]]*profile[[:space:]]' "$FO" | sed -E 's/^[[:space:]]*profile[[:space:]]+([^[:space:]]+).*(flags=\([^)]*\)).*/\1 \2/')"
+    SB="$(grep -E '^[[:space:]]*profile[[:space:]]' "$FB" | sed -E 's/^[[:space:]]*profile[[:space:]]+([^[:space:]]+).*(flags=\([^)]*\)).*/\1 \2/')"
+    [ -n "$SB" ] && [ "$SO" = "$SB" ] && ! grep -qvE 'flags=\(' <<<"$SB" || bad "AppArmor: LibreOffice profile $p has other profile blocks or flags than the original"
+  fi
+  rm -f -- "$FO" "$FB"
+done
+[ "$LO_O" = "$LO_B" ] || echo "  Note: LibreOffice comes from a newer Debian security update ($LO_O -> $LO_B); its four AppArmor profiles are the files of that package (checksum as in the dpkg status, only Tails hook 48 applied), profile blocks and flags as in the original."
 N=0
 for k in "${CORE[@]}"; do
   if [ ! -e "$W/o/r/$k" ]; then echo "  (not present in the original, skipped: $k)"; continue; fi
@@ -76,7 +160,7 @@ for k in "${CORE[@]}"; do
   # checked separately (see below): only the text file of the start page may differ, and only in two lines.
   EXCL=(); [ "$k" = usr/local/lib/tor-browser ] && EXCL=(-x dictionaries -x omni.ja)
   if diff -r --no-dereference -q "${EXCL[@]}" "$W/o/r/$k" "$W/b/r/$k" >/dev/null 2>&1; then :; else
-    bad "core differs: $k"; diff -r --no-dereference -q "${EXCL[@]}" "$W/o/r/$k" "$W/b/r/$k" 2>&1 | head -5 | sed 's/^/    /'
+    bad "core differs: $k"; { diff -r --no-dereference -q "${EXCL[@]}" "$W/o/r/$k" "$W/b/r/$k" 2>&1 || true; } | sed -n '1,5s/^/    /p'
   fi
 done
 D="usr/local/lib/tor-browser/dictionaries"

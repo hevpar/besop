@@ -1,0 +1,143 @@
+From b379c7027b8c19e4d4443341fbcc70a0c89724f3 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 12:00:00 +0000
+Subject: [PATCH 19/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20enable=20the=20update?=
+ =?UTF-8?q?=20check?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Hook 53-besop-dienste no longer masks tails-upgrade-frontend.service.
+  tails-security-check and tails-post-greeter-whisperback stay masked,
+  and the build still fails if masking them does not work.
+- The build now also fails unless tails-upgrade-frontend.service is
+  enabled for desktop.target and not masked.
+- The comments of the hook are in English now.
+- tails-about shows the "Check for Upgrades" button again, exactly as
+  in Tails 7.17 (it runs the wrapper with --report-no-upgrade, which
+  sudoers allows).
+
+The upgrader can be switched on again because it only asks the Bêşop
+update server (HTTPS, with the Bêşop onion service as fallback),
+requires product-name "Besop" and only trusts the Bêşop update signing
+key. A Tails upgrade can never match.
+---
+ config/chroot_local-hooks/53-besop-dienste    | 26 +++++++++-----
+ .../usr/local/bin/tails-about                 | 34 +++++++++++++++++--
+ 2 files changed, 49 insertions(+), 11 deletions(-)
+
+diff --git a/config/chroot_local-hooks/53-besop-dienste b/config/chroot_local-hooks/53-besop-dienste
+index f6ae426eae8..0439a8c00cf 100755
+--- a/config/chroot_local-hooks/53-besop-dienste
++++ b/config/chroot_local-hooks/53-besop-dienste
+@@ -3,20 +3,22 @@
+ set -e
+ set -u
+ 
+-# Bêşop: Dienste abschalten, die sich bei den Tails-Servern melden würden.
++# Bêşop: switch off services that would contact the Tails servers.
+ #
+-# - tails-upgrade-frontend: würde Tails-Upgrades suchen und über Bêşop spielen.
+-# - tails-security-check:   fragt die Tails-Sicherheitsmeldungen ab.
+-# - tails-post-greeter-whisperback: öffnet den Fehlerbericht an das Tails-Team.
++# - tails-security-check:           fetches the Tails security advisories.
++# - tails-post-greeter-whisperback: opens the bug report to the Tails team.
+ #
+-# Der Tails-Code bleibt unverändert im Abbild; die Dienste werden nur
+-# nicht mehr gestartet. Folge: Bêşop bekommt keine automatischen
+-# Sicherheitsupdates, bis es ein eigenes Update-System gibt.
++# The Tails code stays unchanged in the image; these services are just
++# never started.
++#
++# The upgrade check (tails-upgrade-frontend) stays on: it only asks the
++# Bêşop update server (HTTPS, with the Bêşop onion service as fallback)
++# and only trusts the Bêşop update signing key checked below. It can
++# never pick up a Tails upgrade.
+ 
+ echo "Bêşop: disabling services that would contact the Tails servers"
+ 
+ for unit in \
+-    tails-upgrade-frontend.service \
+     tails-security-check.service \
+     tails-post-greeter-whisperback.service; do
+     systemctl --global disable "${unit}"
+@@ -25,6 +27,14 @@ for unit in \
+     [ "$(readlink "/etc/systemd/user/${unit}")" = /dev/null ]
+ done
+ 
++# Fail the build unless the upgrade check is enabled and not masked
++unit=tails-upgrade-frontend.service
++[ ! -e "/etc/systemd/user/${unit}" ]
++[ ! -L "/etc/systemd/user/${unit}" ]
++[ "$(readlink "/etc/systemd/user/desktop.target.wants/${unit}")" = "/usr/lib/systemd/user/${unit}" ]
++[ -f "/usr/lib/systemd/user/${unit}" ]
++echo "Bêşop: ${unit} is enabled"
++
+ # Visible system name (GNOME "About", boot messages). NAME and ID stay
+ # "Tails"/"tails": scripts of the security core read them.
+ sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Bêşop"/' /etc/os-release
+diff --git a/config/chroot_local-includes/usr/local/bin/tails-about b/config/chroot_local-includes/usr/local/bin/tails-about
+index e9f9c214718..9ff42043fb4 100755
+--- a/config/chroot_local-includes/usr/local/bin/tails-about
++++ b/config/chroot_local-includes/usr/local/bin/tails-about
+@@ -6,11 +6,12 @@ running Tails installation.
+ 
+ import gettext
+ import os
++import subprocess
+ 
+ from gi import require_version
+ 
+ require_version("Gtk", "3.0")
+-from gi.repository import GdkPixbuf, GLib, Gtk  # NOQA: E402
++from gi.repository import GdkPixbuf, Gio, GLib, Gtk  # NOQA: E402
+ 
+ from tailslib.release import VERSION_DATA  # NOQA: E402
+ 
+@@ -54,8 +55,14 @@ class AboutTails(Gtk.AboutDialog):
+         headerbar.set_show_close_button(True)
+         self.set_titlebar(headerbar)
+ 
+-        # Bêşop: no "Check for Upgrades" button. The Tails upgrader would
+-        # contact the Tails servers and install Tails over Bêşop.
++        # Bêşop: the upgrader only looks for Bêşop upgrades on the Bêşop
++        # update server, so the button is back.
++        self.button = Gtk.Button.new_with_label(_("Check for Upgrades"))
++        self.button.connect("clicked", self.on_check_for_upgrade_clicked)
++        self.vbox.pack_start(self.button, True, True, 0)
++
++        self.spinner = Gtk.Spinner()
++        self.vbox.pack_start(self.spinner, True, True, 0)
+         try:
+             self.set_logo(
+                 GdkPixbuf.Pixbuf.new_from_file_at_size(
+@@ -90,5 +97,26 @@ class AboutTails(Gtk.AboutDialog):
+         self.show_all()
+         Gtk.main()
+ 
++    def on_check_for_upgrade_clicked(self, button):
++        self.spinner.start()
++        self.button.set_sensitive(False)
++        task = Gio.Task.new(self, None, self.check_for_upgrade_finished, None)
++        task.set_return_on_cancel(False)
++        task.run_in_thread(self.check_for_upgrade)
++
++    def check_for_upgrade_finished(self, source_object, result, user_data):
++        self.spinner.stop()
++        self.button.set_sensitive(True)
++
++    def check_for_upgrade(self, task, source_object, task_data, cancellable):
++        subprocess.run(
++            [
++                "/usr/local/bin/tails-upgrade-frontend-wrapper",
++                "--no-wait",
++                "--report-no-upgrade",
++            ],
++            check=False,
++        )
++
+ 
+ AboutTails()
+-- 
+2.43.0
+

@@ -1,7 +1,7 @@
-From 11db1a65cd501f455d64d8edb40fae4e0f453c0d Mon Sep 17 00:00:00 2001
+From c5ae4b4e508001e3e6ad8232a92440bc5d0400c8 Mon Sep 17 00:00:00 2001
 From: Hevpar <366860586+hevpar@users.noreply.github.com>
 Date: Wed, 9 Dec 2026 12:00:00 +0000
-Subject: [PATCH 02/11] =?UTF-8?q?B=C3=AA=C5=9Fop:=20version=207.17+besop1,?=
+Subject: [PATCH 02/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20version=207.17+besop1,?=
  =?UTF-8?q?=20five=20languages=20with=20Kurmanc=C3=AE=20as=20default?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -131,7 +131,7 @@ index ac232418494..107dc7396f2 100644
  ### Mobile broadband devices support (GSM, 3G...)
  mobile-broadband-provider-info
 diff --git a/debian/changelog b/debian/changelog
-index d46ddf5c7a1..14390d56cd8 100644
+index d46ddf5c7a1..5adaf8d4f04 100644
 --- a/debian/changelog
 +++ b/debian/changelog
 @@ -1,3 +1,18 @@
@@ -2829,7 +2829,7 @@ index a409d0f6fcc..fa1d3603cc3 100644
  msgid "Time zone"
 diff --git a/po/en.po b/po/en.po
 new file mode 100644
-index 00000000000..3eaad583490
+index 00000000000..3a92b5ba39f
 --- /dev/null
 +++ b/po/en.po
 @@ -0,0 +1,665 @@
@@ -6136,7 +6136,7 @@ index 70d11b66cdc..134ac925be3 100644
  msgid "Time zone"
 diff --git a/po/ku.po b/po/ku.po
 new file mode 100644
-index 00000000000..62eb371eeec
+index 00000000000..0060cb7d6f0
 --- /dev/null
 +++ b/po/ku.po
 @@ -0,0 +1,4163 @@

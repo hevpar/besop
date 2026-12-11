@@ -1,0 +1,76 @@
+From 31f9c8f36c2521ac70a2e12cbbf7008b1bb9c09a Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 12:00:00 +0000
+Subject: [PATCH 14/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20Kurdish=20names=20in?=
+ =?UTF-8?q?=20the=20same=20order=20as=20Tails:=20"Kurd=C3=AE=20-=20Bakur",?=
+ =?UTF-8?q?=20"Bakur=20-=20Kurd=C3=AE"?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The Welcome Screen lists languages as "language - region" and formats as
+"region - language". Kurdish now follows the same pattern, with the part
+of Kurdistan instead of a state: "Kurdî - Bakur" in the language list and
+"Bakur - Kurdî" in the formats list (group "Kurdistan"). Keyboard layouts
+stay "Kurdî (Bakur, Latînî Q)".
+---
+ .../tailsgreeter/settings/besop_kurdistan.py  | 28 +++++++++++++++----
+ .../tailsgreeter/settings/formats.py          |  2 +-
+ 2 files changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py
+index 8f30ccc560d..1419b73d454 100644
+--- a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py
++++ b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/besop_kurdistan.py
+@@ -24,13 +24,29 @@ def is_kurdish(locale_code: str) -> bool:
+     return locale_code.split(".")[0].split("_")[0] in LANGUAGES
+ 
+ 
+-def locale_name(locale_code: str) -> str | None:
+-    """ku_TR -> "Kurdî (Bakur)", ckb_IQ -> "Soranî (Başûr)", other -> None"""
++def _language_and_region(locale_code: str) -> tuple[str, str | None] | None:
+     parts = locale_code.split(".")[0].split("@")[0].split("_")
+     if parts[0] not in LANGUAGES:
+         return None
+-    language = LANGUAGES[parts[0]]
+     region = REGIONS.get(parts[1]) if len(parts) > 1 else None
+-    if region is None:
+-        return language
+-    return f"{language} ({region})"
++    return LANGUAGES[parts[0]], region
++
++
++def locale_name(locale_code: str) -> str | None:
++    """Language list, same order as Tails (language - region):
++    ku_TR -> "Kurdî - Bakur", ckb_IQ -> "Soranî - Başûr", other -> None"""
++    names = _language_and_region(locale_code)
++    if names is None:
++        return None
++    language, region = names
++    return language if region is None else f"{language} - {region}"
++
++
++def format_name(locale_code: str) -> str | None:
++    """Formats list, same order as Tails (region - language):
++    ku_TR -> "Bakur - Kurdî", ckb_IQ -> "Başûr - Soranî", other -> None"""
++    names = _language_and_region(locale_code)
++    if names is None:
++        return None
++    language, region = names
++    return language if region is None else f"{region} - {language}"
+diff --git a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py
+index 52ef3f493ed..0e7d33ec794 100644
+--- a/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py
++++ b/config/chroot_local-includes/usr/lib/python3/dist-packages/tailsgreeter/settings/formats.py
+@@ -128,7 +128,7 @@ class FormatsSetting(LocalizationSetting):
+ 
+     @staticmethod
+     def _locale_name(locale_code: str) -> str:
+-        kurdish_name = besop_kurdistan.locale_name(locale_code)
++        kurdish_name = besop_kurdistan.format_name(locale_code)
+         if kurdish_name:
+             return kurdish_name
+         lang_code = language_from_locale(locale_code)
+-- 
+2.43.0
+

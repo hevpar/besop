@@ -1,0 +1,140 @@
+From d2da0e9efe138e91c1cb9884155c8aeac2065bcd Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 12:00:00 +0000
+Subject: [PATCH] =?UTF-8?q?B=C3=AA=C5=9Fop:=20use=20the=20system=20Tor=20i?=
+ =?UTF-8?q?nstead=20of=20an=20own=20Tor=20when=20/etc/tekili/system-tor=20?=
+ =?UTF-8?q?exists?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../simplex/common/platform/Tor.desktop.kt    | 91 +++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+
+diff --git a/apps/multiplatform/common/src/desktopMain/kotlin/chat/simplex/common/platform/Tor.desktop.kt b/apps/multiplatform/common/src/desktopMain/kotlin/chat/simplex/common/platform/Tor.desktop.kt
+index a7f8e1bfc..bbfdd5962 100644
+--- a/apps/multiplatform/common/src/desktopMain/kotlin/chat/simplex/common/platform/Tor.desktop.kt
++++ b/apps/multiplatform/common/src/desktopMain/kotlin/chat/simplex/common/platform/Tor.desktop.kt
+@@ -14,6 +14,9 @@ import kotlin.concurrent.thread
+  * On start they are extracted into the data folder, verified against the checksums and started as a separate process.
+  * The core only gets the SOCKS port once Tor has confirmed "Opening Socks listener on 127.0.0.1:<port>" and is
+  * fully connected (fail-closed, see TekiliTor.proxy).
++ *
++ * Exception: on systems with forced Tor (Bêşop) no own Tor is started; the system Tor is used instead,
++ * see "System Tor" below.
+  */
+ private object DesktopTor {
+   private const val TAG = "TEKILI_TOR"
+@@ -34,6 +37,92 @@ private object DesktopTor {
+ 
+   private fun supported(): Boolean = desktopPlatform == DesktopPlatform.LINUX_X86_64
+ 
++  // ---- System Tor (Bêşop and other systems with forced Tor) ----
++  // If the switch file exists, Têkilî starts NO own Tor: on such systems the firewall only lets the system Tor
++  // reach the network. Têkilî then uses its SOCKS port. The file is owned by root and comes from the system,
++  // not from the user's folder. Line 1: "127.0.0.1:<port>" (loopback only). Required: "owner=<system user>" (owner of the port). Optional: "ready-file=<path>",
++  // a file that exists as soon as the system Tor is connected. Fail-closed: if the file exists but is invalid,
++  // or the port does not answer as SOCKS5, the core stays on the dead address (TekiliTor.proxy).
++  private const val SYSTEM_TOR_FILE = "/etc/tekili/system-tor"
++  private class SystemTor(val port: Int, val readyFile: File?, val ownerUid: Int)
++  private var systemJob: Job? = null
++
++  private fun systemTorConfigured(): Boolean = File(SYSTEM_TOR_FILE).exists()
++
++  private fun readSystemTor(): SystemTor? = try {
++    val lines = File(SYSTEM_TOR_FILE).readLines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }
++    val port = lines.firstOrNull()?.let { Regex("^127\\.0\\.0\\.1:(\\d{1,5})$").find(it)?.groupValues?.get(1)?.toIntOrNull() }
++      ?.takeIf { it in 1..65535 }
++    val ready = lines.drop(1).firstOrNull { it.startsWith("ready-file=") }?.removePrefix("ready-file=")
++      ?.takeIf { it.startsWith("/") }?.let { File(it) }
++    // Line "owner=<system user>": the listening port must belong to this user (otherwise another program could
++    // take the port and pretend to be Tor). Unknown user = never ready (fail-closed).
++    val owner = lines.drop(1).firstOrNull { it.startsWith("owner=") }?.removePrefix("owner=")
++    val ownerUid = owner?.let { name ->
++      File("/etc/passwd").readLines().map { it.split(":") }.firstOrNull { it.size > 2 && it[0] == name }?.get(2)?.toIntOrNull()
++    }
++    // Without "owner=" or with an unknown user the file is invalid: the owner check is mandatory.
++    if (port == null || ownerUid == null) null else SystemTor(port, ready, ownerUid)
++  } catch (_: Exception) { null }
++
++  /** UID of the process listening on 127.0.0.1:<port> (from /proc/net/tcp), otherwise null. */
++  private fun listenerUid(port: Int): Int? = try {
++    val local = "0100007F:%04X".format(port)
++    File("/proc/net/tcp").readLines().drop(1).map { it.trim().split(Regex("\\s+")) }
++      .firstOrNull { it.size > 7 && it[1] == local && it[3] == "0A" }?.get(7)?.toIntOrNull()
++  } catch (_: Exception) { null }
++
++  /** true only if a SOCKS5 service really answers on 127.0.0.1:<port> (and, if required, Tor is connected). */
++  private fun systemTorReady(st: SystemTor): Boolean {
++    if (st.readyFile != null && !st.readyFile.exists()) return false
++    if (listenerUid(st.port) != st.ownerUid) return false
++    return try {
++      java.net.Socket().use { s ->
++        s.connect(java.net.InetSocketAddress(java.net.InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1)), st.port), 2000)
++        s.soTimeout = 2000
++        s.getOutputStream().apply { write(byteArrayOf(5, 2, 0, 2)); flush() } // SOCKS5: no authentication or user/password
++        val reply = ByteArray(2)
++        val inp = s.getInputStream()
++        var n = 0
++        while (n < 2) { val r = inp.read(reply, n, 2 - n); if (r < 0) break; n += r }
++        n == 2 && reply[0] == 5.toByte() && (reply[1] == 0.toByte() || reply[1] == 2.toByte())
++      }
++    } catch (_: Exception) { false }
++  }
++
++  private fun startSystemTor() {
++    synchronized(lock) {
++      if (systemJob?.isActive == true) return
++      TekiliTor.setStatus(TorState.STARTING, 0)
++      systemJob = scope.launch {
++        val st = readSystemTor()
++        if (st == null) {
++          Log.e(TAG, "system Tor switch file is invalid")
++          TekiliTor.setStatus(TorState.ERROR, detail = "system-tor-config")
++          return@launch
++        }
++        var up = false
++        while (isActive) {
++          val ok = systemTorReady(st)
++          if (ok && !up) {
++            TekiliTor.socksPort.value = st.port
++            TekiliTor.setStatus(TorState.CONNECTED, 100)
++            up = true
++          } else if (!ok && up) {
++            TekiliTor.setStatus(TorState.STARTING, 0) // connection lost: core back to the dead address
++            up = false
++          }
++          delay(if (up) 5_000 else 2_000)
++        }
++      }
++    }
++  }
++
++  private fun stopSystemTor() {
++    synchronized(lock) { systemJob?.cancel(); systemJob = null }
++    TekiliTor.setStatus(TorState.OFF)
++  }
++
+   private fun resource(name: String) = Class.forName("chat.simplex.common.AppKt").getResource("$RES_DIR/$name")
+ 
+   private fun sha256(f: File): String {
+@@ -103,6 +192,7 @@ private object DesktopTor {
+   }
+ 
+   fun start() {
++    if (systemTorConfigured()) { startSystemTor(); return }
+     synchronized(lock) {
+       val st = TekiliTor.status.value.state
+       if (starting || (process?.isAlive == true && (st == TorState.STARTING || st == TorState.CONNECTED))) return
+@@ -174,6 +264,7 @@ private object DesktopTor {
+   }
+ 
+   fun stop() {
++    if (systemTorConfigured()) { stopSystemTor(); return }
+     val p = synchronized(lock) { val x = process; process = null; x }
+     TekiliTor.setStatus(TorState.OFF)
+     if (p != null) {
+-- 
+2.43.0
+

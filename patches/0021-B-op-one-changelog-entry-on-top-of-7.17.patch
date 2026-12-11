@@ -1,0 +1,60 @@
+From 934a17f2266805e321afaaf29fe76cd0102fef0a Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 12:00:00 +0000
+Subject: [PATCH 21/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20one=20changelog=20entr?=
+ =?UTF-8?q?y=20on=20top=20of=207.17?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The build looks up the APT snapshots through the changelog and expects
+the entry below the current one to be a released version of Tails.
+---
+ debian/changelog | 25 ++++++++++---------------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
+
+diff --git a/debian/changelog b/debian/changelog
+index 79707135346..6982b442d98 100644
+--- a/debian/changelog
++++ b/debian/changelog
+@@ -1,5 +1,15 @@
+ tails (7.17+besop3) UNRELEASED; urgency=medium
+ 
++  * Bêşop: derived from Tails 7.17. Bêşop is not a product of the Tails
++    project or the Tor Project and is not endorsed by them.
++  * New name and appearance; the security core of Tails is unchanged.
++  * Welcome Screen offers Kurmancî (default), German, English, French
++    and Turkish. Kurmancî translation of the system tools (draft).
++  * LibreOffice with Kurmancî language pack and spell checker.
++  * Removed Electrum, Audacity and Brasero.
++  * Disabled the Tails security check and error reporting (they would
++    contact the Tails servers).
++  * Added the Têkilî messenger, connecting through the system Tor.
+   * Bêşop: Têkilî updated to 7.1.3 (build 39506), still connecting
+     through the system Tor.
+   * Clearer everyday Kurmancî in the system tools.
+@@ -11,21 +21,6 @@ tails (7.17+besop3) UNRELEASED; urgency=medium
+ 
+  -- Hevpar <366860586+hevpar@users.noreply.github.com>  Thu, 10 Dec 2026 12:00:00 +0000
+ 
+-tails (7.17+besop1) UNRELEASED; urgency=medium
+-
+-  * Bêşop: derived from Tails 7.17. Bêşop is not a product of the Tails
+-    project or the Tor Project and is not endorsed by them.
+-  * New name and appearance; the security core of Tails is unchanged.
+-  * Welcome Screen offers Kurmancî (default), German, English, French
+-    and Turkish. Kurmancî translation of the system tools (draft).
+-  * LibreOffice with Kurmancî language pack and spell checker.
+-  * Removed Electrum, Audacity and Brasero.
+-  * Disabled the Tails upgrade check, security check and error reporting
+-    (they would contact the Tails servers). No automatic upgrades yet.
+-  * Added the Têkilî messenger, connecting through the system Tor.
+-
+- -- Hevpar <366860586+hevpar@users.noreply.github.com>  Thu, 12 Nov 2026 02:30:00 +0000
+-
+ tails (7.17) unstable; urgency=medium
+ 
+   * Upgrade Linux to 6.12.116-1
+-- 
+2.43.0
+

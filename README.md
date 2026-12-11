@@ -10,8 +10,9 @@ This is a test version. Please read this before you use it:
 
 * Large parts of the system are in Kurmanji (Welcome Screen, Tails tools, LibreOffice, spell checking). Some parts of the desktop (GNOME) and Tor Browser are still in English.
 * The Kurmanji translation is a first draft and needs review by native speakers.
-* The version number shown inside the system is still `7.17+besop1`; the release is `7.17+besop2`.
-* Automatic upgrades and the Tails security check are switched off, because they would fetch Tails upgrades. You have to install new Bêşop versions yourself. **An outdated Bêşop is not safe.**
+* Têkilî in the image is the desktop version 7.1.3 (build 39506) with one Bêşop patch: it uses the system Tor instead of starting its own (`tekili/`).
+* Bêşop has its own automatic upgrades (see [Updates](#updates)). Bêşop gets security fixes from Tails only when Hevpar publishes a new version. The Tails security check and the error report (WhisperBack) are switched off. **An outdated Bêşop is not safe.**
+* The upgrade path was tested in a virtual machine only, with a test address. The first real upgrade will be the one to the next version. Until then it is not proven that it works on every stick; if it fails, write the new image to the stick by hand.
 * The build of the image has not been shown to be bit-for-bit reproducible.
 
 ## What Bêşop changes
@@ -22,16 +23,25 @@ Changes, as a series of patches on the signed Tails tag `7.17` (`patches/`):
 
 | Patch | Change |
 |---|---|
-| 0001 | Electrum, Audacity and Brasero removed; services that contact the Tails servers disabled (upgrade check, security check, error reporting) |
-| 0002 | Version `7.17+besop1`, five languages on the Welcome Screen with Kurmanji as default (German, English, French, Turkish), Kurmanji translation, spell checking and LibreOffice language pack |
+| 0001 | Electrum, Audacity and Brasero removed; services that contact the Tails servers disabled (security check, error reporting) |
+| 0002 | Five languages on the Welcome Screen with Kurmanji as default (German, English, French, Turkish), Kurmanji translation, spell checking and LibreOffice language pack |
 | 0003, 0004 | Name and appearance, visible system name |
 | 0005 to 0007 | Têkilî launcher and a switch that makes Têkilî use the system Tor (port 9050); the port must be owned by `debian-tor` |
 | 0008, 0009 | Welcome Screen and the `en_US` catalogue use the product name |
 | 0010 | Têkilî starts with software rendering |
 | 0011 | Own look: wallpaper, icons, colours and pictures (sources in `design/`), the name everywhere |
-| 0012 | Kurdish is named after the parts of Kurdistan, never after a state: "Kurdî (Bakur)" on the Welcome Screen, a "Kurdistan" group for formats, keyboards "Kurdî (Bakur / Başûr / Rojhilat / Rojava, …)" |
+| 0012 | Clearer everyday Kurmanji in the system tools |
+| 0013 | Kurdish is named after the parts of Kurdistan, never after a state: a "Kurdistan" group for formats, keyboards "Kurdî (Bakur / Başûr / Rojhilat / Rojava, …)" |
+| 0014 | Same order as Tails: "Kurdî - Bakur" in the language list, "Bakur - Kurdî" in the formats list |
+| 0015 | Written offer for the source code in `/usr/share/doc/besop/SOURCE-OFFER.txt` (same text as [SOURCE-OFFER.txt](SOURCE-OFFER.txt)) |
+| 0016 | Version `7.17+besop3` |
+| 0017 | Own update channel: address `hevpar.github.io/besop`, product name `Besop` and the Bêşop update key |
+| 0018 | Onion fallback for the upgrade description |
+| 0019 | The update check is switched on again |
+| 0020 | Changelog entry for the automatic upgrades |
+| 0021 | One changelog entry on top of Tails 7.17 (the build needs exactly one) |
 
-The Têkilî package in the image is added as a separate commit by `scripts/apply.sh` and is identified by its checksum in `scripts/tekili-package.sha256`.
+The Têkilî package in the image is added as a separate commit by `scripts/apply.sh` and is identified by its checksum in `scripts/tekili-package.sha256`. It is built from the tag `tekili-7.1.3-39506` of <https://github.com/hevpar/tekili> with the patch in `tekili/` and then converted with `tekili/package-for-besop.sh` (see [tekili/README.md](tekili/README.md)).
 
 ## Building
 
@@ -54,20 +64,55 @@ The pictures are generated from `design/generate.py`; `design/render.sh <tails-s
 1. Compare the SHA-256 checksum of the image with the value published on the release page and on <https://hevpar.github.io>:
 
    ```sh
-   sha256sum besop-amd64-7.17+besop2.img
+   sha256sum besop-amd64-7.17+besop3.img.xz
+   xz -d -k besop-amd64-7.17+besop3.img.xz
+   sha256sum besop-amd64-7.17+besop3.img
    ```
 
-   Expected for `7.17+besop2`: `d091ec6ff01df343836c107547dcc7089cec60d5a88301cf8691e8190481a251`
+   Expected for `7.17+besop3`: packed `350e460afde3e9a2be2e9d807f3e8cee05c21330e468468b3db97d028e13e77d`, unpacked `6b1ce420756e951658b1e6de3492405e5076b624360317f707da1bf76df8b6ee`
+
+   The same values are in the file `SHA256SUMS` on the release page.
 
 2. Optionally compare the security core with the original Tails 7.17 image (needs `mtools` and `squashfs-tools`, no root):
 
    ```sh
-   scripts/check-image.sh besop-amd64-7.17+besop2.img tails-amd64-7.17.img with-tekili
+   scripts/check-image.sh besop-amd64-7.17+besop3.img tails-amd64-7.17.img with-tekili
    ```
 
-   The check extracts the core files from both images and compares them. Only additional spell checking links and two lines of text on the Tor Browser start page may differ.
+   The check extracts the core files from both images and compares them. Only additional spell checking links and two lines of text on the Tor Browser start page may differ. The AppArmor profiles of LibreOffice come from the Debian package and are checked on their own when a Debian security update has brought a newer LibreOffice: they must match the checksums in `scripts/pinned-image.sha256`.
 
 The image itself is not part of this repository; it is published as a release file.
+
+## Updates
+
+Bêşop uses the upgrader of Tails (incremental upgrades, described in `upgrades.yml` with a detached OpenPGP signature), but with its own address, its own product name and its own key.
+
+* After the start, as soon as Tor is connected, Bêşop asks through Tor for `https://hevpar.github.io/besop/upgrade/v2/Besop/<running version>/amd64/stable/upgrades.yml`. If that fails, it tries once the same paths under `http://hevparu4mqbopmlxe5dme4neyxdvmrsxcgtrt6zteglqv2i7drwwg7id.onion/besop/` (plain http is allowed only for v3 onion addresses, and still only through Tor).
+* The only key that is trusted for updates is the Bêşop update key, fingerprint `6A37 972B 8491 4EBE 6363 EB4F 78E4 9A0F 0866 ECE7` (ed25519), stored in the image at `/usr/share/besop/besop-update-signing.asc`. The Tails signing key does not count for updates. No key is fetched from the network.
+* Upgrades of Tails are never offered (own address, own product name, own key).
+* The update file itself is downloaded through Tor from the release files of `hevpar/besop` on GitHub. It is trusted because its size and SHA-256 checksum are in the signed description.
+* The button "Check for upgrades" in the About window is available again.
+* Still switched off: the Tails security check and the error report (WhisperBack).
+
+To check the key, compare the file `update-key/besop-update-signing.asc` in this repository with the fingerprint above:
+
+```sh
+gpg --show-keys --with-fingerprint update-key/besop-update-signing.asc
+```
+
+Limits:
+
+* GitHub sees the requests coming from the Tor network (not the IP address of the user).
+* Whoever holds the update key could push an update to all sticks. For this reason the key is never in the repository.
+* The key has no expiry date and cannot be revoked inside the image. A new key would need a newly written image or an update signed with the old key.
+* The onion address is a fallback for the description only. The update file itself comes from GitHub. If GitHub cannot be reached through Tor, the upgrade fails with an error message and nothing is changed.
+* The description carries no date. Whoever controls the address `hevpar.github.io` (or the connection to it) could keep delivering an older, validly signed description, so that a stick does not learn about an update. The onion address is asked only when the first address fails. They could not make a stick install anything that is not signed.
+* Bêşop gets security fixes from Tails only when Hevpar publishes a new version.
+* A build takes the Debian security updates of the build day (the same rule as in the Tails build). For this reason some Debian packages in the image are newer than in Tails 7.17, for example the kernel and LibreOffice. The file `.packages` in the source archive lists every package with its version.
+
+## Source code
+
+Everything Bêşop changes is in this repository. Each release also has a source archive `besop-<version>-source.tar` with the Tails source tree including the Bêşop patches, the Têkilî and SimpleX Chat sources, and the list of all packages in the image with their versions. The Debian packages themselves are available in source form from <https://snapshot.debian.org>. Not in the archive and not on snapshot.debian.org: the packages that Tails builds itself (their sources are in the Tails APT repository, the build manifest in the archive names the snapshots), and the Java runtime and libjpeg inside the Têkilî package, which come from the Ubuntu source packages `openjdk-17` and `libjpeg-turbo` (exact versions in `SOURCES.txt` inside the archive). In addition, Hevpar gives a written offer for the complete corresponding source code for at least three years: see [SOURCE-OFFER.txt](SOURCE-OFFER.txt), which is also inside the image.
 
 ## Threat model
 
@@ -86,4 +131,4 @@ Please report security problems by e-mail and not in public issues.
 
 ## Kurmancî
 
-Bêşop sîstemeke zindî ye ku ji bîra USB dixebite, bi Kurmancî. Li ser bingeha Tails 7.17 ava bûye, lê ne ji aliyê projeya Tails ve hatiye çêkirin. Beşa ewlehiyê ya Tails (Tor, dîwarê agir, bêşopî, şîfrekirina Depoya Daîmî) nehatiye guhertin. Ev guhertoyeke ceribandinê ye: hin beşên sîstemê hîn bi Îngilîzî ne û wergera Kurmancî divê were kontrolkirin. Nûkirinên otomatîk girtî ne, ji ber vê yekê guhertoyên nû bi xwe saz bike. Lîsans: GPL-3.0.
+Bêşop sîstemeke zindî ye ku ji bîra USB dixebite, bi Kurmancî. Li ser bingeha Tails 7.17 ava bûye, lê ne ji aliyê projeya Tails ve hatiye çêkirin. Beşa ewlehiyê ya Tails (Tor, dîwarê agir, bêşopî, şîfrekirina Depoya Daîmî) nehatiye guhertin. Ev guhertoyeke ceribandinê ye: hin beşên sîstemê hîn bi Îngilîzî ne û wergera Kurmancî divê were kontrolkirin. Bêşop nûkirinên xwe yên otomatîk hene: guhertoyên nû bi rêya Tor têne pêşniyar kirin, lê çareseriyên ewlehiyê yên Tails tenê bi guhertoyeke nû ya Hevpar digihîjin. Mifteya nûkirinê di peldanka update-key de ye. Lîsans: GPL-3.0. Koda çavkaniyê: ev depo, arşîva çavkaniyê li ser rûpela guhertoyê û soza nivîskî di SOURCE-OFFER.txt de.

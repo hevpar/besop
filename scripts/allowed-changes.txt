@@ -59,6 +59,8 @@ config/chroot_local-includes/etc/tekili/system-tor
 config/chroot_local-includes/usr/local/bin/tekili-besop
 config/chroot_local-includes/usr/share/applications/tekili-besop.desktop
 config/chroot_local-packages/tekili_*_amd64.deb
+# --- Written offer for the source code (GPL), text only
+config/chroot_local-includes/usr/share/doc/besop/SOURCE-OFFER.txt
 # --- Version and translations
 debian/changelog
 po/de.po
@@ -67,3 +69,13 @@ po/en_US.po
 po/fr.po
 po/ku.po
 po/tr.po
+# --- Automatic upgrades: own address, product name, update key, onion fallback
+config/chroot_local-includes/usr/local/bin/tails-upgrade-frontend-wrapper
+config/chroot_local-includes/usr/share/besop/besop-update-signing.asc
+config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/Download_Upgrade-Description_File.feature
+config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/step_definitions/Download_Upgrade-Description_File_steps.pl
+config/chroot_local-includes/usr/src/iuk/features/frontend/step_definitions/Frontend_steps.pl
+config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm
+config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm
+config/chroot_local-includes/usr/src/perl5lib/lib/Tails/Download/HTTPS.pm
+config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm

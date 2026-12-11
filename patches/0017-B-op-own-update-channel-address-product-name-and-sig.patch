@@ -1,0 +1,419 @@
+From 67586fec0e142ae55c805cb72d95d516e05dc111 Mon Sep 17 00:00:00 2001
+From: Hevpar <366860586+hevpar@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 12:00:00 +0000
+Subject: [PATCH 17/21] =?UTF-8?q?B=C3=AA=C5=9Fop:=20own=20update=20channel?=
+ =?UTF-8?q?=20(address,=20product=20name=20and=20signing=20key)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The Tails upgrader now only looks for Bêşop upgrades and only trusts
+the Bêşop update signing key:
+
+- Tails::RunningSystem: base URL https://hevpar.github.io/besop and a
+  product name of its own, "Besop" (ASCII, used in the upgrade
+  description URL and matched against the signed upgrade description).
+  os-release NAME stays "Tails" because scripts of the security core
+  read it. Dialogs show the separate display name "Bêşop".
+  The upgrade description is looked up at
+  <base URL>/upgrade/v2/Besop/<initial install version>/<arch>/stable/upgrades.yml
+- The public Bêşop update signing key is shipped as
+  /usr/share/besop/besop-update-signing.asc (ed25519, fingerprint
+  6A37 972B 8491 4EBE 6363  EB4F 78E4 9A0F 0866 ECE7).
+  tails-iuk-get-upgrade-description-file trusts this key only by
+  default; the Tails signing key is no longer trusted for upgrades.
+- tails-upgrade-frontend no longer downloads a signing key from the
+  website (tails-signing-minimal.key) and no longer passes any extra
+  trusted key: a key fetched over the network was only protected by
+  TLS. The --override_signing_key and --extra_signing_key command line
+  options stay for the test suite; amnesia cannot set them (sudoers
+  only allows no argument or --report-no-upgrade).
+- Dialogs and the wrapper error point to https://hevpar.github.io/besop.html
+  instead of tails.net. Translatable strings (msgids) are unchanged.
+- Hook 53-besop-dienste fails the build unless the key file is in the
+  image, holds exactly one primary key without subkeys and has exactly
+  the fingerprint above (checked with gpg in a temporary home).
+- iuk tests: expect the product name "Besop" and no key download.
+
+Why Bêşop can never install a Tails upgrade: the upgrader only asks
+the Bêşop server, it requires product-name "Besop" in the upgrade
+description, and the description must be signed with the Bêşop key.
+A Tails upgrade description fails all three.
+---
+ config/chroot_local-hooks/53-besop-dienste    | 17 ++++++
+ .../local/bin/tails-upgrade-frontend-wrapper  |  2 +-
+ .../usr/share/besop/besop-update-signing.asc  | 10 ++++
+ .../Download_Upgrade-Description_File.feature |  2 +-
+ ...Download_Upgrade-Description_File_steps.pl |  8 ++-
+ .../step_definitions/Frontend_steps.pl        | 20 ++-----
+ .../usr/src/iuk/lib/Tails/IUK/Frontend.pm     | 58 ++++---------------
+ .../IUK/UpgradeDescriptionFile/Download.pm    |  4 +-
+ .../src/perl5lib/lib/Tails/RunningSystem.pm   | 15 ++++-
+ 9 files changed, 67 insertions(+), 69 deletions(-)
+ create mode 100644 config/chroot_local-includes/usr/share/besop/besop-update-signing.asc
+
+diff --git a/config/chroot_local-hooks/53-besop-dienste b/config/chroot_local-hooks/53-besop-dienste
+index 6d84034bdc4..f6ae426eae8 100755
+--- a/config/chroot_local-hooks/53-besop-dienste
++++ b/config/chroot_local-hooks/53-besop-dienste
+@@ -29,3 +29,20 @@ done
+ # "Tails"/"tails": scripts of the security core read them.
+ sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Bêşop"/' /etc/os-release
+ grep -qx 'PRETTY_NAME="Bêşop"' /etc/os-release
++
++# Bêşop update signing key: the upgrader trusts this key only. Fail the
++# build unless the file is in the image, holds exactly one primary key
++# without subkeys, and that key has exactly the expected fingerprint.
++update_key=/usr/share/besop/besop-update-signing.asc
++update_key_fpr=6A37972B84914EBE6363EB4F78E49A0F0866ECE7
++[ -f "${update_key}" ]
++[ ! -L "${update_key}" ]
++gnupg_tmp_home="$(mktemp -d)"
++trap 'rm -rf "${gnupg_tmp_home}"' EXIT
++update_key_info="$(gpg --homedir "${gnupg_tmp_home}" --batch --no-tty \
++    --with-colons --show-keys "${update_key}")"
++rm -rf "${gnupg_tmp_home}"
++[ "$(printf '%s\n' "${update_key_info}" | grep -c '^pub:')" = 1 ]
++[ "$(printf '%s\n' "${update_key_info}" | grep -c '^sub:')" = 0 ]
++[ "$(printf '%s\n' "${update_key_info}" | grep '^fpr:' | cut -d: -f10)" = "${update_key_fpr}" ]
++echo "Bêşop: update signing key ${update_key_fpr} is in place"
+diff --git a/config/chroot_local-includes/usr/local/bin/tails-upgrade-frontend-wrapper b/config/chroot_local-includes/usr/local/bin/tails-upgrade-frontend-wrapper
+index 95c6bd9eba1..df11c9d37a2 100755
+--- a/config/chroot_local-includes/usr/local/bin/tails-upgrade-frontend-wrapper
++++ b/config/chroot_local-includes/usr/local/bin/tails-upgrade-frontend-wrapper
+@@ -44,7 +44,7 @@ Try to restart Tails to check for upgrades again.
+ Or do a manual upgrade.
+ See {manual_upgrade_url}"""
+ ).format(
+-    manual_upgrade_url="https://tails.net/doc/upgrade#manual",
++    manual_upgrade_url="https://hevpar.github.io/besop.html",
+ )
+ 
+ 
+diff --git a/config/chroot_local-includes/usr/share/besop/besop-update-signing.asc b/config/chroot_local-includes/usr/share/besop/besop-update-signing.asc
+new file mode 100644
+index 00000000000..c233e475f1d
+--- /dev/null
++++ b/config/chroot_local-includes/usr/share/besop/besop-update-signing.asc
+@@ -0,0 +1,10 @@
++-----BEGIN PGP PUBLIC KEY BLOCK-----
++
++mDMEaxsTAhYJKwYBBAHaRw8BAQdAAC1Sd0hX/+G4EHxQG89NAckXfdkV2EIY1fM6
++hj0mH3m0LkJlc29wIFVwZGF0ZXMgKEhldnBhcikgPGhldnBhckBwcm90b25tYWls
++LmNvbT6IkwQTFgoAOxYhBGo3lyuEkU6+Y2PrT3jkmg8IZuznBQJrGxMCAhsDBQsJ
++CAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJEHjkmg8IZuznCxsA/jsRnrskqFXJ
++huxs7dZvLR9oW4bip8cWEJZaocAFW8zmAP0bufNryJ4O3RAua0TQfV8fPMRQ8uYC
++68E5SbaKtYN+CQ==
++=QG8L
++-----END PGP PUBLIC KEY BLOCK-----
+diff --git a/config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/Download_Upgrade-Description_File.feature b/config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/Download_Upgrade-Description_File.feature
+index ce5e22bf5e8..0bfdbc1d167 100644
+--- a/config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/Download_Upgrade-Description_File.feature
++++ b/config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/Download_Upgrade-Description_File.feature
+@@ -5,7 +5,7 @@ Feature: download and verify an upgrade-description file
+ 
+   Background:
+     Given a usable temporary directory
+-    And a running "Tails", version "0.12", initially installed at version "0.11", targeted at "s390x", using channel "stable"
++    And a running "Besop", version "0.12", initially installed at version "0.11", targeted at "s390x", using channel "stable"
+     And an HTTP random port
+     And an HTTPS random port
+     And a trusted Certificate Authority
+diff --git a/config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/step_definitions/Download_Upgrade-Description_File_steps.pl b/config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/step_definitions/Download_Upgrade-Description_File_steps.pl
+index 4bd054d0e7b..e969c410933 100644
+--- a/config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/step_definitions/Download_Upgrade-Description_File_steps.pl
++++ b/config/chroot_local-includes/usr/src/iuk/features/download_upgrade-description_file/step_definitions/Download_Upgrade-Description_File_steps.pl
+@@ -63,8 +63,10 @@ Given qr{^a running "([^"]+)", version "([^"]+)", initially installed at version
+     my $os_release_file
+         = $c->{stash}->{scenario}->{os_release_file}
+         = path($c->{stash}->{scenario}->{tempdir}, 'os_release_file');
++    # Bêşop keeps NAME="Tails" in os-release: the product name used for
++    # upgrades must not come from there.
+     my %os_release = (
+-        NAME => $product_name,
++        NAME => 'Tails',
+         VERSION   => $product_version,
+         TAILS_CHANNEL      => $channel,
+     );
+@@ -76,7 +78,7 @@ Given qr{^a running "([^"]+)", version "([^"]+)", initially installed at version
+         = $c->{stash}->{scenario}->{initial_install_os_release_file}
+         = path($c->{stash}->{scenario}->{tempdir}, 'initial_install_os_release_file');
+     my %initial_install_os_release = (
+-        NAME => $product_name,
++        NAME => 'Tails',
+         VERSION   => $initial_install_version,
+         TAILS_CHANNEL      => $channel,
+     );
+@@ -278,7 +280,7 @@ fun upgrade_description_file ($c) {
+     return $c->{stash}->{scenario}->{upgrade_description_file}
+         = path(
+             $c->{stash}->{scenario}->{webroot},
+-            "upgrade/v2/Tails/0.11/s390x/stable/upgrades.yml"
++            "upgrade/v2/Besop/0.11/s390x/stable/upgrades.yml"
+         );
+ }
+ 
+diff --git a/config/chroot_local-includes/usr/src/iuk/features/frontend/step_definitions/Frontend_steps.pl b/config/chroot_local-includes/usr/src/iuk/features/frontend/step_definitions/Frontend_steps.pl
+index 53a0672f135..fdc8d25c992 100755
+--- a/config/chroot_local-includes/usr/src/iuk/features/frontend/step_definitions/Frontend_steps.pl
++++ b/config/chroot_local-includes/usr/src/iuk/features/frontend/step_definitions/Frontend_steps.pl
+@@ -33,7 +33,7 @@ unshift @PATH, $bindir;
+ my $t_dir  = path(__FILE__)->parent->parent->parent->parent->child('t')->absolute;
+ my $pristine_dev_gnupg_homedir = path($t_dir, 'data', 'dev_gnupg_homedir');
+ 
+-my $upgrade_description_file_relative_path = "upgrade/v2/Tails/0.11/s390x/stable/upgrades.yml";
++my $upgrade_description_file_relative_path = "upgrade/v2/Besop/0.11/s390x/stable/upgrades.yml";
+ my $upgrade_description_sig_relative_path  = "$upgrade_description_file_relative_path".".pgp";
+ my $pristine_webroot = path($t_dir, qw{data webroot});
+ 
+@@ -214,14 +214,6 @@ Given qr{^an HTTPS server with a valid SSL certificate$}, fun ($c) {
+     is($s->port(), $port, "Constructor set port correctly");
+     my $pid = $c->{stash}->{scenario}->{server}->{https_pid} = $s->background();
+     like($pid, '/^-?\d+$/', 'PID is numeric');
+-
+-    path($webroot, 'tails-signing-minimal.key')->spew(
+-        capturex(
+-            'gpg', '--homedir', $c->{stash}->{scenario}->{trusted_gnupg_homedir},
+-                   '--batch', '--no-permission-warning',
+-                   '--armor', '--export'
+-        )
+-    );
+ };
+ 
+ fun generate_upgrade_description($output, $name, $initial_install_version, $target, $channel, $gnupg_homedir, $port, $has_incremental_upgrade = 0, $has_full_upgrade = 0) {
+@@ -284,7 +276,7 @@ Given qr{^no upgrade is available$}, fun ($c) {
+     );
+     generate_upgrade_description(
+         $desc,
+-        "Tails", "0.11", "s390x", "stable",
++        "Besop", "0.11", "s390x", "stable",
+         $c->{stash}->{scenario}->{dev_gnupg_homedir},
+         $c->{stash}->{scenario}->{server}->{https_port},
+     );
+@@ -305,7 +297,7 @@ Given qr{^both incremental and full upgrades are available$}, fun ($c) {
+     );
+     generate_upgrade_description(
+         $desc,
+-        "Tails", "0.11", "s390x", "stable",
++        "Besop", "0.11", "s390x", "stable",
+         $c->{stash}->{scenario}->{dev_gnupg_homedir},
+         $c->{stash}->{scenario}->{server}->{https_port},
+         "has incremental upgrade", "has full upgrade"
+@@ -323,7 +315,7 @@ Given qr{^no incremental upgrade is available, but a full upgrade is$}, fun ($c)
+     );
+     generate_upgrade_description(
+         $desc,
+-        "Tails", "0.11", "s390x", "stable",
++        "Besop", "0.11", "s390x", "stable",
+         $c->{stash}->{scenario}->{dev_gnupg_homedir},
+         $c->{stash}->{scenario}->{server}->{https_port},
+         0, "has full upgrade"
+@@ -438,7 +430,7 @@ Then qr{^I should be proposed to install this incremental upgrade$}, fun ($c) {
+     like($c->{stash}->{scenario}->{output}, qr{^Upgrade available$}m); # dialog title
+     like(
+         $c->{stash}->{scenario}->{output},
+-        qr{You should upgrade to Tails 0[.]12[.]1}
++        qr{You should upgrade to B\xC3\xAA\xC5\x9Fop 0[.]12[.]1}
+     );
+     like($c->{stash}->{scenario}->{output}, qr{: Upgrade}); # dialog button
+ };
+@@ -454,7 +446,7 @@ Then qr{^I should be proposed to download this full upgrade$}, fun ($c) {
+ Then qr{^I should be asked to wait$}, fun ($c) {
+     like(
+         $c->{stash}->{scenario}->{output},
+-        qr{Downloading the upgrade to Tails}
++        qr{Downloading the upgrade to B\xC3\xAA\xC5\x9Fop}
+     );
+ };
+ 
+diff --git a/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm b/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm
+index a7157e08925..39a527f6010 100644
+--- a/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm
++++ b/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/Frontend.pm
+@@ -24,7 +24,6 @@ use Locale::Messages qw{bind_textdomain_codeset
+ use Path::Tiny;
+ use POSIX;
+ use String::Errf qw{errf};
+-use Tails::Download::HTTPS;
+ use Tails::RunningSystem;
+ use Tails::IUK::DownloadProgress;
+ use Tails::IUK::UpgradeDescriptionFile;
+@@ -118,7 +117,7 @@ has 'running_system' =>
+     is      => 'lazy',
+     isa     => InstanceOf['Tails::RunningSystem'],
+     handles => [
+-        qw{product_name build_target}
++        qw{product_name product_display_name build_target}
+     ];
+ 
+ has 'free_space' =>
+@@ -133,11 +132,6 @@ option 'override_free_space' =>
+     predicate     => 1,
+     documentation => q{Internal, for test suite only};
+ 
+-has 'new_signing_key' =>
+-    is        => 'rw',
+-    isa       => AbsFile,
+-    predicate => 1;
+-
+ =head1 CONSTRUCTORS AND BUILDERS
+ 
+ =cut
+@@ -288,33 +282,6 @@ method checked_upgrades_file () {
+     $self->upgrader_run_dir->child('checked_upgrades');
+ }
+ 
+-method refresh_signing_key () {
+-    my ($error_msg, $new_key_content);
+-    $error_msg =
+-        __(
+-            q{<b>An error occurred while updating the signing key.</b>\n\n}.
+-            q{<b>This prevents determining whether an upgrade is available from our website.</b>\n\n}.
+-            q{Check your network connection and restart Tails.\n\n}.
+-            q{If the problem persists, try doing a manual upgrade.},
+-        );
+-    try {
+-        $new_key_content = Tails::Download::HTTPS->new(
+-            max_download_size => 128 * 2**10,
+-            )->get_url(
+-                $self->running_system->baseurl . '/tails-signing-minimal.key'
+-            );
+-    } catch {
+-        $self->fatal(
+-            $error_msg,
+-            title => __(q{Error while downloading the signing key}),
+-            debugging_info => $self->encoding->decode($_),
+-        );
+-    };
+-    my $new_signing_key = Path::Tiny->tempfile;
+-    $new_signing_key->spew($new_key_content);
+-    $self->new_signing_key($new_signing_key);
+-}
+-
+ method get_upgrade_description () {
+     my @args;
+ 
+@@ -326,17 +293,15 @@ method get_upgrade_description () {
+             push @args, ($arg, $self->$attribute);
+         }
+     }
++    # Bêşop: no signing key is ever downloaded or added from the network.
++    # tails-iuk-get-upgrade-description-file only trusts the Bêşop update
++    # signing key, unless a test overrides it from the command line.
+     if ($self->has_override_signing_key) {
+         push @args, (
+             '--signing_key', $self->override_signing_key
+         );
+     }
+ 
+-    $self->has_new_signing_key or croak("Assertion failed: missing new_signing_key");
+-    push @args, (
+-        '--extra_signing_key', $self->new_signing_key
+-    );
+-
+     my ($stdout, $stderr, $success, $exit_code) = $self->fatal_run_cmd(
+         cmd         => [ 'tails-iuk-get-upgrade-description-file', @args ],
+         error_title => __(q{Error while checking for upgrades}),
+@@ -392,7 +357,6 @@ method no_incremental_explanation (Str $no_incremental_reason) {
+ }
+ 
+ method run () {
+-    $self->refresh_signing_key;
+     my ($upgrade_description_text) = $self->get_upgrade_description;
+     my ($upgrade_description, $upgrade_path, $upgrade_type, $no_incremental_reason);
+     try {
+@@ -507,8 +471,10 @@ method run () {
+                 "Downloading the upgrade might take a long time, from several minutes to a few hours.\n\n".
+                  "Download size: {size}\n\n".
+                  "Do you want to upgrade now?",
+-                details_url => $upgrade_path->{'details-url'},
+-                name        => $upgrade_description->product_name,
++                # Bêşop: always point to the Bêşop page, whatever the
++                # upgrade description says
++                details_url => q{https://hevpar.github.io/besop.html},
++                name        => $self->product_display_name,
+                 version     => $upgrade_path->{version},
+                 size        => $self->format_bytes(
+                     $upgrade_path->{'total-size'}
+@@ -529,10 +495,10 @@ method run () {
+                 "It is impossible to do an automatic upgrade of ".
+                 "your Tails to this new version: {explanation}.\n\n".
+                 "To learn how to do a manual upgrade, go to {manual_upgrade_url}",
+-                details_url        => q{https://tails.net/latest},
+-                name               => $upgrade_description->product_name,
++                details_url        => q{https://hevpar.github.io/besop.html},
++                name               => $self->product_display_name,
+                 explanation        => $self->no_incremental_explanation($no_incremental_reason),
+-                manual_upgrade_url => 'https://tails.net/doc/upgrade/#manual',
++                manual_upgrade_url => q{https://hevpar.github.io/besop.html},
+             ),
+             title => __(q{New version available}),
+             type  => 'info',
+@@ -618,7 +584,7 @@ method get_target_files (HashRef $upgrade_path, AbsDir $destdir) {
+     my $title = __("Downloading upgrade");
+     my $info = __x(
+         "Downloading the upgrade to {name} {version}...",
+-        name    => $self->product_name,
++        name    => $self->product_display_name,
+         version => $upgrade_path->{version},
+     );
+     $self->info($info);
+diff --git a/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm b/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm
+index dfa06855036..dc6e43b3c46 100644
+--- a/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm
++++ b/config/chroot_local-includes/usr/src/iuk/lib/Tails/IUK/UpgradeDescriptionFile/Download.pm
+@@ -73,8 +73,10 @@ has 'running_system' => (
+ 
+ =cut
+ 
++# Bêşop: upgrade descriptions are only trusted when signed with the Bêşop
++# update signing key. The Tails signing key is not trusted for upgrades.
+ method _build_signing_key () {
+-    my $signing_key = path('/usr/share/doc/tails/website/tails-signing.key');
++    my $signing_key = path('/usr/share/besop/besop-update-signing.asc');
+     assert(-f $signing_key);
+     return $signing_key;
+ }
+diff --git a/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm b/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm
+index fa96a3e355b..e80bcdf86c3 100644
+--- a/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm
++++ b/config/chroot_local-includes/usr/src/perl5lib/lib/Tails/RunningSystem.pm
+@@ -46,7 +46,8 @@ has "$_" => (
+     is         => 'lazy',
+     isa        => Str,
+ ) for (
+-        qw{baseurl product_name initial_install_version product_version},
++        qw{baseurl product_name product_display_name},
++        qw{initial_install_version product_version},
+         qw{build_target channel},
+         qw{upgrade_description_file_url upgrade_description_sig_url},
+     );
+@@ -149,7 +150,14 @@ method _build_initial_install_os_release_file () {
+ }
+ method _build_proc_dir () { path('/proc') }
+ method _build_run_dir () { path('/var/run') }
+-method _build_product_name () { $self->os_release_get('NAME') }
++# Bêşop: the product name used to look up and match upgrades is a constant
++# of its own. os-release NAME stays "Tails" on purpose (scripts of the
++# security core read it), so it cannot be used here: together with the
++# Bêşop base URL and the Bêşop signing key, this name makes sure that the
++# upgrader never looks for, accepts or installs a Tails upgrade.
++method _build_product_name () { 'Besop' }
++# Name shown in dialogs ("Bêşop"), kept apart from the ASCII name in URLs
++method _build_product_display_name () { "B\x{00EA}\x{015F}op" }
+ method _build_product_version () { $self->os_release_get('VERSION') }
+ method _build_initial_install_version () {
+     $self->os_release_get(
+@@ -157,7 +165,8 @@ method _build_initial_install_version () {
+         'os_release_file' => $self->initial_install_os_release_file,
+     )
+ }
+-method _build_baseurl () { 'https://tails.net' }
++# Bêşop: upgrades are only ever looked up on the Bêşop update server
++method _build_baseurl () { 'https://hevpar.github.io/besop' }
+ method _build_udisks () { Tails::UDisks->new(); }
+ 
+ method _build_build_target () {
+-- 
+2.43.0
+
